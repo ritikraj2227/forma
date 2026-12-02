@@ -631,11 +631,8 @@ svg { width: 20px; height: 20px; flex: none; }
 .t-actions:has(.t-adj) { gap: 6px; }
 .t-actions:has(.t-adj) .btn { flex: 1 1 auto; min-width: 0; padding-left: 8px; padding-right: 8px; }
 .sh-note { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0 0 6px; }
-.media.has-video video, .media.has-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.media.has-poster { background: #000; }
+.media.has-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .media.has-video { background: #000; }
-.hero-pic { position: absolute; right: 18px; top: 18px; width: 88px; height: 88px; object-fit: cover; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.35); }
-.card.vids .btn[disabled] { opacity: .8; }
 
 /* ===== Ascend ===== */
 .tabbar { grid-template-columns: repeat(3, 1fr); }
@@ -2340,43 +2337,13 @@ function vidDel(id) {
     t.oncomplete = function () { if (vidURL[id]) URL.revokeObjectURL(vidURL[id]); delete vidURL[id]; vidKnown[id] = false; res(); };
   }); });
 }
-/* ---- demo video pack: videos/index.json + videos/<id>.mp4/.jpg in the app folder ---- */
-var PACK = {};
-try { PACK = JSON.parse(localStorage.getItem('forma.pack') || '{}') || {}; } catch (e) { PACK = {}; }
-function loadPack() {
-  if (location.protocol === 'file:' || !window.fetch) return;
-  fetch('videos/index.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
-    j = j && typeof j === 'object' ? j : {};
-    var a = JSON.stringify(j), b = JSON.stringify(PACK);
-    if (a === b) return;
-    PACK = j; try { localStorage.setItem('forma.pack', a); } catch (e) {}
-    var top = nav.stack[nav.stack.length - 1];
-    if (!top || top.name !== 'play') render('swap');
-  }).catch(function () {});
-}
-function packOf(id) { var p = PACK[id]; return p && p.v ? p : null; }
-function packVideo(ex, wrap, c, tag) {
-  var p = packOf(ex.id); if (!p) return false;
-  var v = document.createElement('video');
-  v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
-  if (p.p) v.poster = 'videos/' + p.p;
-  v.src = 'videos/' + p.v; v.setAttribute('aria-label', ex.n + ' demo video');
-  wrap.classList.add('has-video'); wrap.insertBefore(v, c); c.remove();
-  if (tag) tag.remove();
-  var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
-  return v;
-}
+try { localStorage.removeItem('forma.pack'); } catch (e) {}
 function media(ex, size) {
   var wrap = h('div', 'media media-' + size);
   var c = h('canvas'); c.setAttribute('aria-hidden', 'true'); wrap.appendChild(c);
-  var tag = null, pk = ex.kind !== 'breath' && packOf(ex.id);
-  if (pk && size !== 'big' && pk.p) {
-    wrap.classList.add('photo', 'has-poster'); c.remove();
-    var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'videos/' + pk.p; wrap.appendChild(im);
-    return wrap;
-  }
+  var tag = null;
   if (size === 'big' && ex.kind !== 'breath') { tag = h('span', 'media-tag', '<i></i>' + esc(ex.tg)); if (!Object.keys(musclesOf(ex)).length) tag.classList.add('no-mus'); wrap.appendChild(tag); }
-  if (pk && size === 'big') packVideo(ex, wrap, c, tag); else requestAnimationFrame(function () { addAnim(c, ex); });
+  requestAnimationFrame(function () { addAnim(c, ex); });
   if (size === 'big' && ex.kind !== 'breath') {
     vidGet(ex.id).then(function (url) {
       if (!url || !wrap.isConnected && !document.body.contains(wrap)) { if (!url) return; }
@@ -2391,9 +2358,7 @@ function media(ex, size) {
   return wrap;
 }
 function heroFig(ex) {
-  var pk = packOf(ex.id);
-  if (pk && pk.p) { var im = new Image(); im.className = 'hero-pic'; im.alt = ''; im.src = 'videos/' + pk.p; return im; }
- var c = h('canvas', 'hero-fig'); c.setAttribute('aria-hidden', 'true'); requestAnimationFrame(function () { addAnim(c, ex); }); return c; }
+  var c = h('canvas', 'hero-fig'); c.setAttribute('aria-hidden', 'true'); requestAnimationFrame(function () { addAnim(c, ex); }); return c; }
 function addAnim(canvas, ex) {
   var a = { c: canvas, ex: ex, vis: true, t0: Math.random() * 3, still: !!canvas.closest('.media-thumb') };
   anims.push(a);
@@ -2827,7 +2792,6 @@ function scrMe() {
   sb.onclick = function () { sound = !sound; try { localStorage.setItem('repcard.sound', sound ? '1' : '0'); } catch (e) {} render('swap'); };
   snd.appendChild(sb); sc.appendChild(snd);
 
-  sc.appendChild(videosCard());
   sc.appendChild(backupCard());
   var reset = h('section', 'reset');
   var rb = h('button', 'btn btn-ghost btn-wide', 'Reset progress');
@@ -3194,33 +3158,6 @@ function scrProgress() {
   });
   sc.appendChild(pb);
   return s;
-}
-function videosCard() {
-  // demo videos
-  var vids = Object.keys(EX).filter(function (id) { return EX[id].kind !== 'breath' && packOf(id); });
-  var vc = h('section', 'card vids');
-  if (!vids.length) { vc.hidden = true; return vc; }
-  {
-    vc.appendChild(h('div', 'card-head', '<h3>Demo videos</h3><span>' + vids.length + ' exercises</span>'));
-    var vn = h('p', 'bk-note', 'Videos load the first time you open an exercise. Save them all now so every workout works offline.');
-    var vb = h('button', 'btn btn-ghost btn-wide', ICON.save + ' Save all videos for offline');
-    vc.appendChild(vn); vc.appendChild(vb);
-    var mark = function (n, all) { vb.innerHTML = n >= all ? 'All ' + all + ' videos saved for offline' : ICON.save + ' Save all videos for offline (' + n + ' of ' + all + ' saved)'; vb.disabled = n >= all; };
-    var files = []; vids.forEach(function (id) { var p = packOf(id); files.push('videos/' + p.v); if (p.p) files.push('videos/' + p.p); });
-    var abs = function (f) { return new URL(f, location.href).href; };
-    if (window.caches) caches.open('forma-media').then(function (mc) { return Promise.all(files.map(function (f) { return mc.match(abs(f)); })); }).then(function (rs) { mark(rs.filter(Boolean).length, files.length); }).catch(function () {});
-    vb.onclick = function () {
-      if (!navigator.onLine) { toast('You\'re offline', 'Connect to the internet to save videos.'); return; }
-      vb.disabled = true; var i = 0, ok = 0;
-      (function next() {
-        if (i >= files.length) { mark(ok, files.length); if (ok >= files.length) toast('Videos saved', 'Every demo now works offline.'); else { vb.disabled = false; toast('Some videos didn\'t save', 'Tap again to retry.'); } return; }
-        var f = files[i++]; vb.textContent = 'Saving ' + i + ' of ' + files.length + '…';
-        fetch(f).then(function (r) { if (r.ok) ok++; return r.blob(); }).catch(function () {}).then(next);
-      })();
-    };
-  }
-  return vc;
-
 }
 function backupCard() {
   var st = load();
@@ -3647,7 +3584,7 @@ var LOGO_SVG = '<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect
   try { history.replaceState({ d: 0 }, ''); } catch (e) { histOK = false; }
   var st0 = load();
   if (!st0.v2) { st0.v2 = 1; st0.v2from = iso(today()); st0.progStart = iso(monday(today())); st0.mode = 'gym'; st0.days = 6; if (!(st0.level >= 1 && st0.level <= 4)) st0.level = 1; save(); }
-  render('init'); loadPack();
+  render('init');
   if (!st0.onb) setTimeout(function () { if (!load().onb && !document.querySelector('.sheet-ov')) openFitnessCheck(); }, 1900);
   var sp = document.getElementById('splash');
   if (sp) { var seen = false; try { seen = sessionStorage.getItem('forma.splash') === '1'; sessionStorage.setItem('forma.splash', '1'); } catch (e) {}
