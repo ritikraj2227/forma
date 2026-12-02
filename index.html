@@ -867,10 +867,10 @@ function drawProps(c, ex, P, col, layer) {
 
 /* ---------- Mannequin renderer (shaded 3D-style body, highlighted muscles) ---------- */
 var MUSCLE_WORDS = [
-  [/chest/, ['chest']], [/tricep/, ['ua']], [/bicep/, ['ua']], [/forearm|grip/, ['fa']],
+  [/chest/, ['chest']], [/tricep/, ['ua', 'tri']], [/bicep/, ['ua', 'bi']], [/forearm|grip/, ['fa']],
   [/shoulder|delt/, ['delt']], [/lats|upper back|mid back|rear shoulder|traps|(^|\W)back/, ['back']], [/lower back|spine/, ['lowback']],
-  [/abs|core|oblique/, ['abs']], [/glute|hip/, ['glute']], [/quad/, ['th']], [/hamstring/, ['th']], [/calves|calf/, ['sh']],
-  [/legs/, ['th', 'sh', 'glute']], [/full body/, ['chest', 'abs', 'th', 'delt']]
+  [/abs|core/, ['abs']], [/oblique/, ['abs', 'obl']], [/glute|hip/, ['glute']], [/quad/, ['th', 'quad']], [/hamstring/, ['th', 'ham']], [/calves|calf/, ['sh']],
+  [/legs/, ['th', 'quad', 'ham', 'sh', 'glute']], [/full body/, ['chest', 'abs', 'th', 'quad', 'delt']]
 ];
 function musclesOf(ex) {
   if (ex._mu) return ex._mu;
@@ -1175,7 +1175,7 @@ X('fpull', { n: 'Face pull', tg: 'Rear shoulders · upper back', T: 2.2, props: 
   how: ['Rope at face height on the cable.', 'Pull toward your forehead, elbows high and wide.', 'Pause, then return slowly.'] });
 X('bbcurl', { n: 'Barbell curl', tg: 'Biceps', T: 2, props: ['plate'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
   how: ['Stand tall, palms forward, elbows at your sides.', 'Curl the bar up without swinging.', 'Lower slowly.'] });
-X('ezcurl', { n: 'Dumbbell curl', tg: 'Biceps', T: 2, props: ['plate'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
+X('ezcurl', { n: 'Dumbbell curl', tg: 'Biceps', T: 2, props: ['db'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
   how: ['Hold a dumbbell in each hand, palms forward.', 'Curl up keeping elbows still at your sides.', 'Lower over 2–3 seconds.'] });
 X('hcurl', { n: 'Hammer curl', tg: 'Biceps · forearms', T: 2, props: ['db'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
   how: ['Hold dumbbells with palms facing each other.', 'Curl up keeping that grip.', 'Lower with control.'] });
@@ -1416,10 +1416,22 @@ var F3 = (function () {
   if (!window.THREE) return null;
   var T = THREE, S = 0.0125; // 2D units -> metres-ish
   var R = null, scene, cam, floor, shadowDisc, key, fill;
-  var parts = {}, props = {}, curEx = null, built = false, W = 0, H = 0;
-  var COL = { skin: 0xe8ebf0, skinDark: 0xbfc5cf, muscle: 0xa5170d, shoe: 0x2b313d, iron: 0x2a303b, rim: 0x7c879e, bench: 0x39414f, pad: 0x1d222b, bar: 0xb9c0cc };
+  var parts = {}, props = {}, curEx = null, built = false, W = 0, H = 0, MO = [];
+  var COL = { skin: 0xd7dbe1, skinDark: 0xb9bfc8, muscle: 0xd42a1f, shoe: 0x2b313d, iron: 0x2a303b, rim: 0x7c879e, bench: 0x39414f, pad: 0x1d222b, bar: 0xb9c0cc };
 
   function mat(c, r, m) { return new T.MeshStandardMaterial({ color: c, roughness: r == null ? .5 : r, metalness: m || 0 }); }
+  // muscle-fibre look: fine streaks that run along each muscle
+  function fiberTex(base, line, n, alpha) {
+    var c = document.createElement('canvas'); c.width = 128; c.height = 256;
+    var g = c.getContext('2d'), seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    g.fillStyle = base; g.fillRect(0, 0, 128, 256); g.strokeStyle = line;
+    for (var i = 0; i < n; i++) {
+      var x = rnd() * 128; g.globalAlpha = alpha * (.35 + rnd() * .65); g.lineWidth = .5 + rnd() * 1.4;
+      g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + rnd() * 8 - 4, 85, x + rnd() * 8 - 4, 170, x + rnd() * 4 - 2, 256); g.stroke();
+    }
+    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+  }
   var M = {};
   function init() {
     if (R) return true;
@@ -1428,16 +1440,19 @@ var F3 = (function () {
     } catch (e) { R = null; return false; }
     R.setPixelRatio(1);
     R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .9;
     scene = new T.Scene();
     cam = new T.PerspectiveCamera(30, 1, .1, 50);
-    var hemi = new T.HemisphereLight(0xffffff, 0x3a4256, .75); scene.add(hemi);
-    key = new T.DirectionalLight(0xffffff, 1.35); key.position.set(1.6, 3.2, 2.2); key.castShadow = true;
+    var hemi = new T.HemisphereLight(0xffffff, 0x3a4256, .55); scene.add(hemi);
+    key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(1.6, 3.2, 2.2); key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -1.6; key.shadow.camera.right = 1.6; key.shadow.camera.top = 1.6; key.shadow.camera.bottom = -1.6; key.shadow.radius = 6; key.shadow.bias = -0.0008;
     scene.add(key);
     fill = new T.DirectionalLight(0xbfd2ff, .45); fill.position.set(-2, 1.2, -1); scene.add(fill);
     var rimL = new T.DirectionalLight(0xffe2b0, .5); rimL.position.set(-1, 2, 2.5); scene.add(rimL);
-    M.skin = mat(COL.skin, .42); M.joint = mat(COL.skinDark, .45); M.mus = new T.MeshStandardMaterial({ color: COL.muscle, roughness: .45, emissive: 0x3a0603, emissiveIntensity: .3 }); M.shoe = mat(COL.shoe, .7);
+    M.skin = new T.MeshStandardMaterial({ color: 0xffffff, map: fiberTex('#c9ced6', '#6f7887', 95, .38), roughness: .5 });
+    M.joint = new T.MeshStandardMaterial({ color: 0xffffff, map: fiberTex('#c3c8d0', '#8e96a3', 40, .2), roughness: .55 });
+    M.mus = new T.MeshStandardMaterial({ color: 0xffffff, map: fiberTex('#d52a1e', '#520602', 120, .62), roughness: .45, emissive: 0x4a0804, emissiveIntensity: .22 });
+    M.shoe = M.joint;
     M.iron = mat(COL.iron, .55, .4); M.rim = mat(COL.rim, .4, .6); M.bench = mat(COL.bench, .6); M.pad = mat(COL.pad, .8); M.bar = mat(COL.bar, .25, .9);
     floor = new T.Mesh(new T.CircleGeometry(1.5, 48), new T.ShadowMaterial({ opacity: .32 }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -1462,16 +1477,33 @@ var F3 = (function () {
     parts.uaN = seg(.046, .038, L.UA * s, M.skin); parts.faN = seg(.036, .027, L.FA * s, M.skin);
     parts.uaF = seg(.046, .038, L.UA * s, M.skin); parts.faF = seg(.036, .027, L.FA * s, M.skin);
     // torso: lathe profile (hips -> waist -> chest -> shoulders)
-    var pts = [[0, 0], [.11, .01], [.13, .06], [.115, .13], [.11, .19], [.13, .26], [.145, .31], [.13, .34], [.07, .355], [0, .36]].map(function (p) { return new T.Vector2(p[0], p[1] * (L.T * s / .36)); });
+    var pts = [[0, 0], [.1, .01], [.122, .055], [.108, .13], [.11, .18], [.135, .25], [.155, .3], [.15, .335], [.08, .355], [0, .36]].map(function (p) { return new T.Vector2(p[0], p[1] * (L.T * s / .36)); });
     var tg = new T.LatheGeometry(pts, 32); tg.scale(1, 1, .62);
     parts.torso = new T.Mesh(tg, M.skin); parts.torso.castShadow = true; scene.add(parts.torso);
     parts.pelvis = blob(.105, .07, .075, M.skin);
-    parts.chest = blob(.11, .075, .06, M.mus); parts.abs = blob(.075, .1, .05, M.mus); parts.back = blob(.12, .09, .05, M.mus); parts.glute = blob(.1, .07, .07, M.mus);
+    // muscles: skin-coloured, turn red when an exercise works them
+    function addT(key, t, f, l, rx, ry, rz) { MO.push({ ty: 't', key: key, t: t, f: f, l: l, m: blob(rx, ry, rz, M.skin) }); }
+    function addL(bone, side, key, t, off, rx, ry, rz) { ['N', 'F'].forEach(function (sd) { MO.push({ ty: 'l', bone: bone + sd, key: key, t: t, off: side === 'a' ? off : -off, m: blob(rx, ry, rz, M.skin) }); }); }
+    [-1, 1].forEach(function (sd) {
+      addT('chest', .8, .062, sd * .062, .072, .052, .036);
+      addT('obl', .4, .03, sd * .098, .03, .075, .045);
+      addT('back', .66, -.045, sd * .098, .05, .11, .04);
+      addT('lowback', .3, -.058, sd * .026, .024, .075, .026);
+      addT('glute', -.02, -.07, sd * .052, .066, .07, .056);
+      [.63, .5, .37].forEach(function (r) { addT('abs', r, .062, sd * .028, .028, .027, .013); });
+    });
+    addT('back', .93, -.03, 0, .085, .04, .05);
+    addL('ua', 'a', 'bi', .55, .026, .033, .064, .031);
+    addL('ua', 'p', 'tri', .45, .026, .034, .074, .032);
+    addL('fa', 'a', 'fa', .28, .012, .032, .058, .031);
+    addL('th', 'a', 'quad', .5, .034, .058, .12, .05);
+    addL('th', 'p', 'ham', .52, .03, .05, .11, .047);
+    addL('sh', 'p', 'sh', .3, .022, .04, .072, .04);
     parts.neck = seg(.04, .036, .07, M.skin);
     parts.head = blob(.085, .1, .09, M.skin);
-    parts.dN = blob(.06, .055, .055, M.skin); parts.dF = blob(.06, .055, .055, M.skin);
-    parts.hN = blob(.035, .045, .03, M.joint); parts.hF = blob(.035, .045, .03, M.joint);
-    parts.fN = blob(.105, .04, .045, M.shoe); parts.fF = blob(.105, .04, .045, M.shoe);
+    parts.dN = blob(.066, .06, .062, M.skin); parts.dF = blob(.066, .06, .062, M.skin);
+    parts.hN = blob(.035, .045, .03, M.skin); parts.hF = blob(.035, .045, .03, M.skin);
+    parts.fN = blob(.1, .034, .042, M.skin); parts.fF = blob(.1, .034, .042, M.skin);
     built = true;
   }
   var UP = new T.Vector3(0, 1, 0), tmpV = new T.Vector3(), tmpQ = new T.Quaternion();
@@ -1536,10 +1568,10 @@ var F3 = (function () {
     // limbs
     place(parts.thN, J.hpN, J.kn); place(parts.shN, J.kn, J.an); place(parts.thF, J.hpF, J.kn2); place(parts.shF, J.kn2, J.an2);
     place(parts.uaN, J.shN, J.el); place(parts.faN, J.el, J.wr); place(parts.uaF, J.shF, J.el2); place(parts.faF, J.el2, J.wr2);
-    setMat(parts.thN, mu.th ? M.mus : M.skin); setMat(parts.thF, mu.th ? M.mus : M.skin);
-    setMat(parts.shN, mu.sh ? M.mus : M.skin); setMat(parts.shF, mu.sh ? M.mus : M.skin);
-    setMat(parts.uaN, mu.ua ? M.mus : M.skin); setMat(parts.uaF, mu.ua ? M.mus : M.skin);
-    setMat(parts.faN, mu.fa ? M.mus : M.skin); setMat(parts.faF, mu.fa ? M.mus : M.skin);
+    setMat(parts.thN, M.skin); setMat(parts.thF, M.skin);
+    setMat(parts.shN, M.skin); setMat(parts.shF, M.skin);
+    setMat(parts.uaN, M.skin); setMat(parts.uaF, M.skin);
+    setMat(parts.faN, M.skin); setMat(parts.faF, M.skin);
     // torso basis
     var up = J.sh.clone().sub(J.hip).normalize(), lat = new T.Vector3(0, 0, 1), fwd = new T.Vector3().crossVectors(up, lat).normalize();
     lat.crossVectors(fwd, up).normalize();
@@ -1552,10 +1584,28 @@ var F3 = (function () {
     // fwd points to chest side? choose sign so that chest faces the direction the figure faces (+x in side view)
     var faceSign = fr ? 1 : (fwd.x >= 0 ? 1 : -1);
     if (fr) faceSign = fwd.x >= 0 ? 1 : -1;
-    onTorso(parts.chest, .78, .06 * faceSign, mu.chest);
-    onTorso(parts.abs, .38, .062 * faceSign, mu.abs);
-    onTorso(parts.back, .74, -.06 * faceSign, mu.back || mu.lowback);
-    onTorso(parts.glute, .02, -.07 * faceSign, mu.glute);
+    var Fw = fwd.clone().multiplyScalar(faceSign), Tl = LEN.T * S;
+    // which way each limb's front faces: follow the bend at hip, knee, shoulder and elbow
+    var axis = fr ? Fw.clone() : lat.clone(), down = up.clone().negate();
+    function rotAb(from, to, v) { var c = new T.Vector3().crossVectors(from, to); return v.clone().applyAxisAngle(axis, Math.atan2(c.dot(axis), from.dot(to))); }
+    var B = {};
+    [['N', J.shN, J.el, J.wr, J.hpN, J.kn, J.an], ['F', J.shF, J.el2, J.wr2, J.hpF, J.kn2, J.an2]].forEach(function (q) {
+      var dUa = q[2].clone().sub(q[1]).normalize(), dFa = q[3].clone().sub(q[2]).normalize(), dTh = q[5].clone().sub(q[4]).normalize(), dSh = q[6].clone().sub(q[5]).normalize();
+      var aUa = rotAb(down, dUa, Fw), aFa = rotAb(dUa, dFa, aUa), aTh = rotAb(down, dTh, Fw), aSh = rotAb(dTh, dSh, aTh);
+      B['ua' + q[0]] = [q[1], q[2], dUa, aUa]; B['fa' + q[0]] = [q[2], q[3], dFa, aFa]; B['th' + q[0]] = [q[4], q[5], dTh, aTh]; B['sh' + q[0]] = [q[5], q[6], dSh, aSh];
+    });
+    MO.forEach(function (o) {
+      var on = o.key === 'obl' ? (mu.obl || mu.abs) : mu[o.key];
+      o.m.material = on ? M.mus : M.skin;
+      if (o.ty === 't') {
+        o.m.position.copy(J.hip).addScaledVector(up, o.t * Tl).addScaledVector(Fw, o.f).addScaledVector(lat, o.l);
+        o.m.quaternion.copy(parts.torso.quaternion);
+      } else {
+        var b = B[o.bone], len = b[0].distanceTo(b[1]), an = b[3].clone().addScaledVector(b[2], -b[3].dot(b[2])).normalize();
+        o.m.position.copy(b[0]).addScaledVector(b[2], o.t * len).addScaledVector(an, o.off);
+        o.m.quaternion.setFromUnitVectors(UP, b[2]);
+      }
+    });
     var nb = J.sh.clone().addScaledVector(up, .01);
     place(parts.neck, nb, J.head);
     parts.head.position.copy(J.head); parts.head.quaternion.copy(parts.neck.quaternion);
