@@ -1,7 +1,7 @@
 {
- "name": "Forma",
- "short_name": "Forma",
- "description": "Weekly home and gym workout plans with set tracking.",
+ "name": "Ascend",
+ "short_name": "Ascend",
+ "description": "Your daily gym partner: strength, stamina and calisthenics, from beginner to expert.",
  "id": "./",
  "start_url": "./index.html",
  "scope": "./",
