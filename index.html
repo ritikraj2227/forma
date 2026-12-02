@@ -779,6 +779,11 @@ function prepEx(ex) {
   ex.ax = ex.ax || 'an'; ex.ay = ex.ay || 'feet'; ex.gy = ex.gy || 0;
   ex.T = ex.T || 2.4;
   ex.move = !!(ex.qB.dx || ex.qB.dy);
+  ex.cyc = !!(ex.gait || ex.crank || ex.T < 1.3);
+  if (ex.crank) {
+    var KA = fk(ex.qA, ex.front).an, KB = fk(ex.qB, ex.front).an, cc = [(KA[0] + KB[0]) / 2, (KA[1] + KB[1]) / 2];
+    ex.crank = { c: cc, r: Math.hypot(KA[0] - cc[0], KA[1] - cc[1]), a0: Math.atan2(KA[1] - cc[1], KA[0] - cc[0]) };
+  }
   ex.axT = 60;
   // translation in pose A
   var PA = fk(ex.qA, ex.front);
@@ -801,13 +806,56 @@ function prepEx(ex) {
   return ex;
 }
 
+/* ---------- Motion: natural rep tempo, follow-through, strides and pedalling ---------- */
+function easeIO(x) { return x <= 0 ? 0 : x >= 1 ? 1 : .5 - .5 * Math.cos(Math.PI * x); }
+// one cycle (phase 0..1) -> blend 0..1..0 between pose A and pose B
+function profU(ex, ph) {
+  ph -= Math.floor(ph);
+  if (ex.cyc) return .5 - .5 * Math.cos(2 * Math.PI * ph);          // rhythmic moves swing like a pendulum
+  // reps: short pause, lift, short pause at the top, slower lowering
+  if (ph < .05) return 0;
+  if (ph < .45) return easeIO((ph - .05) / .4);
+  if (ph < .53) return 1;
+  if (ph < .97) return 1 - easeIO((ph - .53) / .44);
+  return 0;
+}
+var LAG = { f: 1, f2: 1, s: 1, s2: 1, hd: 1.8 };   // forearms, shins and head trail slightly behind
+function qAt(ex, u) {
+  var A = ex.qA, B = ex.qB, q, ph, base;
+  if (typeof u === 'number') { base = u; ph = Math.acos(1 - 2 * Math.min(1, Math.max(0, u))) / (2 * Math.PI); q = lerpPose(A, B, u); }
+  else {
+    ph = u.ph; base = profU(ex, ph); q = {};
+    var lag = ex.cyc ? .045 : .022;
+    for (var k in A) { var L = LAG[k], w = L ? profU(ex, ph - lag * L) : base; q[k] = A[k] + (B[k] - A[k]) * w; }
+  }
+  if (ex.gait) {
+    // a real stride: each leg swings forward with a bent knee, plants, and pushes back; arms swing opposite; the body bobs
+    var G = ex.gait, P2 = 2 * Math.PI, ph0 = P2 * ph;
+    var bmp = function (x, c, w) { var d = Math.atan2(Math.sin(x - c), Math.cos(x - c)) / w; return Math.exp(-d * d); };
+    var leg = function (x) { var l = G.l0 + G.la * Math.cos(x); return [l, l - (G.kb + G.ksw * bmp(x, 1.3 * Math.PI, .42 * Math.PI) + G.kst * bmp(x, .4 * Math.PI, .3 * Math.PI))]; };
+    var arm = function (x) { var a = G.a0 - G.aa * Math.cos(x); return [a, a + G.ef]; };
+    var LN = leg(ph0), LF = leg(ph0 + Math.PI), AN = arm(ph0), AF = arm(ph0 + Math.PI);
+    q.l = LN[0]; q.s = LN[1]; q.l2 = LF[0]; q.s2 = LF[1]; q.a = AN[0]; q.f = AN[1]; q.a2 = AF[0]; q.f2 = AF[1];
+    q.lift = (q.lift || 0) + (G.run ? G.b * (1 + Math.cos(2 * ph0)) / 2 : G.b * (1 - Math.cos(2 * ph0)) / 2);
+  }
+  q._ph = ph;
+  return q;
+}
 function framePts(ex, u, raw) {
-  var q = lerpPose(ex.qA, ex.qB, u);
+  var q = qAt(ex, u);
   var P = fk(q, ex.front), tx, ty;
   if (ex.move) { tx = ex.trA[0] + q.dx; ty = ex.trA[1] + q.dy; }
   else { tx = ex.axT - P[ex.ax][0]; ty = (GROUND - ex.gy) - yRef(P, ex.ay); }
   ty -= q.lift;
   shiftP(P, tx, ty);
+  if (ex.crank && !raw) {
+    // pedals go round in a circle, not back and forth
+    var cr = ex.crank, th = 2 * Math.PI * q._ph, sgc = ex.ps && ex.ps.leg !== undefined ? ex.ps.leg : -1;
+    [['hpN', 'kn', 'an', cr.a0], ['hpF', 'kn2', 'an2', cr.a0 + Math.PI]].forEach(function (L) {
+      var hp = P[L[0]], tg = [hp[0] + cr.c[0] + cr.r * Math.cos(L[3] + th), hp[1] + cr.c[1] + cr.r * Math.sin(L[3] + th)];
+      var r = ik(hp, tg, LEN.TH, LEN.SH, sgc); P[L[1]] = r.mid; P[L[2]] = r.end.slice();
+    });
+  }
   if (ex.pinT && !raw) {
     for (var k in ex.pinT) {
       var d = PIN[k], isArm = d[2] === 'arm';
@@ -898,7 +946,7 @@ var MUSCLE_WORDS = [
   [/chest/, ['chest']], [/tricep/, ['ua', 'tri']], [/bicep/, ['ua', 'bi']], [/forearm|grip/, ['fa']],
   [/shoulder|delt/, ['delt']], [/lats|upper back|mid back|rear shoulder|traps|(^|\W)back/, ['back']], [/lower back|spine/, ['lowback']],
   [/abs|core/, ['abs']], [/oblique/, ['abs', 'obl']], [/glute|hip/, ['glute']], [/quad/, ['th', 'quad']], [/hamstring/, ['th', 'ham']], [/calves|calf/, ['sh']],
-  [/legs/, ['th', 'quad', 'ham', 'sh', 'glute']], [/full body/, ['chest', 'abs', 'th', 'quad', 'delt']]
+  [/legs/, ['th', 'quad', 'ham', 'sh', 'glute']]
 ];
 function musclesOf(ex) {
   if (ex._mu) return ex._mu;
@@ -1046,9 +1094,9 @@ function drawBreath(c, ex, t, col) {
 }
 
 function repU(ex, timeSec) {
-  // one rep = out and back; "smootherstep" eases speed and acceleration to zero at both ends, so the turn feels like a natural pause, not a stop
-  var T = ex.T >= 1.8 ? ex.T * 1.2 : ex.T, ph = (timeSec % T) / T, q = ph < .5 ? ph * 2 : 2 - ph * 2;
-  return q * q * q * (q * (q * 6 - 15) + 10);
+  // where we are in the rep cycle; framePts turns this into a natural tempo with follow-through
+  var T = ex.T >= 1.8 ? ex.T * 1.2 : ex.T;
+  return { ph: (timeSec % T) / T };
 }
 var easeU = repU;
 function drawEx(c, ex, timeSec, col, still) {
@@ -1214,7 +1262,7 @@ X('hcurl', { n: 'Hammer curl', tg: 'Biceps · forearms', T: 2, props: ['db'], A:
   how: ['Hold dumbbells with palms facing each other.', 'Curl up keeping that grip.', 'Lower with control.'] });
 
 /* Gym — legs */
-X('bsq', { n: 'Dumbbell squat', tg: 'Quads · glutes', T: 2.6, props: ['plate'], A: { a: -42, f: 178 }, B: { t: 140, l: 88, s: -28, a: -80, f: 140 },
+X('bsq', { n: 'Dumbbell squat', tg: 'Quads · glutes', T: 2.6, props: ['db'], A: { a: -42, f: 178 }, B: { t: 140, l: 88, s: -28, a: -80, f: 140 },
   how: ['Hold a dumbbell in each hand at your sides, feet shoulder-width.', 'Brace your core and sit down to at least parallel.', 'Drive up through your whole foot.', 'Before your working sets, do 2 lighter warm-up sets (about 50% and 75% of the weight).'] });
 X('lpress', { n: 'Leg press', tg: 'Quads · glutes', T: 2.4, ax: 'hip', ay: 'hip', gy: 18, props: ['incline', 'pad'], A: { t: -125, hd: -15, l: 125, s: 128, a: 60, f: 60 }, B: { t: -125, hd: -15, l: 172, s: 85, a: 60, f: 60 },
   how: ['Feet shoulder-width in the middle of the platform.', 'Lower until knees reach about 90°.', 'Press back up without locking your knees.'] });
@@ -1242,13 +1290,13 @@ X('frr', { n: 'Front raise', tg: 'Front shoulders', T: 2, props: ['db'], A: { a:
   how: ['Dumbbells in front of your thighs.', 'Raise straight arms to shoulder height.', 'Lower with control.'] });
 
 /* Gym — cardio & core */
-X('run', { n: 'Running intervals', tg: 'Stamina · heart', T: 0.6, ax: 'hip', gy: 6, props: ['tread'], A: { t: 172, l: 40, s: 15, l2: -30, s2: -85, a: -40, f: 20, a2: 55, f2: 130 }, B: { t: 172, l: -30, s: -85, l2: 40, s2: 15, a: 55, f: 130, a2: -40, f2: 20 },
+X('run', { n: 'Running intervals', tg: 'Stamina · heart', T: 0.6, ax: 'hip', gy: 6, props: ['tread'], gait: { l0: 6, la: 36, kb: 14, ksw: 92, kst: 22, a0: 6, aa: 42, ef: 72, b: 2.6, run: 1 }, A: { t: 172, l: 40, s: 15, l2: -30, s2: -85, a: -40, f: 20, a2: 55, f2: 130 }, B: { t: 172, l: -30, s: -85, l2: 40, s2: 15, a: 55, f: 130, a2: -40, f2: 20 },
   how: ['Each set = a fast run you can just hold (in place, outside or on a treadmill).', 'Rest time = walk slowly.', 'Land softly on the front of your foot.'] });
-X('walk', { n: 'Incline walk', tg: 'Easy cardio · recovery', T: 1.2, ax: 'hip', gy: 6, props: ['tread'], A: { l: 22, s: 15, l2: -18, s2: -30, a: -20, f: -10, a2: 20, f2: 30 }, B: { l: -18, s: -30, l2: 22, s2: 15, a: 20, f: 30, a2: -20, f2: -10 },
+X('walk', { n: 'Incline walk', tg: 'Easy cardio · recovery', T: 1.2, ax: 'hip', gy: 6, props: ['tread'], gait: { l0: 2, la: 21, kb: 4, ksw: 48, kst: 10, a0: 2, aa: 20, ef: 14, b: 1 }, A: { l: 22, s: 15, l2: -18, s2: -30, a: -20, f: -10, a2: 20, f2: 30 }, B: { l: -18, s: -30, l2: 22, s2: 15, a: 20, f: 30, a2: -20, f2: -10 },
   how: ['Set the incline to 5–8%.', 'Walk at a pace where you can still talk.', 'Do not hold the rails.'] });
 X('row', { n: 'Rowing machine', tg: 'Full body · stamina', T: 1.8, ay: 'hip', gy: 14, props: ['rail'], A: { t: 148, l: 150, s: 62, a: 90, f: 90 }, B: { t: 192, l: 95, s: 95, a: -65, f: 95 },
   how: ['Push with legs first, then lean back, then pull arms.', 'Return in reverse: arms, body, then knees.', 'Keep a steady, strong rhythm.'] });
-X('bike', { n: 'Exercise bike', tg: 'Legs · stamina', T: 0.9, ax: 'hip', ay: 'hip', gy: 34, props: ['bike'], A: { t: 160, hd: -10, l: 75, s: 15, l2: 30, s2: -25, a: 60, f: 60 }, B: { t: 160, hd: -10, l: 30, s: -25, l2: 75, s2: 15, a: 60, f: 60 },
+X('bike', { n: 'Exercise bike', tg: 'Legs · stamina', T: 0.9, ax: 'hip', ay: 'hip', gy: 34, props: ['bike'], crank: 1, A: { t: 160, hd: -10, l: 75, s: 15, l2: 30, s2: -25, a: 60, f: 60 }, B: { t: 160, hd: -10, l: 30, s: -25, l2: 75, s2: 15, a: 60, f: 60 },
   how: ['Seat height: slight knee bend at the bottom.', 'Pedal at an effort where talking is hard.', 'Ease off during rest time.'] });
 X('ccrunch', { n: 'Cable crunch', tg: 'Abs', T: 2.2, ax: 'kn', ay: 'low', props: ['cable'], cab: [6, -4], A: { t: 172, l: 0, s: -90, a: 165, f: -20 }, B: { t: 95, hd: -20, l: 5, s: -90, a: 88, f: -97 },
   how: ['Kneel facing the high pulley, rope by your head.', 'Crunch down, bringing elbows toward your knees.', 'Hips stay still. Return slowly.'] });
@@ -1293,7 +1341,7 @@ X('sigh', { n: 'Cyclic sighing', tg: 'Calm down · recovery', kind: 'breath', pa
 /* ---------- Ascend additions: gym variations, skill ladders, stamina ---------- */
 function like(id, base, o) {
   var b = EX[base], c = {};
-  ['T', 'ax', 'ay', 'gy', 'pin', 'ps', 'props', 'cab', 'A', 'B', 'front', 'bp'].forEach(function (k) { if (b[k] !== undefined) c[k] = b[k]; });
+  ['T', 'ax', 'ay', 'gy', 'pin', 'ps', 'props', 'cab', 'A', 'B', 'front', 'bp', 'gait', 'crank'].forEach(function (k) { if (b[k] !== undefined) c[k] = b[k]; });
   for (var k in o) c[k] = o[k];
   X(id, c);
 }
@@ -1328,9 +1376,9 @@ like('icurl', 'ezcurl', { n: 'Incline dumbbell curl', tg: 'Biceps (long head)',
 like('cbcurl', 'ezcurl', { n: 'Cable curl', tg: 'Biceps', props: ['cable'], cab: [16, 0],
   how: ['Hold the bar at a low pulley, palms up.', 'Curl it up keeping your elbows at your sides.', 'Lower slowly.'] });
 /* legs */
-like('bbsq', 'bsq', { n: 'Barbell back squat', tg: 'Quads · glutes · core',
+like('bbsq', 'bsq', { n: 'Barbell back squat', tg: 'Quads · glutes · core', props: ['plate'],
   how: ['Set the bar in the rack at shoulder height and rest it on your upper back.', 'Brace your core and sit down to at least parallel.', 'Drive up through your whole foot.', 'Do 2 lighter warm-up sets first. Use the safety bars.'] });
-like('pbsq', 'bsq', { n: 'Pause back squat', tg: 'Quads · glutes · control',
+like('pbsq', 'bsq', { n: 'Pause back squat', tg: 'Quads · glutes · control', props: ['plate'],
   how: ['Squat as normal with the bar on your upper back.', 'Hold still at the bottom for 2 seconds.', 'Drive up hard. Use a lighter weight than normal squats.'] });
 like('dbrdl', 'rdl', { n: 'Dumbbell Romanian deadlift', tg: 'Hamstrings · glutes', props: ['db'],
   how: ['Hold dumbbells in front of your thighs, knees soft.', 'Push your hips back and slide the weights down your legs.', 'Stop at a hamstring stretch, then squeeze your glutes to stand.'] });
@@ -1523,7 +1571,7 @@ var F3 = (function () {
       addT('back', .66, -.045, sd * .098, .05, .11, .04);
       addT('lowback', .3, -.058, sd * .026, .024, .075, .026);
       addT('glute', -.02, -.07, sd * .052, .066, .07, .056);
-      [.63, .5, .37].forEach(function (r) { addT('abs', r, .062, sd * .028, .028, .027, .013); });
+      [.63, .5, .37].forEach(function (r) { addT('abs', r, .058, sd * .027, .03, .034, .016); });
     });
     addT('back', .93, -.03, 0, .085, .04, .05);
     addL('ua', 'a', 'bi', .55, .026, .033, .064, .031);
@@ -1571,8 +1619,31 @@ var F3 = (function () {
     }
     if (name === 'box') { var b = new T.Mesh(new T.BoxGeometry(.28, 1, .26), M.bench); g.add(b); }
     if (name === 'pullbar') {
-      var pb = new T.Mesh(new T.CylinderGeometry(.01, .01, .7, 12), M.bar); pb.rotation.x = Math.PI / 2; g.add(pb);
-      [-1, 1].forEach(function (sd) { var po = new T.Mesh(new T.BoxGeometry(.035, 2.6, .035), M.bench); po.position.set(0, 1.3, sd * .35); g.add(po); });
+      var pb = new T.Mesh(new T.CylinderGeometry(.01, .01, 1.3, 12), M.bar); pb.rotation.x = Math.PI / 2; g.add(pb);
+      [-1, 1].forEach(function (sd) { var po = new T.Mesh(new T.BoxGeometry(.035, 2.6, .035), M.bench); po.position.set(-.06, 1.3, sd * .62); g.add(po); });
+    }
+    if (name === 'tread') {
+      var dk = new T.Mesh(new T.BoxGeometry(1.15, .04, .46), M.bench); dk.position.y = .02; g.add(dk);
+      var belt = new T.Mesh(new T.BoxGeometry(1.05, .012, .38), M.pad); belt.position.y = .045; g.add(belt);
+      [-1, 1].forEach(function (sd) { var up = new T.Mesh(new T.BoxGeometry(.04, .95, .04), M.bench); up.position.set(.56, .5, sd * .22); up.rotation.z = .12; g.add(up); });
+      var con = new T.Mesh(new T.BoxGeometry(.12, .07, .5), M.pad); con.position.set(.5, 1, 0); g.add(con);
+    }
+    if (name === 'bike') {
+      var seat = new T.Mesh(new T.BoxGeometry(.2, .05, .12), M.pad); g.add(seat); g.userData.seat = seat;
+      var post = new T.Mesh(new T.BoxGeometry(.04, 1, .04), M.bench); g.add(post); g.userData.post = post;
+      var fly = new T.Mesh(new T.CylinderGeometry(.16, .16, .05, 36), M.iron); fly.rotation.x = Math.PI / 2; g.add(fly); g.userData.fly = fly;
+      var hub = new T.Mesh(new T.CylinderGeometry(.05, .05, .2, 20), M.rim); hub.rotation.x = Math.PI / 2; g.add(hub); g.userData.hub = hub;
+      var base = new T.Mesh(new T.BoxGeometry(.9, .04, .4), M.bench); g.add(base); g.userData.base = base;
+      var stem = new T.Mesh(new T.BoxGeometry(.04, 1, .04), M.bench); g.add(stem); g.userData.stem = stem;
+      var hb = new T.Mesh(new T.CylinderGeometry(.012, .012, .42, 10), M.bar); hb.rotation.x = Math.PI / 2; g.add(hb); g.userData.hb = hb;
+    }
+    if (name === 'rower') {
+      var rl = new T.Mesh(new T.BoxGeometry(1.05, .05, .12), M.bench); g.add(rl); g.userData.rail = rl;
+      var rs = new T.Mesh(new T.BoxGeometry(.24, .05, .2), M.pad); g.add(rs); g.userData.seat = rs;
+      var fw = new T.Mesh(new T.CylinderGeometry(.17, .17, .1, 36), M.iron); fw.rotation.x = Math.PI / 2; g.add(fw); g.userData.fly = fw;
+      var ch = new T.Mesh(new T.CylinderGeometry(.004, .004, 1, 6).translate(0, .5, 0), M.bar); g.add(ch); g.userData.chain = ch;
+      var hd2 = new T.Mesh(new T.CylinderGeometry(.012, .012, .36, 10), M.bar); hd2.rotation.x = Math.PI / 2; g.add(hd2); g.userData.handle = hd2;
+      [-1, 1].forEach(function (sd) { var ft = new T.Mesh(new T.BoxGeometry(.16, .03, .1), M.pad); ft.userData.sd = sd; g.add(ft); (g.userData.feet = g.userData.feet || []).push(ft); });
     }
     if (name === 'kb') { var k = new T.Mesh(new T.SphereGeometry(.055, 20, 14), M.iron); k.position.y = -.05; g.add(k); var hd = new T.Mesh(new T.TorusGeometry(.028, .008, 8, 20), M.iron); hd.position.y = 0; g.add(hd); }
     g.traverse(function (x) { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; } });
@@ -1665,6 +1736,25 @@ var F3 = (function () {
       var tgt = pr.indexOf('boxF') >= 0 ? J.an : pr.indexOf('boxR') >= 0 ? J.an2 : J.wr;
       var hgt = Math.max(.05, tgt.y - .03); bx.scale.set(.8, hgt, 1); bx.position.set(tgt.x, hgt / 2, 0);
     }
+    if (pr.indexOf('tread') >= 0) { var tr = prop('tread'); tr.visible = true; tr.position.set(J.hip.x, 0, 0); }
+    if (pr.indexOf('bike') >= 0) {
+      var bk = prop('bike'), U = bk.userData; bk.visible = true; bk.position.set(0, 0, 0);
+      var cx = (J.an.x + J.an2.x) / 2, cy = (J.an.y + J.an2.y) / 2, sy = J.hip.y - .07;
+      U.seat.position.set(J.hip.x - .02, sy, 0);
+      U.post.scale.y = Math.max(.05, sy - .02); U.post.position.set(J.hip.x + .02, sy / 2, 0);
+      U.hub.position.set(cx, cy, 0); U.fly.position.set(cx + .22, cy + .04, 0);
+      U.base.position.set(cx - .05, .02, 0);
+      var hy = J.sh.y - .12, hx = Math.max(J.wr.x, cx + .3); U.stem.scale.y = hy; U.stem.position.set(hx - .02, hy / 2, 0); U.hb.position.set(hx, hy, 0);
+    }
+    if (pr.indexOf('rail') >= 0) {
+      var rw = prop('rower'), RU = rw.userData; rw.visible = true;
+      var ry = Math.max(.08, J.hip.y - .09), fx = Math.max(J.an.x, J.an2.x) + .3;
+      RU.rail.position.set(fx - .5, ry - .05, 0); RU.seat.position.set(J.hip.x, ry, 0);
+      RU.fly.position.set(fx, ry + .12, 0);
+      RU.feet.forEach(function (ft) { ft.position.set(Math.max(J.an.x, J.an2.x) + .02, Math.min(J.an.y, J.an2.y) - .04, ft.userData.sd * .08); ft.rotation.z = .9; });
+      var hm = J.wr.clone().add(J.wr2).multiplyScalar(.5); hm.z = 0; RU.handle.position.copy(hm);
+      var fp = new T.Vector3(fx, ry + .12, 0); place(RU.chain, hm, fp); RU.chain.scale.y = hm.distanceTo(fp);
+    }
     if (pr.indexOf('pullbar') >= 0) { var pb = prop('pullbar'); pb.visible = true; pb.position.set(J.wr.x, J.wr.y, 0); pb.children.slice(1).forEach(function (c) { c.position.y = -J.wr.y / 2; c.scale.y = J.wr.y / 2.6; }); }
     return J;
   }
@@ -1683,14 +1773,19 @@ var F3 = (function () {
     // frame the figure: bounding box over both end poses (cached per exercise)
     if (!ex._box3) {
       var bb = new T.Box3();
-      [0, .5, 1].forEach(function (k) { var JJ = pose(ex, k); for (var n in JJ) bb.expandByPoint(JJ[n]); });
+      var flat = 0;
+      [0, .5, 1].forEach(function (k) {
+        var JJ = pose(ex, k); for (var n in JJ) bb.expandByPoint(JJ[n]);
+        ['bar', 'db', 'db2', 'kb', 'bench', 'table', 'box', 'bike', 'rower'].forEach(function (n) { var o = props[n]; if (o && o.visible) bb.expandByObject(o); });
+        var tu = JJ.sh.clone().sub(JJ.hip).normalize(); if (Math.abs(tu.y) < .6) flat++;
+      });
       bb.expandByPoint(new T.Vector3(bb.min.x, 0, 0));
-      ex._box3 = bb; pose(ex, u);
+      ex._box3 = bb; ex._flat = !ex.front && flat >= 2; pose(ex, u);
     }
     var bb = ex._box3, c = bb.getCenter(new T.Vector3()), sz = bb.getSize(new T.Vector3());
     var fr = !!ex.front, rad = Math.max(sz.x, sz.y, sz.z) * .62 + .18;
     var dist = rad / Math.tan(cam.fov * Math.PI / 360) * (w < h ? h / w : 1) * .95;
-    var dir = fr ? new T.Vector3(.95, .32, .42) : new T.Vector3(.38, .3, .98);
+    var dir = fr ? new T.Vector3(.95, .32, .42) : ex._flat ? new T.Vector3(.22, .55, .95) : new T.Vector3(.38, .3, .98);
     dir.normalize();
     cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c);
     floor.position.set(c.x, 0, c.z);
@@ -2360,7 +2455,7 @@ function media(ex, size) {
 function heroFig(ex) {
   var c = h('canvas', 'hero-fig'); c.setAttribute('aria-hidden', 'true'); requestAnimationFrame(function () { addAnim(c, ex); }); return c; }
 function addAnim(canvas, ex) {
-  var a = { c: canvas, ex: ex, vis: true, t0: Math.random() * 3, still: !!canvas.closest('.media-thumb') };
+  var a = { c: canvas, ex: ex, vis: true, clock: Math.random() * 3, last: 0, still: !!canvas.closest('.media-thumb') };
   anims.push(a);
   if ('IntersectionObserver' in window) { a.io = new IntersectionObserver(function (es) { a.vis = es[0].isIntersecting; }); a.io.observe(canvas); }
   sizeCanvas(a);
@@ -2378,6 +2473,8 @@ function sizeCanvas(a) {
 }
 function clearAnims(keep) { anims = anims.filter(function (a) { var k = keep && keep.contains(a.c); if (!k && a.io) a.io.disconnect(); return k; }); }
 var animHold = 0, liveA = null, liveU = .5;
+// each figure keeps its own clock that only runs while it is drawn, so it never jumps ahead after a pause
+function adv(a, ts, run) { var dt = a.last ? Math.min(.05, Math.max(0, (ts - a.last) / 1000)) : 0; a.last = ts; if (run) a.clock += dt; return a.clock; }
 function tick(ts) {
   rafId = requestAnimationFrame(tick);
   if (!colors) { readColors(); anims.forEach(function (a) { a.drawn = false; }); }
@@ -2393,13 +2490,13 @@ function tick(ts) {
     c.setTransform(a.scale, 0, 0, a.scale, a.ox - VB.x * a.scale, a.oy - VB.y * a.scale);
     if (use3d) {
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, a.c.width, a.c.height);
-      var src = a.still ? F3.still(a.ex, a.c.width, a.c.height) : F3.frame(a.ex, reduced ? .82 : repU(prepEx(a.ex), ts / 1000 + a.t0), a.c.width, a.c.height);
+      var src = a.still ? F3.still(a.ex, a.c.width, a.c.height) : F3.frame(a.ex, reduced ? .82 : repU(prepEx(a.ex), adv(a, ts, true)), a.c.width, a.c.height);
       if (src) { c.drawImage(src, 0, 0); touched = true; }
       if (a.still) a.drawn = true;
       return;
     }
     if (a.still) { if (a.ex.kind === 'breath') drawEx(c, a.ex, 0, colors, true); else { prepEx(a.ex); drawFigure(c, a.ex, .82, colors); } a.drawn = true; }
-    else drawEx(c, a.ex, ts / 1000 + a.t0, colors, reduced);
+    else drawEx(c, a.ex, adv(a, ts, true), colors, reduced);
   });
   if (!live) return;
   var rc = F3.canvas();
@@ -2422,8 +2519,8 @@ function tick(ts) {
   live.gl = rc; live.c.style.display = 'none';
   if (!live.scale) sizeCanvas(live);
   if (!live.c.width) return;
-  if ((performance.now() < animHold || !live.vis) && live.drawn && !touched) return;   // hold still while a screen slides in or when scrolled away
-  liveU = reduced ? .82 : repU(prepEx(live.ex), ts / 1000 + live.t0);
+  if ((performance.now() < animHold || !live.vis) && live.drawn && !touched) { adv(live, ts, false); return; }   // hold still while a screen slides in or when scrolled away
+  liveU = reduced ? .82 : repU(prepEx(live.ex), adv(live, ts, true));
   F3.frame(live.ex, liveU, live.c.width, live.c.height);
   live.drawn = true;
 }
