@@ -1224,6 +1224,32 @@ html[data-theme="light"] .stp { background: rgba(20, 45, 32, .05); }
 html[data-theme="light"] .chip-p { background: rgba(20, 45, 32, .06); }
 html[data-theme="light"] .fl-c.v1, html[data-theme="light"] .lg.fl-ok { background: rgba(20, 45, 32, .14); }
 html[data-theme="light"] .rq .pick.on.rq-1 { background: rgba(20, 45, 32, .08); }
+
+/* ===== Goal, test week, reminders ===== */
+.c-goal { display: grid; gap: 10px; }
+.c-goal.tappable { cursor: pointer; }
+.cg-top { display: flex; align-items: center; gap: 16px; }
+.cg-top b { display: block; font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.cg-top b.acc { color: var(--gold); }
+.cg-top span { font: 500 12.5px var(--sans); color: var(--muted); }
+.cg-arrow { color: var(--faint); font-size: 20px; }
+.cg-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.cg-bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
+.cg-lead { font: 600 16px/1.4 var(--sans); }
+.cg-sub { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.spark { width: 100%; height: 84px; display: block; }
+.sp-goal { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .7; }
+.sp-line { fill: none; stroke: var(--text); stroke-width: 2; opacity: .75; vector-effect: non-scaling-stroke; }
+.sp-dot { fill: var(--gold); }
+.c-dn { color: #E8A27A; }
+.c-val b { color: var(--text); font-weight: 600; }
+.c-fine-top { margin: 0 4px var(--s2); }
+.c-later { display: block; margin: var(--s2) auto 0; color: var(--muted); text-decoration: none; font: 500 14px var(--sans); }
+.c-steps { margin: 4px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.c-steps li::marker { color: var(--gold); font-weight: 700; }
+.sheet-card .c-goal { background: rgba(255, 255, 255, .04); box-shadow: none; }
+html[data-theme="light"] .cg-bar { background: rgba(20, 45, 32, .08); }
+html[data-theme="light"] .sheet-card .c-goal { background: #F3F6F3; }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -3302,6 +3328,8 @@ var CI = {
   check2: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.7 6 7.3 6 10.6A6 6 0 016 14.1c0-3.3 3-6.9 6-10.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  widget: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   theme: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>',
   flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6.5-2.7-6.5-6.3 0-2.6 1.6-4.4 3-6 .4 1.6 1.3 2.6 2.4 3.1-.2-3 1-5.8 3.6-8.3.3 3 1.6 4.7 2.9 6.3 1.1 1.4 2.1 2.8 2.1 4.9C19.5 18.3 15.6 21 12 21z" fill="currentColor"/></svg>',
   trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -3428,15 +3456,29 @@ function scrToday() {
     }
   }
 
+  // test week (every 4th week)
+  if (testWeek() && !tp.pre && st.onb) {
+    var fcDone = doneThisWeek(st.tests), stDone = doneThisWeek(st.stairs);
+    sc.appendChild(secLabel('Test week', fcDone && stDone ? 'Done' : 'Every 4 weeks'));
+    if (!(fcDone && stDone)) sc.appendChild(h('p', 'c-fine c-fine-top', 'This is your lighter week, so you\'re fresh. Beat your starting numbers.'));
+    sc.appendChild(listGroup([
+      listRow({ icon: CI.redo, title: 'Fitness check', sub: fcDone ? 'Done this week' : 'Push-ups, pull-ups, jogging · 2 min', value: fcDone ? '<span class="c-done">' + CI.check2 + '</span>' : null, cls: fcDone ? 'is-done' : 'due', onClick: fcDone ? function () { setTab('progress'); } : openFitnessCheck }),
+      listRow({ icon: CI.stairs, title: '12-floor stair test', sub: stDone ? 'Done this week' : 'Time your climb at the office', value: stDone ? '<span class="c-done">' + CI.check2 + '</span>' : null, cls: stDone ? 'is-done' : 'due', onClick: stDone ? openGoalSheet : openStairTest })
+    ]));
+  }
+
+  // the main goal
+  sc.appendChild(secLabel('Your goal'));
+  sc.appendChild(listGroup([goalRow()]));
+
   // outside the gym
   var stairsDone = actWeek('stairs') > 0, walksN = actWeek('walk');
-  var lastT = (st.stairs || []).slice(-1)[0], testDue = !lastT || (t - fromIso(lastT.date)) / 864e5 >= 28;
   sc.appendChild(secLabel('Outside the gym'));
   sc.appendChild(listGroup([
     listRow({ icon: CI.walk, title: 'Log a walk or cricket', sub: walksN ? walksN + ' walk' + (walksN > 1 ? 's' : '') + ' this week' : 'Night walks help recovery and stamina', onClick: openWalkSheet }),
     listRow({ icon: CI.stairs, title: 'Office stairs', sub: stairsDone ? 'Done this week, nice' : 'Once a week · all 12 floors', value: stairsDone ? '<span class="c-done">' + CI.check2 + '</span>' : null, cls: stairsDone ? 'is-done' : '',
       onClick: stairsDone ? null : openStairsSheet }),
-    testDue ? listRow({ icon: CI.timer, title: 'Monthly stair test', sub: 'Due now · time your 12-floor climb', cls: 'due', onClick: openStairTest }) : null
+    null
   ]));
 
   // level
@@ -3446,7 +3488,89 @@ function scrToday() {
     sc.appendChild(secLabel('Your level'));
     sc.appendChild(listGroup([listRow({ icon: '<span class="c-ring" style="--p:' + (lc.lv === 4 ? 100 : lc.score) + '"></span>', title: LEVELS[lc.lv - 1].name, sub: lc.lv === 4 ? 'Top level reached' : lc.score + '% of the way to ' + lc.next, onClick: openLevelInfo })]));
   }
+
+  // quiet monthly backup nudge (all data lives only on this phone)
+  var bkDays = st.lastBackup ? (t - fromIso(st.lastBackup)) / 864e5 : null, nDone = Object.keys(st.done).length;
+  if ((bkDays == null ? nDone >= 3 : bkDays >= 30) && !(st.bkSnooze && tk < st.bkSnooze)) {
+    sc.appendChild(secLabel('Your data'));
+    sc.appendChild(listGroup([listRow({ icon: ICON.save, title: 'Back up your progress', sub: (st.lastBackup ? 'Last backup ' + Math.floor(bkDays) + ' days ago' : 'Never backed up') + ' · takes 10 seconds', onClick: saveBackup })]));
+    var later = h('button', 'link-btn c-later', 'Remind me next week'); later.onclick = function () { st.bkSnooze = iso(addDays(t, 7)); save(); render('swap'); };
+    sc.appendChild(later);
+  }
   return s;
+}
+/* ================= 12-floor stair goal =================
+   Goal: all 12 floors, still able to talk in short sentences at the top (breath 1-2), under a target time.
+   The first target is 15% faster than the first test; when it's reached, the next one is 10% faster again. */
+function r5(x) { return Math.max(30, Math.round(x / 5) * 5); }
+function stairTests() { return (load().stairs || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); }
+function stairGoal() {
+  var st = load(), tests = stairTests(), base = (st.tests || [])[0];
+  if (!tests.length) return { none: 1, base: base };
+  var first = tests[0], last = tests[tests.length - 1];
+  if (!st.stairGoal) { st.stairGoal = { sec: r5(first.sec * .85), from: first.sec, set: first.date, done: [] }; save(); }
+  var g = st.stairGoal, changed = false, hit;
+  // move the target each time it's reached (a test on or after the day it was set, fast enough and able to talk)
+  while ((hit = tests.filter(function (x) { return x.date >= g.set && x.sec <= g.sec && x.breath <= 2 && !(g.done || []).some(function (d) { return d.on === x.date && d.sec === g.sec; }); })[0])) {
+    (g.done = g.done || []).push({ sec: g.sec, on: hit.date });
+    g.from = hit.sec; g.sec = r5(hit.sec * .9); g.set = hit.date; changed = true;
+    if (g.done.length > 20) break;
+  }
+  if (changed) save();
+  var since = tests.filter(function (x) { return x.date >= g.set; }), pct = g.from > g.sec ? Math.max(0, Math.min(1, (g.from - last.sec) / (g.from - g.sec))) : 0;
+  var eta = null;
+  if (since.length >= 2) {
+    var a = since[0], days = (fromIso(last.date) - fromIso(a.date)) / 864e5, gain = a.sec - last.sec;
+    if (gain > 0 && days > 0) { var wks = Math.ceil((last.sec - g.sec) / (gain / days) / 7); if (wks > 0 && wks <= 52) eta = wks; }
+  }
+  var lastDone = (g.done || []).slice(-1)[0];
+  return { first: first, last: last, tests: tests, target: g.sec, pct: pct, eta: eta, justHit: lastDone && (today() - fromIso(lastDone.on)) / 864e5 <= 14 ? lastDone : null, fastButBreathless: last.sec <= g.sec && last.breath > 2, base: base };
+}
+// every 4th week (the lighter week) is test week: redo the fitness check and the stair test while fresh
+function testWeek() { var cy = cycle(); return cy.phase === 3 && !(cy.cb && cy.cb.easy); }
+function nextTestWeek() { var cy = cycle(), mon = monday(today()); return testWeek() ? mon : addDays(mon, ((3 - cy.phase + 4) % 4 || 4) * 7); }
+function doneThisWeek(list) { var mon = iso(monday(today())); return (list || []).some(function (x) { return x.date >= mon; }); }
+function sparkline(tests, target) {
+  var W = 300, H = 84, pad = 10, vals = tests.map(function (x) { return x.sec; }).concat([target]);
+  var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals), rng = Math.max(10, mx - mn);
+  var y = function (v) { return pad + (v - mn) / rng * (H - 2 * pad); }, x = function (i) { return tests.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (tests.length - 1); };
+  var pts = tests.map(function (t, i) { return x(i).toFixed(1) + ',' + y(t.sec).toFixed(1); }).join(' ');
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + y(target).toFixed(1) + '" y2="' + y(target).toFixed(1) + '" class="sp-goal"/>' +
+    (tests.length > 1 ? '<polyline points="' + pts + '" class="sp-line"/>' : '') + tests.map(function (t, i) { return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(t.sec).toFixed(1) + '" r="' + (i === tests.length - 1 ? 4.5 : 3) + '" class="sp-dot"/>'; }).join('') + '</svg>';
+}
+function goalRow() {
+  var g = stairGoal();
+  if (g.none) return listRow({ icon: CI.stairs, title: '12 floors without losing breath', sub: 'Log your first stair test to set a target time', cls: 'accent', onClick: openStairTest });
+  return listRow({ icon: '<span class="c-ring" style="--p:' + Math.round(g.pct * 100) + '"></span>', title: '12 floors in ' + fmtSec(g.target), sub: 'Last: ' + fmtSec(g.last.sec) + (g.justHit ? ' · goal reached, new target set' : g.eta ? ' · about ' + g.eta + ' week' + (g.eta > 1 ? 's' : '') + ' to go' : ' · ' + Math.round(g.pct * 100) + '% of the way'), onClick: openGoalSheet });
+}
+function goalCard() {
+  var g = stairGoal(), card = h('section', 'c-card c-goal');
+  if (g.none) {
+    card.innerHTML = '<p class="cg-lead">Climb all 12 floors at your office and still talk in short sentences at the top.</p>' + (g.base ? '<p class="cg-sub">Your start: breathing hard at floor&nbsp;' + g.base.floors + '.</p>' : '') + '<p class="cg-sub">Your first test sets the target time.</p>';
+    var b = h('button', 'btn btn-primary btn-wide', 'Log your first stair test'); b.onclick = openStairTest; card.appendChild(b); return card;
+  }
+  card.innerHTML = '<div class="cg-top"><div><b>' + fmtSec(g.last.sec) + '</b><span>Last test</span></div><div class="cg-arrow">→</div><div><b class="acc">' + fmtSec(g.target) + '</b><span>Target</span></div></div>' +
+    '<div class="cg-bar"><i style="width:' + Math.round(g.pct * 100) + '%"></i></div>' + sparkline(g.tests, g.target) +
+    '<p class="cg-sub">' + (g.justHit ? 'You reached ' + fmtSec(g.justHit.sec) + ' on ' + fmtDate(fromIso(g.justHit.on), { day: 'numeric', month: 'short' }) + '. New target set. ' : '') +
+    (g.fastButBreathless ? 'Fast enough already. Now aim to still talk in short sentences at the top. ' : '') +
+    (g.eta ? 'At your current pace, about ' + g.eta + ' week' + (g.eta > 1 ? 's' : '') + ' to go.' : g.tests.length < 2 ? 'Your next test shows how fast you\'re improving.' : 'Keep going. Stamina often jumps after a few weeks.') + '</p>';
+  return card;
+}
+function openGoalSheet() {
+  openSheet(function (card) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Your main goal'));
+    card.appendChild(h('h3', '', '12 floors without losing breath'));
+    card.appendChild(goalCard());
+    var g = stairGoal();
+    if (!g.none) card.appendChild(listGroup(g.tests.slice().reverse().slice(0, 5).map(function (x) { return listRow({ title: fmtSec(x.sec), sub: fmtDate(fromIso(x.date), { day: 'numeric', month: 'short' }) + ' · ' + ['', 'talked easily', 'short sentences', 'couldn\'t talk'][x.breath] }); })));
+    var b = h('button', 'btn btn-ghost btn-wide', 'Log a stair test'); b.onclick = function () { openStairTest(); }; card.appendChild(b);
+  });
+}
+// your numbers at the start vs now
+function sinceStart() {
+  var t = load().tests || []; if (!t.length) return null;
+  var a = t[0], b = t[t.length - 1];
+  return [['Push-ups in a row', a.pu, b.pu, ''], ['Pull-ups in a row', a.pull, b.pull, ''], ['Jogging without stopping', a.jog, b.jog, ' min'], ['Breathing hard at floor', a.floors, b.floors, '']].map(function (r) { return { n: r[0], a: r[1], b: r[2], u: r[3], d: r[2] - r[1] }; });
 }
 var RQ = [
   { k: 'sl', q: 'How did you sleep?', a: ['Badly', 'OK', 'Great'] },
@@ -3636,12 +3760,12 @@ function openSickSheet() {
     ]));
   });
 }
-function stepper2(label, val, step, min, fmt, onChange) {
+function stepper2(label, val, step, min, fmt, onChange, max) {
   var w = h('div', 'stp stp-row'), mi = h('button', 'stp-b', '−'), pl = h('button', 'stp-b', '+'), v = h('span', 'stp-v');
   mi.setAttribute('aria-label', 'Less ' + label); pl.setAttribute('aria-label', 'More ' + label);
   function paint() { v.innerHTML = '<b>' + (fmt ? fmt(val) : val) + '</b><small>' + label + '</small>'; }
   mi.onclick = function () { val = Math.max(min, val - step); paint(); onChange(val); };
-  pl.onclick = function () { val = val + step; paint(); onChange(val); };
+  pl.onclick = function () { val = max != null ? Math.min(max, val + step) : val + step; paint(); onChange(val); };
   paint(); w.appendChild(mi); w.appendChild(v); w.appendChild(pl); return w;
 }
 function openStairTest() {
@@ -3664,7 +3788,13 @@ function openStairTest() {
     });
     card.appendChild(g);
     ok = h('button', 'btn btn-primary btn-wide', 'Save result'); ok.disabled = true;
-    ok.onclick = function () { var st = load(); st.stairs = st.stairs || []; st.stairs.push({ date: iso(today()), sec: sec, breath: breath, floors: 12 }); save(); close(); render('swap'); toast('Stair test saved', fmtSec(sec) + ' for 12 floors'); };
+    ok.onclick = function () {
+      var st = load(); st.stairs = st.stairs || []; var hadGoal = st.stairGoal ? st.stairGoal.sec : 0;
+      st.stairs.push({ date: iso(today()), sec: sec, breath: breath, floors: 12 }); save();
+      var g = stairGoal(); close(); render('swap');
+      if (g.justHit && g.justHit.on === iso(today())) toast('Goal reached! 🎉', fmtSec(g.justHit.sec) + ' done. New target: ' + fmtSec(g.target));
+      else toast('Stair test saved', fmtSec(sec) + ' for 12 floors · target ' + fmtSec(g.target));
+    };
     card.appendChild(ok);
   });
 }
@@ -3672,23 +3802,24 @@ function openStairTest() {
 function openFitnessCheck() {
   var st = load(), last = (st.tests || []).slice(-1)[0] || { pu: 10, pull: 0, jog: 5, floors: 5 };
   var v = { pu: last.pu, pull: last.pull, jog: last.jog, floors: last.floors || 5, brk: null }, okB;
+  var retest = !!st.onb;
   openSheet(function (card, close) {
-    card.appendChild(h('p', 'sh-eyebrow', 'Fitness check'));
-    card.appendChild(h('h3', '', 'Where are you right now?'));
+    card.appendChild(h('p', 'sh-eyebrow', retest ? (testWeek() ? 'Test week' : 'Fitness check') : 'Fitness check'));
+    card.appendChild(h('h3', '', retest ? 'Beat your starting numbers' : 'Where are you right now?'));
     card.appendChild(h('p', '', 'Rough numbers are fine.'));
     card.appendChild(stepper2('push-ups in a row', v.pu, 1, 0, null, function (x) { v.pu = x; }));
     card.appendChild(stepper2('pull-ups in a row', v.pull, 1, 0, null, function (x) { v.pull = x; }));
     card.appendChild(stepper2('minutes of jogging without stopping', v.jog, 1, 0, null, function (x) { v.jog = x; }));
     card.appendChild(stepper2('floor where you start breathing hard', v.floors, 1, 1, null, function (x) { v.floors = x; }));
-    card.appendChild(h('p', 'sh-label', 'Did you take a break of 2+ weeks recently?'));
     var g = h('div', 'pick-grid pick2');
+    if (!retest) card.appendChild(h('p', 'sh-label', 'Did you take a break of 2+ weeks recently?'));
     [[1, 'Yes'], [0, 'No']].forEach(function (o) {
       var b = h('button', 'pick' + (o[0] === v.brk ? ' on' : ''), '<span>' + o[1] + '</span>');
       b.onclick = function () { v.brk = o[0]; Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('on'); }); b.classList.add('on'); if (okB) okB.disabled = false; };
       g.appendChild(b);
     });
-    card.appendChild(g);
-    okB = h('button', 'btn btn-primary btn-wide', 'Set up my plan'); okB.disabled = true;
+    if (!retest) card.appendChild(g);
+    okB = h('button', 'btn btn-primary btn-wide', retest ? 'Save my numbers' : 'Set up my plan'); okB.disabled = !retest;
     okB.onclick = function () { applyFitnessCheck(v); close(); render('swap'); };
     card.appendChild(okB);
   });
@@ -3723,6 +3854,13 @@ function scrMe() {
   sc.appendChild(listGroup([
     listRow({ icon: CI.level, title: 'Level', value: LEVELS[curLevel() - 1].name, onClick: openLevelSheet }),
     listRow({ icon: CI.redo, title: 'Redo fitness check', sub: 'Re-test push-ups, pull-ups and stamina', onClick: openFitnessCheck })
+  ]));
+  var rm = remindCfg();
+  sc.appendChild(secLabel('Reminders', 'Through your Calendar'));
+  sc.appendChild(listGroup([
+    listRow({ icon: ICON.plan, title: 'Gym sessions', sub: 'Mon–Sat ' + hm(rm.gs) + '–' + hm(rm.gs + 90) + ' · alert ' + rm.ga + ' min before' + (rm.gymOn ? ' · added' : ''), onClick: openGymCal }),
+    listRow({ icon: CI.drop, title: 'Drink water', sub: 'Every ' + (rm.wi === 1 ? 'hour' : '2 hours') + ', ' + hm(rm.wf * 60) + '–' + hm(rm.wt * 60) + (rm.waterOn ? ' · added' : ''), onClick: openWaterCal }),
+    listRow({ icon: CI.widget, title: 'Widget on Home or Lock Screen', sub: 'Show your next gym session', onClick: openWidgetHelp })
   ]));
   sc.appendChild(secLabel('App'));
   var lightOn = document.documentElement.getAttribute('data-theme') === 'light';
@@ -3765,6 +3903,92 @@ function openFreshStart() {
     yes.onclick = function () { close(); freshStart(pick); setTimeout(function () { toast('Fresh start', 'Day one: ' + fmtDate(pick, { weekday: 'long', day: 'numeric', month: 'short' })); openFitnessCheck(); }, 350); };
     no.onclick = close;
     card.appendChild(yes); card.appendChild(no);
+  });
+}
+/* ----- reminders: iPhone can't schedule alerts from a web app, so Ascend hands ready-made calendar files to the Calendar app ----- */
+function remindCfg() { var st = load(), r = st.remind || {}; return { gs: r.gs != null ? r.gs : 390, ga: r.ga || 30, wi: r.wi || 1, wf: r.wf != null ? r.wf : 8, wt: r.wt != null ? r.wt : 22, gymOn: r.gymOn, waterOn: r.waterOn }; }
+function setRemind(k, v) { var st = load(); st.remind = st.remind || {}; st.remind[k] = v; save(); }
+function hm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
+function p2(n) { return String(n).padStart(2, '0'); }
+function openCalFile(path, flag) {
+  var url = new URL(path, location.href).href;
+  var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  setRemind(flag, iso(today()));
+  return url;
+}
+function calSteps(card, url) {
+  card.appendChild(h('p', 'c-fine', 'In the window that opens, tap <b>Add All</b>. If nothing opens, copy this link and paste it into Safari:'));
+  var cp = h('button', 'btn btn-ghost btn-wide', 'Copy link');
+  cp.onclick = function () { try { navigator.clipboard.writeText(url).then(function () { toast('Link copied', 'Paste it into Safari'); }); } catch (e) { toast('Copy failed', url); } };
+  card.appendChild(cp);
+}
+function openGymCal() {
+  var rm = remindCfg(), gs = rm.gs, ga = rm.ga;
+  openSheet(function (card, close) {
+    card.appendChild(h('h3', '', 'Gym sessions in Calendar'));
+    card.appendChild(h('p', '', 'Adds Mon–Sat sessions to your iPhone Calendar with an alert, so you get a reminder and a widget. Works offline.'));
+    var tm = h('div', 'pick-grid pick2');
+    tm.appendChild(stepper2('start', gs, 30, 300, hm, function (x) { gs = x; }, 540));
+    card.appendChild(tm);
+    card.appendChild(h('p', 'c-fine', 'Each session is 90 minutes.'));
+    card.appendChild(h('p', 'sh-label', 'Alert'));
+    var g = h('div', 'pick-grid pick3');
+    [15, 30, 60].forEach(function (m) {
+      var b = h('button', 'pick' + (m === ga ? ' on' : ''), '<span>' + (m === 60 ? '1 hour' : m + ' min') + ' before</span>');
+      b.onclick = function () { ga = m; Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('on'); }); b.classList.add('on'); };
+      g.appendChild(b);
+    });
+    card.appendChild(g);
+    var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
+    go.onclick = function () {
+      setRemind('gs', gs); setRemind('ga', ga);
+      var url = openCalFile('cal/gym-' + p2(Math.floor(gs / 60)) + p2(gs % 60) + '-' + ga + '.ics', 'gymOn');
+      card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
+      if (rm.gymOn) card.appendChild(h('p', 'c-fine', 'Added before? Delete the old one in Calendar: tap the event → Delete Event → Delete All Future Events.'));
+      var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
+    };
+    card.appendChild(go);
+  });
+}
+function openWaterCal() {
+  var rm = remindCfg(), wi = rm.wi, wf = rm.wf, wt = rm.wt;
+  openSheet(function (card, close) {
+    card.appendChild(h('h3', '', 'Drink water reminders'));
+    card.appendChild(h('p', '', 'A short 💧 alert from your Calendar, every day. Works offline.'));
+    card.appendChild(h('p', 'sh-label', 'How often'));
+    var g = h('div', 'pick-grid pick2');
+    [[1, 'Every hour'], [2, 'Every 2 hours']].forEach(function (o) {
+      var b = h('button', 'pick' + (o[0] === wi ? ' on' : ''), '<span>' + o[1] + '</span>');
+      b.onclick = function () { wi = o[0]; Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('on'); }); b.classList.add('on'); };
+      g.appendChild(b);
+    });
+    card.appendChild(g);
+    card.appendChild(h('p', 'sh-label', 'Between'));
+    var tm = h('div', 'pick-grid pick2');
+    tm.appendChild(stepper2('from', wf * 60, 60, 300, hm, function (x) { wf = x / 60; }, 660));
+    tm.appendChild(stepper2('until', wt * 60, 60, 1080, hm, function (x) { wt = x / 60; }, 1380));
+    card.appendChild(tm);
+    var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
+    go.onclick = function () {
+      setRemind('wi', wi); setRemind('wf', wf); setRemind('wt', wt);
+      var url = openCalFile('cal/water-' + wi + 'h-' + p2(wf) + '-' + p2(wt) + '.ics', 'waterOn');
+      card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
+      card.appendChild(h('p', 'c-fine', 'Tip: in Calendar these show as small 💧 events. Added before? Delete the old ones first: tap one → Delete Event → Delete All Future Events.'));
+      var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
+    };
+    card.appendChild(go);
+  });
+}
+function openWidgetHelp() {
+  openSheet(function (card) {
+    card.appendChild(h('h3', '', 'Widget on Home or Lock Screen'));
+    card.appendChild(h('p', '', 'iPhone only lets App Store apps make their own widgets. Once your gym sessions are in Calendar, the built-in Calendar widget shows your next session.'));
+    var ol = h('ol', 'c-steps');
+    ['First add your gym sessions to Calendar (Me → Gym sessions).',
+     '<b>Home Screen:</b> touch and hold an empty spot → Edit → Add Widget → Calendar → choose a size → Add Widget.',
+     '<b>Lock Screen:</b> touch and hold the Lock Screen → Customize → Lock Screen → tap the widget area → Calendar → Up Next.',
+     'During the day it shows your next 💧 reminder; in the evening and morning it shows tomorrow\'s gym session.'].forEach(function (x) { ol.appendChild(h('li', '', x)); });
+    card.appendChild(ol);
   });
 }
 function openThemeSheet() {
@@ -4110,15 +4334,22 @@ function scrProgress() {
     return listRow({ title: L.name, sub: esc(EX[step.id].n) + '<span class="c-bar"><i style="width:' + pct + '%"></i></span>', value: (s2.i + 1) + '/' + L.steps.length, onClick: function () { openLadderSheet(name); } });
   })));
 
-  // stair tests
-  var tests = (st.stairs || []).slice().reverse(), base = (st.tests || [])[0];
-  sc.appendChild(secLabel('12-floor stair test', tests.length ? tests.length + ' test' + (tests.length > 1 ? 's' : '') : ''));
-  var rowsT = tests.slice(0, 4).map(function (x, i) {
-    var prev = tests[i + 1], diff = prev ? prev.sec - x.sec : 0;
-    return listRow({ title: fmtSec(x.sec), sub: fmtDate(fromIso(x.date), { day: 'numeric', month: 'short' }) + ' · ' + ['', 'talked easily', 'short sentences', 'couldn\'t talk'][x.breath], value: prev ? (diff > 0 ? '<span class="c-up">' + diff + 's faster</span>' : diff < 0 ? (-diff) + 's slower' : 'same') : null });
-  });
-  rowsT.push(listRow({ icon: CI.timer, title: tests.length ? 'Log a new test' : 'Log your first test', sub: !tests.length && base ? 'Your start: breathing hard at floor&nbsp;' + base.floors : 'Once a month', cls: 'accent', onClick: openStairTest }));
-  sc.appendChild(listGroup(rowsT));
+  // the main goal
+  sc.appendChild(secLabel('Your goal', '12 floors'));
+  var gc = goalCard(); gc.classList.add('tappable'); if (!stairGoal().none) gc.onclick = openGoalSheet; sc.appendChild(gc);
+
+  // start vs now
+  var ss = sinceStart();
+  if (ss) {
+    var nt = nextTestWeek();
+    sc.appendChild(secLabel('Since you started', (load().tests || []).length > 1 ? 'Start → now' : 'Next test ' + fmtDate(nt, { day: 'numeric', month: 'short' })));
+    sc.appendChild(listGroup(ss.map(function (r) {
+      var better = r.n.indexOf('floor') >= 0 ? r.d > 0 : r.d > 0;
+      var one = (load().tests || []).length < 2;
+      return listRow({ title: r.n, value: one ? '<b>' + r.a + r.u + '</b>' : r.a + r.u + ' → <b>' + r.b + r.u + '</b>' + (r.d ? ' <span class="' + (better ? 'c-up' : 'c-dn') + '">' + (r.d > 0 ? '+' : '') + r.d + '</span>' : '') });
+    })));
+    if ((load().tests || []).length < 2) sc.appendChild(h('p', 'c-fine', 'Every 4th week is test week. Redo these and watch the numbers climb.'));
+  }
 
   // personal bests
   var pbs = [];
