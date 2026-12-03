@@ -5,6 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090D">
+<script>try{if(localStorage.getItem("ascend.theme")==="light"){document.documentElement.setAttribute("data-theme","light");var mb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(mb)mb.content="default";var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content="#F2F5F1";}}catch(e){}</script>
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -978,6 +979,88 @@ button.c-row:active, button.row:active { background: rgba(255, 255, 255, .04); }
 .c-onb { margin-top: 20px; display: grid; gap: 6px; }
 .c-onb h3 { font: 600 20px var(--sans); margin: 0; }
 .c-onb .btn { margin-top: 8px; }
+.actionbar.ab-preview { justify-content: center; }
+.ab-when { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; margin: 0; padding: 6px 0; }
+.ab-when svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+.c-preview { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.c-preview svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+
+/* ===== Theme picker ===== */
+.theme-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.theme-pick { display: grid; gap: 10px; justify-items: center; padding: 12px; border-radius: 20px; background: var(--card2); box-shadow: inset 0 0 0 1.5px transparent; }
+.theme-pick.on { box-shadow: inset 0 0 0 2px var(--gold); }
+.theme-pick b { font: 600 15px var(--sans); }
+.tp-prev { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; padding: 10px; display: grid; gap: 6px; align-content: start; }
+.tp-prev i { display: block; height: 14px; border-radius: 6px; }
+.tp-prev i:first-child { height: 34px; }
+.tp-dark { background: #07090D; } .tp-dark i { background: #151A21; } .tp-dark i:first-child { background: linear-gradient(160deg, #1E3A2E, #10161C); } .tp-dark i:last-child { background: #2FC18B; width: 60%; }
+.tp-light { background: #F2F5F1; } .tp-light i { background: #FFFFFF; box-shadow: 0 2px 6px rgba(30, 60, 45, .1); } .tp-light i:first-child { background: linear-gradient(160deg, #D9F2E5, #F6FBF8); } .tp-light i:last-child { background: #12814F; width: 60%; }
+
+/* ===== Light pastel theme ===== */
+html[data-theme="light"] {
+  --bg: #F2F5F1; --bg2: #E9EFEA; --card: #FFFFFF; --card2: #EEF2EE; --line: rgba(20, 45, 32, .08); --line2: rgba(20, 45, 32, .15);
+  --text: #141A17; --muted: #59645E; --faint: #7A8580;
+  --gold: #12814F; --gold2: #2DB57D; --gold-ink: #FFFFFF; --dA: #CFEFDF; --dB: #F2F5F1;
+  --ok: #12814F; --ok-soft: rgba(18, 129, 79, .12); --miss: #CF6A34; --miss-soft: rgba(207, 106, 52, .12); --danger: #D2453B;
+  --glass: rgba(255, 255, 255, .8); --shadow: 0 10px 30px rgba(30, 60, 45, .1);
+  --stage-a: #E8F0EB; --stage-b: #DBE6DF;
+  --fig: #141A17; --fig-far: #9AA5A0; --prop: #66768C; --prop-soft: #D3DCE5; --iron: #3A4250; --iron-rim: #8892A6; --floor-shadow: rgba(30, 50, 40, .18);
+  --skin-l: #FFFFFF; --skin-d: #AEB7C2; --skin-far-l: #C9D0D8; --skin-far-d: #9AA3AE; --skin-edge: rgba(20, 30, 40, .25);
+  --pa-mint: #DDF3E7; --pa-lav: #ECE7FB; --pa-peach: #FDEADB; --pa-butter: #FBF1D0;
+  color-scheme: light;
+}
+html[data-theme="light"] .c-list, html[data-theme="light"] .c-card, html[data-theme="light"] .coach, html[data-theme="light"] .rows, html[data-theme="light"] .card, html[data-theme="light"] .c-empty, html[data-theme="light"] .tracker, html[data-theme="light"] .tile {
+  background: #FFFFFF; box-shadow: 0 1px 2px rgba(30, 60, 45, .05), 0 12px 28px -16px rgba(30, 60, 45, .22); }
+html[data-theme="light"] .c-day { background: #FFFFFF; box-shadow: 0 1px 2px rgba(30, 60, 45, .06), 0 8px 18px -12px rgba(30, 60, 45, .25); }
+html[data-theme="light"] .c-day.now { background: var(--pa-mint); box-shadow: inset 0 0 0 1.5px var(--gold), 0 10px 22px -12px rgba(18, 129, 79, .45); }
+html[data-theme="light"] .c-day.off, html[data-theme="light"] .c-day.pre { background: transparent; box-shadow: inset 0 0 0 1px var(--line2); }
+html[data-theme="light"] .c-day.miss { box-shadow: inset 0 -2px 0 #E59A6E, 0 1px 2px rgba(30, 60, 45, .06); }
+html[data-theme="light"] .c-day.miss i { color: #C0612E; }
+html[data-theme="light"] .c-hero, html[data-theme="light"] .c-hero.pre, html[data-theme="light"] .calm .dhero { background: linear-gradient(155deg, #D3F0E1 0%, #EAF8F0 55%, #FFFFFF 100%); box-shadow: 0 1px 2px rgba(30, 60, 45, .05), 0 18px 36px -20px rgba(30, 90, 60, .35); }
+html[data-theme="light"] .c-hero.rest { background: linear-gradient(155deg, #E9E3FA, #F8F6FE 60%, #FFFFFF); }
+html[data-theme="light"] .c-note { color: #0F6E43; }
+html[data-theme="light"] .c-cta { box-shadow: 0 12px 24px -12px rgba(18, 129, 79, .6); }
+html[data-theme="light"] .c-hring { background: #FFFFFF; box-shadow: 0 1px 2px rgba(30, 60, 45, .06), 0 10px 22px -12px rgba(30, 60, 45, .3); }
+html[data-theme="light"] .c-hring .tr { stroke: rgba(20, 45, 32, .08); }
+html[data-theme="light"] .c-hring .pr { filter: none; }
+html[data-theme="light"] .c-tiles .c-tile { box-shadow: none; }
+html[data-theme="light"] .c-tiles .c-tile:nth-child(1) { background: var(--pa-peach); }
+html[data-theme="light"] .c-tiles .c-tile:nth-child(2) { background: var(--pa-mint); }
+html[data-theme="light"] .c-tiles .c-tile:nth-child(3) { background: var(--pa-lav); }
+html[data-theme="light"] .c-tile i { background: rgba(255, 255, 255, .75); }
+html[data-theme="light"] .c-tile i.t-fire { color: #D66E2E; }
+html[data-theme="light"] .c-tiles .c-tile:nth-child(3) i { color: #6E58CF; }
+html[data-theme="light"] .c-tile span { color: #4F5A54; }
+html[data-theme="light"] .c-bars .bar { background: #EEF3EF; }
+html[data-theme="light"] .c-bars .bar i { background: #DDE5E0; }
+html[data-theme="light"] .c-bars .has .bar i { background: linear-gradient(180deg, #4CC995, #12814F); }
+html[data-theme="light"] .c-ic { background: #F0F4F1; color: #4F5A54; }
+html[data-theme="light"] .c-row.danger, html[data-theme="light"] .c-row.danger .c-tx b, html[data-theme="light"] .c-row.danger .c-ic { color: #C9413A; }
+html[data-theme="light"] button.c-row:active, html[data-theme="light"] button.row:active { background: rgba(20, 45, 32, .04); }
+html[data-theme="light"] .c-switch i { box-shadow: 0 2px 5px rgba(0, 0, 0, .2); }
+html[data-theme="light"] .c-switch { background: #DCE3DE; }
+html[data-theme="light"] .c-switch.on { background: var(--gold2); }
+html[data-theme="light"] .tabs { background: rgba(255, 255, 255, .85); }
+html[data-theme="light"] .sheet-card { background: #FFFFFF; }
+html[data-theme="light"] .sheet-card .c-list { background: #F3F6F3; box-shadow: none; }
+html[data-theme="light"] .sheet-card .c-list .c-ic { background: #FFFFFF; }
+html[data-theme="light"] .sheet-ov { background: rgba(20, 35, 28, .32); }
+html[data-theme="light"] .sheet-grab { background: rgba(20, 45, 32, .18); }
+html[data-theme="light"] .btn-ghost { background: #EEF2EE; color: var(--text); }
+html[data-theme="light"] .btn-danger { color: #fff; }
+html[data-theme="light"] .media.has-demo { background: #E9EEEB; }
+html[data-theme="light"] .media .demo-bg { filter: blur(18px) brightness(1.05) saturate(.4); opacity: .55; }
+html[data-theme="light"] .media-tag { background: rgba(255, 255, 255, .8); color: var(--text); }
+html[data-theme="light"] .c-card.cal .gc.ok { background: var(--pa-mint); color: var(--gold); }
+html[data-theme="light"] .c-card.cal .gc.miss { box-shadow: inset 0 0 0 1.5px #E59A6E; color: #C0612E; }
+html[data-theme="light"] .c-card.cal .gc.rest { background: #EEF2EE; }
+html[data-theme="light"] .c-up { color: var(--gold); }
+html[data-theme="light"] .pick.on { background: var(--pa-mint); }
+html[data-theme="light"] .theme-pick { background: #F3F6F3; }
+html[data-theme="light"] .c-row.cur { background: var(--pa-mint); }
+html[data-theme="light"] .toast { background: rgba(255, 255, 255, .95); color: var(--text); box-shadow: 0 12px 30px -10px rgba(30, 60, 45, .3); }
+html[data-theme="light"] .btn-primary, html[data-theme="light"] .pl-main, html[data-theme="light"] .pl-main span, html[data-theme="light"] .pl-main svg { color: #FFFFFF; }
+html[data-theme="light"] .btn-primary { background: var(--gold); }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -2029,8 +2112,11 @@ var F3 = (function () {
     f.rotation.set(0, 0, ang); f.position.x += Math.cos(ang) * .05; f.position.y += Math.sin(ang) * .05;
   }
 
+  var lightT = null;
   function frame(ex, u, w, h) {
     if (!init()) return null;
+    var lt = document.documentElement.getAttribute('data-theme') === 'light';
+    if (lt !== lightT) { lightT = lt; M.skin.color.set(lt ? 0x929ca8 : 0xffffff); M.joint.color.set(lt ? 0x87919d : 0xffffff); }
     prepEx(ex);
     if (W !== w || H !== h) { R.setSize(w, h, false); W = w; H = h; cam.aspect = w / h; cam.updateProjectionMatrix(); }
     var J = pose(ex, u);
@@ -2442,8 +2528,6 @@ function wkInfo(t) {
   if (need > 0 && rem.indexOf(3) >= 0) { rm(3); engineDrop = true; need--; }
   if (need > 0 && rem.indexOf(4) >= 0 && rem.indexOf(5) >= 0) { rem[rem.indexOf(4)] = 7; rem.splice(rem.indexOf(5), 1); merged = true; need--; }
   for (var q = 0; need > 0 && q < DROP_ORDER.length; q++) if (rem.indexOf(DROP_ORDER[q]) >= 0) { rm(DROP_ORDER[q]); need--; }
-  var pk = st.pick[iso(t)];
-  if (pk != null && !st.done[iso(t)] && rem.indexOf(pk) > 0) { rem.splice(rem.indexOf(pk), 1); rem.unshift(pk); }
   // upcoming dates for the queue
   var sched = [], qi = 0;
   for (var m = tw; m <= 5 && qi < rem.length; m++) {
@@ -2993,6 +3077,7 @@ var CI = {
   check2: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  theme: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>',
   flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6.5-2.7-6.5-6.3 0-2.6 1.6-4.4 3-6 .4 1.6 1.3 2.6 2.4 3.1-.2-3 1-5.8 3.6-8.3.3 3 1.6 4.7 2.9 6.3 1.1 1.4 2.1 2.8 2.1 4.9C19.5 18.3 15.6 21 12 21z" fill="currentColor"/></svg>',
   trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
@@ -3054,12 +3139,12 @@ function scrToday() {
   }
   if (tp.pre) {
     var days = Math.round((tp.start - t) / 864e5), fp = PROG[tp.first];
-    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Until then, try any workout as a practice run. It won\'t count.');
+    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Rest up and get ready.');
     pre.classList.add('pre');
     var pv = h('button', 'btn btn-primary btn-wide c-cta', 'See day one'); pv.onclick = function () { push({ name: 'day', mode: 'gym', day: tp.first, wd: wd(tp.start) }); };
     pre.appendChild(pv);
-    sc.appendChild(secLabel('Try a workout', 'Practice, not counted'));
-    sc.appendChild(listGroup([0, 1, 2, 3, 4, 5].map(function (x) { return listRow({ title: esc(PROG[x].f), sub: esc(PROG[x].sub), onClick: function () { push({ name: 'day', mode: 'gym', day: x, wd: di }); } }); })));
+    sc.appendChild(secLabel('Your first week', 'Preview'));
+    sc.appendChild(listGroup([0, 1, 2, 3, 4, 5].map(function (x) { return listRow({ title: esc(PROG[x].f), sub: esc(PROG[x].sub), value: DAYS[x].slice(0, 3), onClick: function () { push({ name: 'day', mode: 'gym', day: x, wd: x }); } }); })));
     return s;
   }
   if (tp.day < 0) {
@@ -3146,11 +3231,6 @@ function openChangeToday(d) {
       listRow({ icon: ICON.moon, title: 'Rest today', sub: 'Skip today, the week adjusts', onClick: function () { st.rest[tk] = 1; save(); close(); render('swap'); toast('Rest day saved', 'The rest of your week adjusts on its own.'); } }),
       listRow({ icon: '<span class="c-plus">+</span>', title: 'I\'m not feeling well', sub: 'Light day or full rest', onClick: function () { close(); setTimeout(openSickSheet, 260); } })
     ]));
-    var others = wkInfo().rem.filter(function (x) { return x !== d.day; });
-    if (others.length) {
-      card.appendChild(h('p', 'sh-label', 'Or do another workout today'));
-      card.appendChild(listGroup(others.map(function (x) { return listRow({ title: esc(PROG[x].f), sub: esc(PROG[x].sub), onClick: function () { doToday(x); close(); render('swap'); } }); })));
-    }
   });
 }
 
@@ -3161,7 +3241,6 @@ function smartNote(tp) {
   if (tp.done) return cnt >= goal ? 'Weekly goal reached. Anything more this week is a bonus.' : 'Nice work. ' + (goal - cnt) + ' more to reach this week\'s goal.';
   if (tp.sick) return 'Easy walk and breathing only. Stop if you feel worse.';
   if (cy.cb) return cy.cb.note;
-  if (st.pick[tk] != null) return 'You swapped today\'s workout. The rest of the week moved around it.';
   if (dayStatus(addDays(t, -1)) === 'missed') return 'You missed yesterday, no stress. The week reshuffled so the key workouts still happen.';
   if (last && last.fb == -1) return 'Last workout felt hard. Keep 2–3 reps in reserve today and focus on form.';
   if (last && last.fb == 1) return 'Last workout felt easy. Add a little weight to your main lifts today.';
@@ -3169,11 +3248,18 @@ function smartNote(tp) {
   if (left > 0 && goal - cnt >= left) return 'Every day counts now: ' + (goal - cnt) + ' workout' + (goal - cnt > 1 ? 's' : '') + ' left and ' + left + ' day' + (left > 1 ? 's' : '') + ' to do ' + (goal - cnt > 1 ? 'them' : 'it') + '.';
   return PHASES[cy.phase].note;
 }
-// make another workout from this week today's workout
-function doToday(day) {
-  var st = load(), tk = iso(today());
-  delete st.rest[tk]; delete st.short[tk]; st.pick[tk] = day; save(); _wk = {};
-  toast(PROG[day].f + ' is now today\'s workout', 'The rest of your week moves around it.');
+// only the workout planned for today can be done today; any other day is view-only
+function canDo(day) {
+  var tp = todayPlan();
+  if (tp.pre) return false;
+  return tp.day === day || !!(tp.sunday && day === 6);
+}
+function whenLabel(day) {
+  var tp = todayPlan();
+  if (tp.pre) return 'Your plan starts ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' });
+  var sch = wkInfo().sched.filter(function (x) { return x.day === day && x.date !== iso(today()); })[0];
+  if (sch) return 'You\'ll do this on ' + fmtDate(fromIso(sch.date), { weekday: 'long' });
+  return 'Not planned for the rest of this week';
 }
 function greeting() { var hr = new Date().getHours(); return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; }
 function weekDone() { return weekCount(monday(today())); }
@@ -3296,6 +3382,9 @@ function scrMe() {
     listRow({ icon: CI.level, title: 'Level', value: LEVELS[curLevel() - 1].name, onClick: openLevelSheet }),
     listRow({ icon: CI.redo, title: 'Redo fitness check', sub: 'Re-test push-ups, pull-ups and stamina', onClick: openFitnessCheck })
   ]));
+  sc.appendChild(secLabel('Look'));
+  var lightOn = document.documentElement.getAttribute('data-theme') === 'light';
+  sc.appendChild(listGroup([listRow({ icon: CI.theme, title: 'Appearance', value: lightOn ? 'Light pastel' : 'Dark', onClick: openThemeSheet })]));
   sc.appendChild(secLabel('Sound'));
   var snd = listRow({ icon: CI.sound, title: 'Beeps and voice coach', sub: 'Voice only on cardio, timed holds and breathing', value: '<span class="c-switch' + (sound ? ' on' : '') + '"><i></i></span>', chev: false,
     onClick: function () { sound = !sound; try { localStorage.setItem('repcard.sound', sound ? '1' : '0'); } catch (e) {} render('swap'); } });
@@ -3327,11 +3416,30 @@ function openFreshStart() {
       g.appendChild(b);
     });
     card.appendChild(g);
-    card.appendChild(h('p', 'c-fine', 'Days before day one never count as missed. If you pick Monday, you can still try workouts before then as practice runs.'));
+    card.appendChild(h('p', 'c-fine', 'Days before day one never count as missed. Until then you can look through your workouts, and they unlock on day one.'));
     var yes = h('button', 'btn btn-danger btn-wide', 'Erase and start fresh'), no = h('button', 'btn btn-ghost btn-wide', 'Cancel');
     yes.onclick = function () { close(); freshStart(pick); setTimeout(function () { toast('Fresh start', 'Day one: ' + fmtDate(pick, { weekday: 'long', day: 'numeric', month: 'short' })); openFitnessCheck(); }, 350); };
     no.onclick = close;
     card.appendChild(yes); card.appendChild(no);
+  });
+}
+function openThemeSheet() {
+  var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  openSheet(function (card, close) {
+    card.appendChild(h('h3', '', 'Appearance'));
+    card.appendChild(h('p', '', 'Both keep the same green. Dark is easy on the eyes in the gym; light pastel feels soft and airy in daylight.'));
+    var g = h('div', 'theme-picks');
+    [['dark', 'Dark'], ['light', 'Light pastel']].forEach(function (o) {
+      var b = h('button', 'theme-pick' + (o[0] === cur ? ' on' : ''), '<span class="tp-prev tp-' + o[0] + '"><i></i><i></i><i></i></span><b>' + o[1] + '</b>');
+      b.onclick = function () {
+        if (o[0] === cur) { close(); return; }
+        try { if (o[0] === 'light') localStorage.setItem('ascend.theme', 'light'); else localStorage.removeItem('ascend.theme'); } catch (e) {}
+        location.reload();
+      };
+      g.appendChild(b);
+    });
+    card.appendChild(g);
+    card.appendChild(h('p', 'c-fine', 'On iPhone, the top status bar matches fully after you close and reopen the app.'));
   });
 }
 function openLevelSheet() {
@@ -3380,13 +3488,16 @@ function scrDay(e) {
   if (all && rec0 && rec0.day === e.day && rec0.fb == null) sc.insertBefore(feedbackCard(e.mode, function () { replaceTop(nav.stack[nav.stack.length - 1]); }), sc.children[2]);
   var bar = h('footer', 'actionbar');
   bar.innerHTML = '<div class="ab-prog"><div class="meter"><span style="width:' + (dn / d.items.length * 100) + '%"></span></div><p>' + (all ? '<b>All done for today!</b> Saved to your calendar.' : dn ? dn + ' of ' + d.items.length + ' steps done' : 'About ' + estMin(d) + ' min') + '</p></div>';
-  var tpd = todayPlan(), mine = tpd.day === e.day || e.day === 6 || all || dn, kind = mine ? 'go' : tpd.pre ? 'practice' : tpd.done ? 'extra' : (tpd.day >= 0 && tpd.day !== 8 && wkInfo().rem.indexOf(e.day) >= 0) ? 'swap' : 'extra';
-  var go = h('button', 'btn btn-primary', all ? 'See exercises' : dn ? 'Continue' : kind === 'swap' ? 'Do it today' : kind === 'practice' ? 'Practice run' : kind === 'extra' ? 'Start anyway' : 'Start workout');
-  if (!all && !dn && kind !== 'go') bar.querySelector('.ab-prog p').innerHTML = kind === 'swap' ? 'Swaps with today\'s workout' : kind === 'practice' ? 'Won\'t count, your plan starts ' + fmtDate(fromIso(load().start), { weekday: 'short', day: 'numeric', month: 'short' }) : 'Extra session, won\'t count for the week';
+  if (!all && !dn && !canDo(e.day)) {
+    // preview of another day: look, but no starting
+    bar.classList.add('ab-preview');
+    bar.innerHTML = '<p class="ab-when">' + ICON.clock + '<span>' + esc(whenLabel(e.day)) + '</span></p>';
+    s.appendChild(bar); return s;
+  }
+  var go = h('button', 'btn btn-primary', all ? 'See exercises' : dn ? 'Continue' : 'Start workout');
   go.onclick = function () {
     unlockAudio();
     if (all) { push({ name: 'ex', mode: e.mode, day: e.day, wd: e.wd, idx: 0 }); return; }
-    if (kind === 'swap') doToday(e.day);
     push({ name: 'play', mode: e.mode, day: e.day, wd: e.wd });
   };
   bar.appendChild(go); s.appendChild(bar);
@@ -3604,6 +3715,7 @@ function scrEx(e) {
   yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.n + ' exercise proper form'); yt.target = '_blank'; yt.rel = 'noopener';
   how.appendChild(yt);
   sc.insertBefore(how, tracker);
+  if (!canDo(e.day) && !doneCount(d)) tracker.replaceWith(h('p', 'c-empty c-preview', ICON.clock + '<span>Preview only. ' + esc(whenLabel(e.day)) + '.</span>'));
 
   var bar = h('footer', 'actionbar ex-bar');
   var prev = h('button', 'btn btn-ghost', 'Previous'); prev.disabled = e.idx === 0;
@@ -3821,13 +3933,7 @@ function openDaySheet(date) {
       card.appendChild(r2);
     }
     if ((x === 'today' || x === 'planned') && p >= 0) {
-      var tp0 = todayPlan();
-      if (x === 'planned' && !tp0.done && !tp0.pre && wd(today()) !== 6 && tp0.day !== p) {
-        var r4 = h('button', 'btn btn-primary btn-wide', 'Do it today');
-        r4.onclick = function () { doToday(p); close(); render('swap'); };
-        card.appendChild(r4);
-      }
-      var r3 = h('button', 'btn ' + (x === 'today' ? 'btn-primary' : 'btn-ghost') + ' btn-wide', 'Open workout');
+      var r3 = h('button', 'btn ' + (x === 'today' ? 'btn-primary' : 'btn-ghost') + ' btn-wide', x === 'today' ? 'Open workout' : 'See the exercises');
       r3.onclick = function () { close(); push({ name: 'day', mode: 'gym', day: p, wd: wd(date) }); };
       card.appendChild(r3);
     }
