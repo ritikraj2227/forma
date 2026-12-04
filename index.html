@@ -3910,14 +3910,21 @@ function remindCfg() { var st = load(), r = st.remind || {}; return { gs: r.gs !
 function setRemind(k, v) { var st = load(); st.remind = st.remind || {}; st.remind[k] = v; save(); }
 function hm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
 function p2(n) { return String(n).padStart(2, '0'); }
+// iPhone hands webcal:// links straight to the Calendar app, even from a Home Screen web app
+// (an https link to the file would open inside Ascend, where Calendar can't see it)
 function openCalFile(path, flag) {
   var url = new URL(path, location.href).href;
-  var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  var a = document.createElement('a'); a.href = url.replace(/^https?:/, 'webcal:'); document.body.appendChild(a); a.click(); a.remove();
   setRemind(flag, iso(today()));
   return url;
 }
 function calSteps(card, url) {
-  card.appendChild(h('p', 'c-fine', 'In the window that opens, tap <b>Add All</b>. If nothing opens, copy this link and paste it into Safari:'));
+  var ol = h('ol', 'c-steps');
+  ['Calendar opens and asks to subscribe. Tap <b>Subscribe</b>.',
+   'On the next screen, make sure <b>Remove Alerts is off</b>, so the alerts reach you.',
+   'Tap <b>Add</b> (or Done). The events appear in your Calendar and keep working offline.'].forEach(function (x) { ol.appendChild(h('li', '', x)); });
+  card.appendChild(ol);
+  card.appendChild(h('p', 'c-fine', 'Calendar didn\'t open? Copy this link, paste it into Safari and tap <b>Add All</b>.'));
   var cp = h('button', 'btn btn-ghost btn-wide', 'Copy link');
   cp.onclick = function () { try { navigator.clipboard.writeText(url).then(function () { toast('Link copied', 'Paste it into Safari'); }); } catch (e) { toast('Copy failed', url); } };
   card.appendChild(cp);
@@ -3926,7 +3933,7 @@ function openGymCal() {
   var rm = remindCfg(), gs = rm.gs, ga = rm.ga;
   openSheet(function (card, close) {
     card.appendChild(h('h3', '', 'Gym sessions in Calendar'));
-    card.appendChild(h('p', '', 'Adds Mon–Sat sessions to your iPhone Calendar with an alert, so you get a reminder and a widget. Works offline.'));
+    card.appendChild(h('p', '', 'Adds Mon–Sat sessions to your iPhone Calendar with an alert, so you get a reminder and a widget. Works offline once added.'));
     var tm = h('div', 'pick-grid pick2');
     tm.appendChild(stepper2('start', gs, 30, 300, hm, function (x) { gs = x; }, 540));
     card.appendChild(tm);
@@ -3944,7 +3951,7 @@ function openGymCal() {
       setRemind('gs', gs); setRemind('ga', ga);
       var url = openCalFile('cal/gym-' + p2(Math.floor(gs / 60)) + p2(gs % 60) + '-' + ga + '.ics', 'gymOn');
       card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
-      if (rm.gymOn) card.appendChild(h('p', 'c-fine', 'Added before? Delete the old one in Calendar: tap the event → Delete Event → Delete All Future Events.'));
+      if (rm.gymOn) card.appendChild(h('p', 'c-fine', 'Changed the time? Remove the old one: Calendar → Calendars → tap ⓘ next to Ascend Gym → Unsubscribe.'));
       var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
     };
     card.appendChild(go);
@@ -3973,7 +3980,7 @@ function openWaterCal() {
       setRemind('wi', wi); setRemind('wf', wf); setRemind('wt', wt);
       var url = openCalFile('cal/water-' + wi + 'h-' + p2(wf) + '-' + p2(wt) + '.ics', 'waterOn');
       card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
-      card.appendChild(h('p', 'c-fine', 'Tip: in Calendar these show as small 💧 events. Added before? Delete the old ones first: tap one → Delete Event → Delete All Future Events.'));
+      card.appendChild(h('p', 'c-fine', 'In Calendar these show as small 💧 events. Changed the times? Remove the old ones: Calendar → Calendars → tap ⓘ next to Ascend Water → Unsubscribe.'));
       var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
     };
     card.appendChild(go);
