@@ -1299,6 +1299,34 @@ html[data-theme="light"] .pl-learn { background: rgba(20, 45, 32, .05); }
 .ph-empty { color: var(--faint); font: 500 13px var(--sans); }
 html[data-theme="light"] .ph-fig { background: rgba(20, 45, 32, .06); }
 html[data-theme="light"] .hb-tick.on { color: #fff; }
+
+/* ===== Goal push (phase 3) ===== */
+.c-road { display: grid; gap: 10px; }
+.c-road.tappable { cursor: pointer; }
+.rd-segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rd-seg { display: grid; gap: 4px; }
+.rd-seg b { font: 600 14px var(--sans); color: var(--muted); }
+.rd-seg small { font: 500 11.5px var(--sans); color: var(--faint); }
+.rd-seg.now b { color: var(--gold); }
+.rd-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.rd-bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
+.mb-card { gap: 9px; }
+.mb-row { display: grid; grid-template-columns: 74px 1fr 26px; gap: 8px; align-items: center; }
+.mb-row b { font: 600 14px var(--sans); text-align: right; font-variant-numeric: tabular-nums; }
+.mb-bar { position: relative; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .06); }
+.mb-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.mb-bar i.ok { background: var(--gold); } .mb-bar i.mid { background: color-mix(in srgb, var(--gold) 55%, transparent); } .mb-bar i.low { background: #E8915B; }
+.mb-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--text); opacity: .45; }
+.c-pain { display: grid; gap: 6px; margin-top: var(--s3); box-shadow: inset 0 0 0 1px color-mix(in srgb, #E8B45B 45%, transparent); }
+.c-pain h3 { font: 600 17px var(--sans); }
+.c-pain .c-links { margin-top: 4px; }
+.c-stats3 { grid-template-columns: repeat(3, 1fr); margin: 6px 0 4px; background: var(--card2); }
+.c-stats3 b { font-size: 21px; }
+.c-chart { display: grid; gap: 8px; }
+.ms-lock { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
+.ms-next b { color: var(--muted); }
+.c-row.cur b { color: var(--gold); }
+html[data-theme="light"] .rd-bar, html[data-theme="light"] .mb-bar { background: rgba(20, 45, 32, .08); }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -1982,6 +2010,8 @@ like('jog', 'run', { n: 'Easy jog', tg: 'Stamina · heart', T: 0.75,
   how: ['Treadmill at an easy jog. You should be able to talk in full sentences.', 'Can\'t jog the whole time yet? Jog 2 minutes, walk 1 minute, repeat.', 'Try breathing through your nose. If you can\'t, slow down.'] });
 like('twalk', 'walk', { n: 'Steep treadmill walk', tg: 'Stamina · stair fitness',
   how: ['Set the incline to 8–12% and walk briskly.', 'This feels a lot like climbing stairs.', 'Don\'t hold the rails. Breathe through your nose if you can.'] });
+like('stairint', 'walk', { n: 'Treadmill stair intervals', tg: 'Stamina · stair fitness',
+  how: ['1 minute steep and brisk: 12–15% incline, like climbing stairs.', '1 minute easy: drop to about 5% and slow down.', 'Same as climbing a few floors, then walking along a landing. Don\'t hold the rails.'] });
 like('zone2', 'run', { n: 'Easy cardio', tg: 'Long-lasting stamina', T: 0.75,
   how: ['Treadmill, bike or rower at an easy, steady pace.', 'Talk test: you can still speak in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
 /* skill ladders: pull */
@@ -2522,7 +2552,7 @@ var PROG = [
     w: [BREATH_IN, F('lswing', 1, 10, 0, 'e'), F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
     m: [{ p: ['bbsq', 'pbsq'], l1: ['gsq'], rx: 'main', rot: 'b' },
         { p: ['rdl', 'dbrdl'], l1: ['dbrdl'], rx: 'acc', rot: 'b' },
-        { p: ['dblunge', 'wlunge', 'stepup'], rx: 'acc', t: 'e' },
+        { p: ['dblunge', 'wlunge'], rx: 'acc', t: 'e' },
         { p: ['lpress'], rx: 'acc' },
         { p: ['lcurl'], rx: 'iso' },
         { p: ['craise', 'calf'], rx: L4([2, 15, 45], [3, 15, 45], [4, 15, 45], [4, 20, 45]) }],
@@ -2530,7 +2560,7 @@ var PROG = [
         { p: ['bdog', 'pallof'], rx: L4([2, 8, 30], [2, 10, 30], [3, 10, 30], [3, 12, 30]), t: 'e' }],
     c: [F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Engine', sub: 'Stamina · heart & lungs · full body', k: ['core'],
-    t: [F('twalk', 1, 300, 0, 's')],
+    t: [{ p: ['stairint'], rx: [4, 60, 60], t: 's', fixed: 1, note: '1 min steep (12–15% incline), then 1 min easy at 5%' }],
     w: [BREATH_IN, F('jj', 1, 45, 0, 's'), F('hk', 1, 30, 0, 's'), F('inch', 1, 5, 0)],
     m: [{ p: ['row', 'bike', 'run'], rx: L4([6, 60, 120], [6, 60, 120], [7, 60, 120], [8, 60, 90]), t: 's', note: '1 min hard, then 2 min easy' },
         { p: ['kbs'], rx: L4([3, 12, 15], [3, 15, 15], [4, 15, 15], [4, 15, 15]), circ: 'A', note: 'Circuit: go straight to the next move' },
@@ -2559,7 +2589,7 @@ var PROG = [
         { p: ['kbs'], rx: L4([3, 12, 75], [3, 15, 75], [4, 15, 75], [4, 15, 60]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['hipt'], rx: 'acc' },
-        { p: ['stepup', 'wlunge', 'dblunge'], rx: 'acc', t: 'e' },
+        { p: ['stepup'], rx: 'acc', t: 'e', note: 'Every Saturday: the closest move to climbing stairs' },
         { p: ['farm'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
     x: [{ p: ['zone2'], rx: L4([1, 1200, 0], [1, 1200, 0], [1, 1200, 0], [1, 1200, 0]), t: 's' }],
     c: [F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
@@ -2580,7 +2610,9 @@ var PROG = [
     c: [F('hamstr', 1, 45, 0, 's'), F('child', 1, 45, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Easy recovery', sub: 'Easy walk + breathing', k: [],
     t: [F('bwalk', 1, 1200, 0, 's')],
-    c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] }
+    c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] },
+  { f: 'Cricket warm-up', sub: 'Before a match · loosen up, then a few sprints', k: [], extra: 1,
+    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('lswing', 1, 10, 0, 'e'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] }
 ];
 PLAN.gym = PROG; // older screens read PLAN[mode][day].f
 
@@ -2690,6 +2722,8 @@ function buildDay(mode, di, opts) {
       if (di === 3 && sec === 'm' && type === 's' && /^(row|bike|run)$/.test(id)) { var bl = cy.block; rest = Math.max(60, rest - 15 * bl); sets = Math.min(10, sets + Math.max(0, bl - 4)); }
       // easy cardio: +2 min for every session you could still talk through, up to 30 min
       if (id === 'zone2') amt = Math.min(1800, amt + 120 * cardioLog('zone2').filter(function (x) { return x.talk !== 3; }).length);
+      // stair intervals grow with the 12-week roadmap: 4 in Base, 5 in Build, 6 in Peak
+      if (id === 'stairint') sets = short || mini ? 3 : [4, 5, 6][roadmap().blk];
       if (cb && (sec === 'm' || sec === 'k') && sets > 2) sets -= 1;
       var userSw = st.swap['gym|' + di + '|' + key];
       var base = id; if (userSw && EX[userSw]) id = userSw;
@@ -2697,7 +2731,13 @@ function buildDay(mode, di, opts) {
     });
   });
   var out = { mode: 'gym', day: di, focus: def.f, sub: def.sub, items: items, level: lv, short: short, mini: mini, names: def.xName ? { x: def.xName } : {}, home: !!def.home };
+  if (di <= 5 || di === 7) balanceBoost(out);
   applyReadiness(out);
+  if (afterCricket() && (di <= 5 || di === 7)) {
+    var fm = items.filter(function (x) { return x.sec === 'm'; })[0];
+    items.forEach(function (it) { if (it.sec === 'm' && it !== fm && !it.lighter && it.sets >= 3) { it.sets -= 1; it.lighter = 1; } });
+    out.cricket = 1;
+  }
   return out;
 }
 
@@ -2732,7 +2772,12 @@ function readyFor(di) {
 }
 function hurts(id, pain) { return pain.some(function (k) { return PAIN[k] && PAIN[k].set[id]; }); }
 function applyReadiness(d) {
-  var rf = readyFor(d.day); if (!rf) return;
+  var rf = readyFor(d.day), fl = d.day === 9 ? [] : painFlags();
+  if (fl.length) addPrehab(d, fl);
+  if (!rf && !fl.length) return;
+  var real = !!rf;
+  if (!rf) rf = { lvl: 'g', lighter: false, fewer: false, pain: [] };
+  fl.forEach(function (k) { if (rf.pain.indexOf(k) < 0) rf.pain.push(k); });
   var firstMain = d.items.filter(function (x) { return x.sec === 'm'; })[0];
   d.items.forEach(function (it) {
     if (rf.fewer && !cycle().cb && (it.sec === 'm' || it.sec === 'x') && it !== firstMain && !it.lad && it.sets >= 3) { it.sets -= 1; it.lighter = 1; }
@@ -2750,15 +2795,15 @@ function applyReadiness(d) {
       else it.note = 'Go light, and skip it if it hurts';
     });
   }
-  d.ready = rf;
+  if (real) d.ready = rf;
 }
-function needsCheckin(day) { var r = readyToday(); return !r && day !== 6 && day !== 8 && canDo(day); }
+function needsCheckin(day) { var r = readyToday(); return !r && day !== 6 && day !== 8 && day !== 9 && canDo(day); }
 // recent check-ins (newest last), skipping days where it was skipped
 function readyHistory(n) {
   var st = load(); return Object.keys(st.ready).sort().map(function (k) { var r = st.ready[k]; return r && !r.skip ? { date: k, r: r } : null; }).filter(Boolean).slice(-(n || 7));
 }
 // holds that must stay timed / rep exercises that must stay reps
-var TIMED = { bwalk: 1, plank: 1, hollow: 1, splank: 1, ws: 1, sqpulse: 1, mc: 1, sb: 1, run: 1, walk: 1, row: 1, bike: 1, farm: 1, dd: 1, hipflex: 1, cobra: 1, child: 1, hamstr: 1, quad: 1, hk: 1, bk: 1, jj: 1, armc: 1, fk: 1, jog: 1, twalk: 1, zone2: 1, hang: 1, whs: 1, lsit: 1 };
+var TIMED = { bwalk: 1, plank: 1, hollow: 1, splank: 1, ws: 1, sqpulse: 1, mc: 1, sb: 1, run: 1, walk: 1, row: 1, bike: 1, farm: 1, dd: 1, hipflex: 1, cobra: 1, child: 1, hamstr: 1, quad: 1, hk: 1, bk: 1, jj: 1, armc: 1, fk: 1, jog: 1, twalk: 1, stairint: 1, zone2: 1, hang: 1, whs: 1, lsit: 1 };
 var REPS = { vup: 1, crunch: 1, sup: 1, mc: 0 };
 function typeHint(id) { return TIMED[id] ? 's' : REPS[id] ? 'r' : ''; }
 function levelSwitch(onChange) {
@@ -2936,7 +2981,7 @@ function setGuess(it, mode, di, s) {
   if (pr && pr.kg) g.kg = pr.kg;
   else if (last) { var ls = last.sets[s] || last.sets[last.sets.length - 1]; if (ls) { if (!prev) g.kg = ls.kg || 0; } }
   if (pr && pr.reps) g.reps = pr.reps;
-  var cb = comeback(), rf = readyFor(di) && readyFor(di).lighter ? .9 : 1, f = Math.min(cb && cb.f ? cb.f : 1, rf);
+  var cb = comeback(), rf = (readyFor(di) && readyFor(di).lighter) || (afterCricket() && (di <= 5 || di === 7)) ? .9 : 1, f = Math.min(cb && cb.f ? cb.f : 1, rf);
   if (f < 1 && last && !prev && !cur[s] && g.kg) g.kg = Math.round(g.kg * f / 2.5) * 2.5;
   if (cur[s]) { g.kg = cur[s].kg || 0; g.reps = cur[s].reps || g.reps; }
   return g;
@@ -3139,7 +3184,7 @@ var GROUPS = [
   'dip bdip pd ohe skull dpu ocext pdip',
   'bbcurl ezcurl hcurl trow icurl cbcurl',
   'plank hollow splank sht crunch vup lr bc rt fk mc ccrunch hkr bdog dbug pallof',
-  'burpee hk mc jj sb sqj jlunge run row bike bwalk walk jog twalk zone2 bjump',
+  'burpee hk mc jj sb sqj jlunge run row bike bwalk walk jog twalk stairint zone2 bjump',
   'calf craise'
 ].map(function (g) { return g.split(' '); });
 var GYMONLY = {}; 'bench idbp cfly pd ohe skull bdip pullup latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr run walk row bike ccrunch hkr'.split(' ').forEach(function (k) { GYMONLY[k] = 1; });
@@ -3507,6 +3552,7 @@ function listGroup(rows) { var g = h('div', 'c-list'); rows.forEach(function (r)
 
 /* ---------- Today ---------- */
 function scrToday() {
+  if (load().onb) checkMiles();
   var s = mkScreen('tab-screen calm'), sc = s.firstChild, st = load(), t = today(), tk = iso(t), di = wd(t), cy = cycle(), ph = PHASES[cy.phase];
   s.dataset.bar = 'Today';
   var tp = todayPlan(), mon = monday(t), w = wkInfo(t), goal = weekGoal(mon), cnt = weekCount(mon);
@@ -3596,6 +3642,9 @@ function scrToday() {
     if (finished && st.done[tk] && st.done[tk].fb == null) sc.appendChild(feedbackCard('gym', function () { render('swap'); }));
   }
 
+  // an area that keeps hurting
+  var pf = painFlags(); if (pf.length) sc.appendChild(painCard(pf));
+
   // coming up this week
   if (tp.day >= 0 || tp.done) {
     var next = w.sched.filter(function (x) { return x.date !== tk; });
@@ -3622,7 +3671,8 @@ function scrToday() {
 
   // the main goal
   sc.appendChild(secLabel('Your goal'));
-  sc.appendChild(listGroup([goalRow()]));
+  var rdm = roadmap();
+  sc.appendChild(listGroup([goalRow(), listRow({ icon: CI.level, title: '12-week plan · week ' + rdm.wk + ' of 12', sub: ROAD[rdm.blk].n + ': ' + ROAD[rdm.blk].t.toLowerCase(), onClick: openRoadmap })]));
 
   // food, sleep and body check-ins
   if (st.onb) habitsSection(sc, tp);
@@ -3632,7 +3682,7 @@ function scrToday() {
   sc.appendChild(secLabel('Outside the gym'));
   sc.appendChild(listGroup([
     listRow({ icon: CI.walk, title: 'Log a walk or cricket', sub: walksN ? walksN + ' walk' + (walksN > 1 ? 's' : '') + ' this week' : 'Night walks help recovery and stamina', onClick: openWalkSheet }),
-    listRow({ icon: CI.stairs, title: 'Office stairs', sub: stairsDone ? 'Done this week, nice' : 'Once a week · all 12 floors', value: stairsDone ? '<span class="c-done">' + CI.check2 + '</span>' : null, cls: stairsDone ? 'is-done' : '',
+    listRow({ icon: CI.stairs, title: 'Office stairs', sub: stairsDone ? 'Done this week · next: ' + STAIR_STAGES[stairStage()].n : 'This week: ' + STAIR_STAGES[stairStage()].n, value: stairsDone ? '<span class="c-done">' + CI.check2 + '</span>' : null, cls: stairsDone ? 'is-done' : '',
       onClick: stairsDone ? null : openStairsSheet }),
     null
   ]));
@@ -3814,15 +3864,6 @@ function startWorkout(day, wdv) {
   var go = function () { push({ name: 'play', mode: 'gym', day: day, wd: wdv }); };
   if (needsCheckin(day)) openReadiness(day, go); else go();
 }
-function openStairsSheet() {
-  openSheet(function (card, close) {
-    card.appendChild(h('h3', '', 'Took the office stairs?'));
-    card.appendChild(h('p', '', 'Log it once you\'ve climbed all 12 floors. Once a week builds the stamina for your stair test.'));
-    var ok = h('button', 'btn btn-primary btn-wide', 'Log 12 floors'), no = h('button', 'btn btn-ghost btn-wide', 'Not yet');
-    ok.onclick = function () { addAct({ k: 'stairs' }); close(); render('swap'); toast('Nice climb', '12 floors logged for this week.'); };
-    no.onclick = close; card.appendChild(ok); card.appendChild(no);
-  });
-}
 function openLevelInfo() {
   openSheet(function (card, close) {
     card.appendChild(h('p', 'sh-eyebrow', 'Your level'));
@@ -3863,6 +3904,7 @@ function smartNote(tp) {
   if (tp.done) return cnt >= goal ? 'Weekly goal reached. Anything more this week is a bonus.' : 'Nice work. ' + (goal - cnt) + ' more to reach this week\'s goal.';
   if (tp.recover) return 'Your check-in said you\'re run down, so today is an easy walk and breathing. Back to normal tomorrow.';
   if (tp.sick) return 'Easy walk and breathing only. Stop if you feel worse.';
+  if (afterCricket() && !tp.done && tp.day >= 0 && tp.day !== 8) return 'You played cricket yesterday, so today is a little lighter: one set fewer on the smaller exercises and weights about 10% down.';
   var rh = readyHistory(3);
   if (!readyToday() && rh.length === 3 && rh.every(function (x) { return x.r.lvl === 'g'; })) return 'You\'ve felt great at your last 3 check-ins. Try a little more weight on your main lifts.';
   if (cy.cb) return cy.cb.note;
@@ -3876,6 +3918,7 @@ function smartNote(tp) {
 // only the workout planned for today can be done today; any other day is view-only
 function canDo(day) {
   var tp = todayPlan();
+  if (day === 9) return true;   // the cricket warm-up is there whenever you have a match
   if (tp.pre) return false;
   return tp.day === day || !!(tp.sunday && day === 6);
 }
@@ -4140,12 +4183,254 @@ function habitsCard() {
   return wrap;
 }
 
+/* ================= Goal push (phase 3) =================
+   A 12-week roadmap to the 12 floors, office stairs that grow from 6 to 12 floors, a muscle balance check,
+   pain follow-up with a short protection routine, cricket days, strength charts and a calm milestone ladder. */
+var ROAD = [
+  { n: 'Base', t: 'Rebuild your base', s: 'Get back into the habit, learn the moves and build easy stamina. Weights start light.' },
+  { n: 'Build', t: 'Stamina and strength', s: 'Weights climb, stair intervals get longer and the office stairs go up to 9, then 12 floors.' },
+  { n: 'Peak', t: 'Peak for the 12 floors', s: 'The hardest stair work, then a lighter week 12 and your 12-floor test.' }
+];
+function roadmap() {
+  var w = cycle().week, wk = w % 12;
+  return { round: Math.floor(w / 12) + 1, wk: wk + 1, blk: Math.floor(wk / 4), test: wk === 11 };
+}
+function roadmapCard(compact) {
+  var r = roadmap(), R = ROAD[r.blk], card = h('section', 'c-card c-road' + (compact ? ' tappable' : ''));
+  card.innerHTML = '<div class="rd-segs">' + ROAD.map(function (x, i) {
+    var fill = i < r.blk ? 100 : i > r.blk ? 0 : Math.round(((r.wk - 1) % 4 + 1) / 4 * 100);
+    return '<div class="rd-seg' + (i === r.blk ? ' now' : '') + '"><span class="rd-bar"><i style="width:' + fill + '%"></i></span><b>' + x.n + '</b><small>Weeks ' + (i * 4 + 1) + '–' + (i * 4 + 4) + '</small></div>';
+  }).join('') + '</div>' +
+    '<p class="cg-lead">Week ' + r.wk + ' of 12 · ' + R.t + '</p><p class="cg-sub">' + (r.test ? 'Test week: a lighter week so you\'re fresh for your 12-floor test. ' : '') + R.s + (r.round > 1 ? ' Round ' + r.round + ': same path, from a stronger start.' : '') + '</p>';
+  return card;
+}
+function openRoadmap() {
+  openSheet(function (card) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Your 12-week plan'));
+    card.appendChild(h('h3', '', 'The road to 12 floors'));
+    card.appendChild(roadmapCard(false));
+    card.appendChild(listGroup(ROAD.map(function (x, i) { return listRow({ title: 'Weeks ' + (i * 4 + 1) + '–' + (i * 4 + 4) + ' · ' + x.n, sub: x.s, cls: i === roadmap().blk ? 'cur' : '' }); })));
+    card.appendChild(h('p', 'c-fine', 'After week 12 the plan starts a new round with a new stair target, set from your test.'));
+  });
+}
+/* ----- office stairs: one session a week that grows toward all 12 floors ----- */
+var STAIR_STAGES = [
+  { n: '6 floors × 2', s: 'Climb 6 floors, walk down, climb 6 again' },
+  { n: '9 floors × 2', s: 'Climb 9 floors, walk down, climb 9 again' },
+  { n: 'All 12 floors', s: 'Climb all 12 at a steady pace you can keep' },
+  { n: '12 floors × 2', s: 'Climb 12, walk down, climb 12 again' },
+  { n: '12 floors × 2, a bit faster', s: 'Same, a little quicker, still able to talk' }
+];
+function stairStage() { return Math.min(STAIR_STAGES.length - 1, load().stairStage || 0); }
+function openStairsSheet() {
+  var stg = stairStage(), S = STAIR_STAGES[stg], breath = 0, ok;
+  openSheet(function (card, close) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Office stairs · step ' + (stg + 1) + ' of ' + STAIR_STAGES.length));
+    card.appendChild(h('h3', '', 'This week: ' + S.n));
+    card.appendChild(h('p', '', S.s + '. Breathe steadily and use the rail only for balance.'));
+    card.appendChild(h('p', 'sh-label', 'At the top, how was your breathing?'));
+    var g = h('div', 'pick-grid pick3');
+    [[1, 'Could talk easily'], [2, 'Short sentences'], [3, 'Couldn\'t talk']].forEach(function (o) {
+      var b = h('button', 'pick', '<span>' + o[1] + '</span>');
+      b.onclick = function () { breath = o[0]; Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('on'); }); b.classList.add('on'); ok.disabled = false; };
+      g.appendChild(b);
+    });
+    card.appendChild(g);
+    ok = h('button', 'btn btn-primary btn-wide', 'Log it'); ok.disabled = true;
+    ok.onclick = function () {
+      var st = load(), up = breath <= 2 && stg < STAIR_STAGES.length - 1;
+      addAct({ k: 'stairs', stage: stg, breath: breath });
+      if (up) { st.stairStage = stg + 1; save(); }
+      close(); render('swap');
+      toast('Stairs logged', up ? 'Next week: ' + STAIR_STAGES[stg + 1].n : breath === 3 ? 'Same again next week. It gets easier.' : 'Top step. Keep it up.');
+    };
+    card.appendChild(ok);
+    var no = h('button', 'btn btn-ghost btn-wide', 'Not yet'); no.onclick = close; card.appendChild(no);
+  });
+}
+/* ----- muscle balance: hard sets per muscle group (main muscle 1, helpers ½), about 10 a week each ----- */
+var MGROUPS = [['chest', 'Chest'], ['back', 'Back'], ['delt', 'Shoulders'], ['arms', 'Arms'], ['legs', 'Legs'], ['glute', 'Glutes'], ['abs', 'Core']];
+var MG_RX = [['chest', /chest/], ['abs', /lower back|spine|abs|core|oblique/], ['delt', /shoulder|delt/], ['back', /lats|back|traps/], ['arms', /tricep|bicep|forearm|grip|arm/], ['legs', /quad|hamstring|leg|calf|calves/], ['glute', /glute|hip/]];
+function exGroups(ex) {
+  if (ex._mg) return ex._mg;
+  var out = [];
+  (ex.tg || '').toLowerCase().split('·').forEach(function (p) {
+    for (var i = 0; i < MG_RX.length; i++) if (MG_RX[i][1].test(p)) { if (out.indexOf(MG_RX[i][0]) < 0) out.push(MG_RX[i][0]); break; }
+  });
+  ex._mg = out; return out;
+}
+function setsBetween(a, b) {
+  var L = load().log, out = {};
+  MGROUPS.forEach(function (g) { out[g[0]] = 0; });
+  Object.keys(L).forEach(function (k) {
+    var dt = k.slice(0, 10); if (dt < a || dt > b) return;
+    Object.keys(L[k]).forEach(function (id) {
+      var ex = EX[id]; if (!ex || ex.kind === 'breath') return;
+      var n = (L[k][id] || []).filter(Boolean).length; if (!n) return;
+      exGroups(ex).forEach(function (g, i) { out[g] += i === 0 ? n : n / 2; });
+    });
+  });
+  return out;
+}
+var _low = { k: '', v: [] };
+// muscle groups that got under 6 sets in both of the last 2 full weeks (when you did train those weeks)
+function lowGroups() {
+  var tk = iso(today()); if (_low.k === tk) return _low.v;
+  var mon = monday(today()), v = [], wks = [1, 2].map(function (n) { var m = addDays(mon, -7 * n); return { m: m, s: setsBetween(iso(m), iso(addDays(m, 6))), n: weekCount(m) }; });
+  if (wks.every(function (w) { return w.n >= 3; })) MGROUPS.forEach(function (g) { if (wks.every(function (w) { return w.s[g[0]] < 6; })) v.push(g[0]); });
+  _low = { k: tk, v: v }; return v;
+}
+function balanceBoost(d) {
+  lowGroups().forEach(function (g) {
+    var it = d.items.filter(function (x) { return x.sec === 'm' && !x.lad && x.type !== 's' && exGroups(x.ex)[0] === g; })[0];
+    if (!it) return;
+    it.sets += 1; it.boost = g;
+    it.note = (it.note ? it.note + ' · ' : '') + '+1 set: your ' + MGROUPS.filter(function (x) { return x[0] === g; })[0][1].toLowerCase() + ' got too little work the last 2 weeks';
+  });
+}
+function balanceCard() {
+  var t = today(), s7 = setsBetween(iso(addDays(t, -6)), iso(t)), mx = 14, any = MGROUPS.some(function (g) { return s7[g[0]] > 0; });
+  var wrap = h('div', 'c-feelwrap');
+  wrap.appendChild(secLabel('Muscle balance', any ? 'Sets, last 7 days' : ''));
+  if (!any) { wrap.appendChild(h('p', 'c-empty', 'After a few workouts this shows how many sets each muscle got. About 10 a week each is the sweet spot.')); return wrap; }
+  var html = MGROUPS.map(function (g) {
+    var v = Math.round(s7[g[0]]), pct = Math.min(100, v / mx * 100);
+    return '<div class="mb-row"><span class="fl-n">' + g[1] + '</span><span class="mb-bar"><i class="' + (v >= 8 ? 'ok' : v >= 5 ? 'mid' : 'low') + '" style="width:' + pct + '%"></i><em style="left:' + (10 / mx * 100) + '%"></em></span><b>' + v + '</b></div>';
+  }).join('');
+  var card = h('section', 'c-card c-feel mb-card', html), low = lowGroups(), lowN = MGROUPS.filter(function (g) { return s7[g[0]] < 5; }).map(function (g) { return g[1].toLowerCase(); });
+  card.appendChild(h('p', 'fl-tip', low.length ? 'Your ' + low.map(function (g) { return MGROUPS.filter(function (x) { return x[0] === g; })[0][1].toLowerCase(); }).join(' and ') + ' got too little work for 2 weeks, so the plan adds a set for ' + (low.length > 1 ? 'them' : 'it') + ' this week.' :
+    lowN.length ? 'A little low on ' + lowN.join(', ') + ' this week. The line marks about 10 sets.' : 'Well balanced. Every muscle group is getting its work.'));
+  wrap.appendChild(card);
+  return wrap;
+}
+/* ----- pain follow-up: the same area at 3 check-ins in 2 weeks → ease it, add a protection routine, suggest a physio ----- */
+var PREHAB = {
+  knee: { n: 'knee', items: [['gb', 2, 12, 'r'], ['slgb', 2, 8, 'e'], ['calf', 2, 15, 'r']] },
+  shoulder: { n: 'shoulder', items: [['fpull', 2, 15, 'r'], ['rdfly', 2, 15, 'r'], ['cat', 1, 8, 'r']] },
+  back: { n: 'lower back', items: [['bdog', 2, 8, 'e'], ['dbug', 2, 8, 'e'], ['gb', 2, 12, 'r']] },
+  arm: { n: 'elbow and wrist', items: [['fpull', 2, 15, 'r'], ['rdfly', 2, 15, 'r']] }
+};
+function painFlags() {
+  var st = load(), from = iso(addDays(today(), -14)), ok = st.painOk || {};
+  var hist = Object.keys(st.ready).sort().filter(function (k) { return k >= from && st.ready[k] && !st.ready[k].skip; });
+  return Object.keys(PAIN).filter(function (a) {
+    var has = function (k) { return k > (ok[a] || '') && (st.ready[k].pain || []).indexOf(a) >= 0; };
+    return hist.filter(has).length >= 3 && hist.slice(-2).some(has);
+  });
+}
+function addPrehab(d, fl) {
+  var at = 0; d.items.forEach(function (x, i) { if (x.sec === 'w') at = i + 1; });
+  var used = {}; d.items.forEach(function (x) { used[x.ex.id] = 1; });
+  var add = [];
+  fl.forEach(function (a) {
+    PREHAB[a].items.forEach(function (p, i) {
+      if (!EX[p[0]] || used[p[0]]) return; used[p[0]] = 1;
+      add.push({ key: 'wp' + a + i, sec: 'w', ex: EX[p[0]], sets: p[1], amt: p[2], rest: 30, type: p[3], base: p[0], swapped: false, lad: null, circ: null, note: 'Protects your ' + PREHAB[a].n + ' · light and slow', prehab: a });
+    });
+  });
+  d.items.splice.apply(d.items, [at, 0].concat(add));
+  d.prehab = fl;
+}
+function painCard(fl) {
+  var names = fl.map(function (a) { return PREHAB[a].n; }).join(' and ');
+  var card = h('section', 'c-card c-pain');
+  card.innerHTML = '<p class="c-eyebrow">Looking after your ' + esc(names) + '</p><h3>It\'s come up at 3 check-ins</h3>' +
+    '<p class="cg-sub">For now the plan keeps easing exercises that load it, and adds a 5-minute protection routine to your warm-up. If it still hurts next week, or it\'s sharp or swollen, see a physio.</p>';
+  var row = h('div', 'c-links');
+  var see = h('button', 'link-btn', 'See the routine'); see.onclick = function () { openPrehab(fl); };
+  var ok = h('button', 'link-btn', 'It\'s better now'); ok.onclick = function () { var st = load(); st.painOk = st.painOk || {}; fl.forEach(function (a) { st.painOk[a] = iso(today()); }); save(); render('swap'); toast('Glad to hear it', 'Back to the normal plan.'); };
+  row.appendChild(see); row.appendChild(ok); card.appendChild(row);
+  return card;
+}
+function openPrehab(fl) {
+  openSheet(function (card) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Protection routine · about 5 min'));
+    card.appendChild(h('h3', '', 'For your ' + esc(fl.map(function (a) { return PREHAB[a].n; }).join(' and '))));
+    card.appendChild(h('p', '', 'Already in your warm-up on gym days. Light weight, slow and pain-free. Stop anything that hurts.'));
+    var seen = {};
+    card.appendChild(listGroup([].concat.apply([], fl.map(function (a) { return PREHAB[a].items; })).filter(function (p) { if (seen[p[0]] || !EX[p[0]]) return false; seen[p[0]] = 1; return true; }).map(function (p) {
+      return listRow({ title: esc(EX[p[0]].n), sub: esc(EX[p[0]].how && EX[p[0]].how[0] || EX[p[0]].tg), value: p[1] + ' × ' + p[2] + (p[3] === 'e' ? ' each' : '') });
+    })));
+  });
+}
+/* ----- cricket: a warm-up before a match, and a lighter day after one ----- */
+function afterCricket() { var y = iso(addDays(today(), -1)); return (load().acts[y] || []).some(function (a) { return a.k === 'cricket'; }); }
+/* ----- strength charts ----- */
+function liftHistory(id) {
+  var L = load().log, out = [];
+  Object.keys(L).sort().forEach(function (k) {
+    var arr = (L[k][id] || []).filter(Boolean); if (!arr.length) return;
+    var top = null, sec = 0;
+    arr.forEach(function (x) { if (x.sec) sec = Math.max(sec, x.sec); if (x.kg && (!top || x.kg > top.kg || x.kg === top.kg && x.reps > top.reps)) top = x; });
+    if (top || sec) out.push({ date: k.slice(0, 10), top: top, sec: sec, sets: arr });
+  });
+  return out;
+}
+function openLiftChart(id) {
+  var hist = liftHistory(id), hold = !WEIGHTED[id], ex = EX[id];
+  openSheet(function (card) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Strength chart'));
+    card.appendChild(h('h3', '', esc(ex.n)));
+    var pts = hist.filter(function (x) { return hold ? x.sec : x.top; });
+    if (!pts.length) { card.appendChild(h('p', 'c-empty', 'No sessions logged yet.')); return; }
+    var val = function (x) { return hold ? x.sec : x.top.kg; }, fmt = function (v) { return hold ? fmtSec(v) : fmtKg(v); };
+    var first = pts[0], last = pts[pts.length - 1], best = pts.reduce(function (a, x) { return val(x) > val(a) ? x : a; });
+    card.appendChild(h('div', 'c-stats c-stats3', '<div><b>' + fmt(val(first)) + '</b><span>First</span></div><div><b>' + fmt(val(last)) + '</b><span>Latest</span></div><div><b>' + fmt(val(best)) + '</b><span>Best</span></div>'));
+    if (pts.length > 1) card.appendChild(h('section', 'c-card c-chart', trendSvg(pts.map(val)) + '<p class="cg-sub">' + (val(last) > val(first) ? 'Up ' + fmt(Math.round((val(last) - val(first)) * 10) / 10) + ' since ' + fmtDate(fromIso(first.date), { day: 'numeric', month: 'short' }) + '. Slow and steady is exactly right.' : 'Holding steady. Progress comes in steps, not every week.') + '</p>'));
+    if (!hold && last.top) card.appendChild(h('p', 'c-fine', 'Estimated one-rep max: about ' + fmtKg(Math.round(last.top.kg * (1 + Math.min(last.top.reps, 12) / 30) * 2) / 2) + '. Just a guide; there\'s no need to test it.'));
+    card.appendChild(h('p', 'sh-label', 'Recent sessions'));
+    card.appendChild(listGroup(pts.slice(-6).reverse().map(function (x) { return listRow({ title: fmtDate(fromIso(x.date), { weekday: 'short', day: 'numeric', month: 'short' }), value: x.sets.map(function (z) { return fmtSet(z, !hold); }).join(', ') }); })));
+  });
+}
+/* ----- milestones: calm "achieved" moments, never loud badges ----- */
+function mileStats() {
+  var st = load(), tests = st.tests || [], mx = function (k) { return tests.reduce(function (a, t) { return Math.max(a, t[k] || 0); }, 0); };
+  var logMax = function (ids, k) { var b = 0; ids.forEach(function (id) { liftHistory(id).forEach(function (x) { x.sets.forEach(function (z) { if (z[k] > b) b = z[k]; }); }); }); return b; };
+  return { pull: Math.max(mx('pull'), logMax(['pullup', 'wpull'], 'reps')), pu: Math.max(mx('pu'), logMax(['pu'], 'reps')), jog: mx('jog'),
+    stair: (st.stairs || []).some(function (x) { return x.breath <= 2; }) ? 1 : 0, sq: logMax(['bbsq', 'pbsq'], 'kg'), dl: logMax(['dl'], 'kg'), w: Object.keys(st.done).length, streak: streak() };
+}
+var MILES = [
+  { id: 'pull1', n: 'First strict pull-up', k: 'pull', goal: 1 },
+  { id: 'pu30', n: '30 push-ups in a row', k: 'pu', goal: 30 },
+  { id: 'pull5', n: '5 pull-ups in a row', k: 'pull', goal: 5 },
+  { id: 'stair12', n: '12 floors, still able to talk', k: 'stair', goal: 1 },
+  { id: 'str4', n: '4-week streak', k: 'streak', goal: 4, u: ' weeks' },
+  { id: 'jog30', n: 'Jog 30 minutes without stopping (about 5 km)', k: 'jog', goal: 30, u: ' min' },
+  { id: 'sqbw', n: 'Squat your body weight', k: 'sq', goal: 'bw', u: ' kg' },
+  { id: 'w50', n: '50 workouts', k: 'w', goal: 50 },
+  { id: 'dlbw', n: 'Deadlift your body weight', k: 'dl', goal: 'bw', u: ' kg' },
+  { id: 'pull10', n: '10 pull-ups in a row', k: 'pull', goal: 10 },
+  { id: 'w100', n: '100 workouts', k: 'w', goal: 100 }
+];
+function mileGoal(m) { return m.goal === 'bw' ? Math.round(curWeight()) : m.goal; }
+// note any milestone reached for the first time; returns the new ones
+function checkMiles() {
+  var st = load(), ms = mileStats(), fresh = [];
+  st.miles = st.miles || {};
+  var t0 = (st.tests || [])[0], changed = false;
+  MILES.forEach(function (m) {
+    if (st.miles[m.id] || ms[m.k] < mileGoal(m)) return;
+    // already true at your first fitness check: noted quietly, no celebration
+    if (t0 && t0[m.k] != null && t0[m.k] >= mileGoal(m)) { st.miles[m.id] = 'start:' + t0.date; changed = true; return; }
+    st.miles[m.id] = iso(today()); fresh.push(m);
+  });
+  if (changed && !fresh.length) save();
+  if (fresh.length) { save(); if (!practice()) setTimeout(function () { toast('Milestone reached', fresh.map(function (m) { return m.n; }).join(' · ')); }, 700); }
+  return fresh;
+}
+function milesSection(sc) {
+  var st = load(), ms = mileStats(), got = MILES.filter(function (m) { return st.miles && st.miles[m.id]; }), next = MILES.filter(function (m) { return !(st.miles && st.miles[m.id]); }).slice(0, 3);
+  sc.appendChild(secLabel('Milestones', got.length + ' of ' + MILES.length));
+  sc.appendChild(listGroup(got.map(function (m) { return listRow({ icon: '<span class="c-done">' + CI.check2 + '</span>', title: m.n, sub: st.miles[m.id].indexOf('start:') === 0 ? 'Already there at your first fitness check' : 'Reached ' + fmtDate(fromIso(st.miles[m.id]), { day: 'numeric', month: 'short', year: 'numeric' }), cls: 'ms-got' }); })
+    .concat(next.map(function (m) { var g = mileGoal(m), v = ms[m.k]; return listRow({ icon: '<span class="ms-lock"></span>', title: m.n, sub: m.k === 'stair' ? 'Log a stair test where you can still talk at the top' : 'Now: ' + (Math.round(v * 10) / 10) + (m.u || '') + ' of ' + g + (m.u || ''), cls: 'ms-next' }); }))));
+}
+
 /* ----- activity log (walks, stairs, cricket) ----- */
 function addAct(a) { var st = load(), k = iso(today()); (st.acts[k] = st.acts[k] || []).push(a); save(); }
 function actWeek(kind) { var st = load(), mon = monday(today()), n = 0; for (var i = 0; i < 7; i++) (st.acts[iso(addDays(mon, i))] || []).forEach(function (a) { if (a.k === kind) n++; }); return n; }
 function openWalkSheet() {
   openSheet(function (card, close) {
-    card.appendChild(h('h3', '', 'Log a walk'));
+    card.appendChild(h('h3', '', 'Walks and cricket'));
     card.appendChild(h('p', '', 'Walks count as recovery and build your stamina base. How long was it?'));
     var g = h('div', 'pick-grid');
     [[20, 'walk'], [30, 'walk'], [45, 'walk'], [60, 'walk']].forEach(function (o) {
@@ -4154,7 +4439,10 @@ function openWalkSheet() {
       g.appendChild(b);
     });
     card.appendChild(g);
-    card.appendChild(listGroup([listRow({ icon: '<span class="c-plus">🏏</span>', title: 'Played cricket today', sub: 'Counts as a stamina and speed session', onClick: function () { addAct({ k: 'cricket' }); close(); render('swap'); toast('Cricket logged', 'Great for stamina and speed.'); } })]));
+    card.appendChild(listGroup([
+      listRow({ icon: '<span class="c-plus">🏏</span>', title: 'Match today? Cricket warm-up', sub: 'About ' + estMin(buildDay('gym', 9)) + ' min · loosen up, then a few jumps', onClick: function () { close(); unlockAudio(); setTimeout(function () { push({ name: 'play', mode: 'gym', day: 9, wd: wd(today()) }); }, 240); } }),
+      listRow({ icon: '<span class="c-plus">🏏</span>', title: 'Played cricket today', sub: 'Tomorrow\'s workout will be a little lighter', onClick: function () { addAct({ k: 'cricket' }); close(); render('swap'); toast('Cricket logged', 'Great for stamina. Tomorrow is a little lighter.'); } })
+    ]));
   });
 }
 function openSickSheet() {
@@ -4727,6 +5015,7 @@ function scrEx(e) {
 
 /* ---------- Progress ---------- */
 function scrProgress() {
+  if (load().onb) checkMiles();
   var s = mkScreen('tab-screen calm'), sc = s.firstChild, st = load(), c = counts(), start = fromIso(st.start), t = today();
   if (!nav.month) nav.month = new Date(t.getFullYear(), t.getMonth(), 1);
   var m = nav.month, goal = weekGoal(monday(t));
@@ -4748,25 +5037,25 @@ function scrProgress() {
   }).join('')));
 
   sc.appendChild(listGroup([listRow({ icon: ICON.plan, title: 'Calendar', sub: 'Every workout, rest day and missed day', onClick: openCalendarSheet })]));
-  sc.appendChild(feelCard());
-  sc.appendChild(habitsCard());
 
-  // level
-  sc.appendChild(secLabel('Your level', LEVELS[curLevel() - 1].name));
-  sc.appendChild(coachCard(false));
-
-  // skills
-  sc.appendChild(secLabel('Skills'));
-  sc.appendChild(listGroup(Object.keys(LADDERS).map(function (name) {
-    var L = LADDERS[name], s2 = ladState(name), step = L.steps[s2.i], pct = Math.round((s2.i + 1) / L.steps.length * 100);
-    return listRow({ title: L.name, sub: esc(EX[step.id].n) + '<span class="c-bar"><i style="width:' + pct + '%"></i></span>', value: (s2.i + 1) + '/' + L.steps.length, onClick: function () { openLadderSheet(name); } });
-  })));
-
-  // the main goal
+  // the road to 12 floors
+  if (!practice()) { sc.appendChild(secLabel('Your 12 weeks', 'Week ' + roadmap().wk + ' of 12')); var rc = roadmapCard(true); rc.onclick = openRoadmap; sc.appendChild(rc); }
   sc.appendChild(secLabel('Your goal', '12 floors'));
   var gc = goalCard(); gc.classList.add('tappable'); if (!stairGoal().none) gc.onclick = openGoalSheet; sc.appendChild(gc);
 
-  bodySection(sc);
+  // strength: personal bests, tap for the chart
+  var pbs = [];
+  Object.keys(WEIGHTED).forEach(function (id) { var b = bestOf(id); if (b && EX[id]) pbs.push({ id: id, b: b }); });
+  Object.keys(TIMED).forEach(function (id) { var b = bestHold(id); if (b && EX[id] && ['run', 'walk', 'row', 'bike', 'bwalk', 'jog', 'twalk', 'stairint', 'zone2'].indexOf(id) < 0) pbs.push({ id: id, b: b, hold: 1 }); });
+  pbs.sort(function (x, y) { return y.b.date < x.b.date ? -1 : 1; });
+  sc.appendChild(secLabel('Personal bests', pbs.length ? 'Tap for the chart' : ''));
+  if (!pbs.length) sc.appendChild(h('p', 'c-empty', 'Log your weights or timed holds during a workout and your best lifts show up here, each with its own chart.'));
+  else sc.appendChild(listGroup(pbs.slice(0, 12).map(function (x) {
+    return listRow({ title: esc(EX[x.id].n), sub: fmtDate(fromIso(x.b.date), { day: 'numeric', month: 'short' }), value: x.hold ? fmtSec(x.b.sec) : fmtKg(x.b.kg) + ' <small>× ' + x.b.reps + '</small>', onClick: function () { openLiftChart(x.id); } });
+  })));
+
+  sc.appendChild(balanceCard());
+  if (st.onb) milesSection(sc);
 
   // start vs now
   var ss = sinceStart();
@@ -4781,15 +5070,19 @@ function scrProgress() {
     if ((load().tests || []).length < 2) sc.appendChild(h('p', 'c-fine', 'Every 4th week is test week. Redo these and watch the numbers climb.'));
   }
 
-  // personal bests
-  var pbs = [];
-  Object.keys(WEIGHTED).forEach(function (id) { var b = bestOf(id); if (b && EX[id]) pbs.push({ id: id, b: b }); });
-  Object.keys(TIMED).forEach(function (id) { var b = bestHold(id); if (b && EX[id] && ['run', 'walk', 'row', 'bike', 'bwalk', 'jog', 'twalk', 'zone2'].indexOf(id) < 0) pbs.push({ id: id, b: b, hold: 1 }); });
-  pbs.sort(function (x, y) { return y.b.date < x.b.date ? -1 : 1; });
-  sc.appendChild(secLabel('Personal bests', pbs.length ? String(pbs.length) : ''));
-  if (!pbs.length) sc.appendChild(h('p', 'c-empty', 'Log your weights or timed holds during a workout and your best lifts show up here.'));
-  else sc.appendChild(listGroup(pbs.slice(0, 12).map(function (x) {
-    return listRow({ title: esc(EX[x.id].n), sub: fmtDate(fromIso(x.b.date), { day: 'numeric', month: 'short' }), value: x.hold ? fmtSec(x.b.sec) : fmtKg(x.b.kg) + ' <small>× ' + x.b.reps + '</small>' });
+  bodySection(sc);
+  sc.appendChild(feelCard());
+  sc.appendChild(habitsCard());
+
+  // level
+  sc.appendChild(secLabel('Your level', LEVELS[curLevel() - 1].name));
+  sc.appendChild(coachCard(false));
+
+  // skills
+  sc.appendChild(secLabel('Skills'));
+  sc.appendChild(listGroup(Object.keys(LADDERS).map(function (name) {
+    var L = LADDERS[name], s2 = ladState(name), step = L.steps[s2.i], pct = Math.round((s2.i + 1) / L.steps.length * 100);
+    return listRow({ title: L.name, sub: esc(EX[step.id].n) + '<span class="c-bar"><i style="width:' + pct + '%"></i></span>', value: (s2.i + 1) + '/' + L.steps.length, onClick: function () { openLadderSheet(name); } });
   })));
   return s;
 }
@@ -5324,7 +5617,7 @@ function scrPlay(e) {
     var rec2 = load().done[iso(today())];
     var noKg = d.items.filter(function (x) { return WEIGHTED[x.ex.id] && loggable(x) && getLog(e.mode, e.day, x.ex.id).filter(Boolean).length && getLog(e.mode, e.day, x.ex.id).filter(Boolean).every(function (z) { return !z.kg; }); });
     if (noKg.length) body.firstChild.appendChild(weightReview(noKg, e));
-    if (rec2 && rec2.fb == null) body.firstChild.appendChild(feedbackCard(e.mode));
+    if (rec2 && rec2.fb == null && rec2.day === d.day) body.firstChild.appendChild(feedbackCard(e.mode));
     ctr.innerHTML = ''; bExtra.hidden = true; bar.firstChild.style.width = '100%';
     where.innerHTML = '<b>Workout done</b>'; close.style.visibility = 'hidden'; snd.style.visibility = 'hidden';
     var fin = h('button', 'btn btn-primary btn-wide', 'Back to Today'); fin.onclick = function () { back(); }; ctr.appendChild(fin);
