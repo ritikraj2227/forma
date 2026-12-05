@@ -1275,6 +1275,30 @@ html[data-theme="light"] .pl-learn { background: rgba(20, 45, 32, .05); }
 .pl-learn { margin-top: 8px; padding: 10px 12px; gap: 3px; }
 .pl-learn span:last-child { color: var(--muted); margin-top: 0; }
 .pl-learn span:last-child::before { content: '• '; }
+
+/* ===== Body, food and sleep (phase 2) ===== */
+.hb-tick { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line2); color: transparent; transition: background .15s, color .15s; }
+.hb-tick svg { width: 15px; height: 15px; }
+.hb-tick.on { background: var(--gold); box-shadow: none; color: #06120C; }
+.hb-row .c-ic { background: transparent; }
+.hb-row.on b { color: var(--muted); }
+.pg-best { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 600 11px var(--sans); color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); vertical-align: 2px; }
+.c-body { display: grid; gap: 10px; }
+.cb-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cb-top b { display: block; font: 700 28px/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.cb-top b small { font: 500 14px var(--sans); color: var(--muted); }
+.cb-top span { font: 500 12.5px var(--sans); color: var(--muted); }
+.c-chg { color: var(--text); opacity: .8; margin-left: 4px; }
+.spark-s { height: 70px; }
+.c-body + .c-list { margin-top: var(--s2); }
+.ph-box { display: grid; gap: 8px; }
+.ph-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph-fig { margin: 0; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .05); display: grid; place-items: center; }
+.ph-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-fig figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 600 12px var(--sans); }
+.ph-empty { color: var(--faint); font: 500 13px var(--sans); }
+html[data-theme="light"] .ph-fig { background: rgba(20, 45, 32, .06); }
+html[data-theme="light"] .hb-tick.on { color: #fff; }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -2397,12 +2421,13 @@ function load() {
   try { mem = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { mem = null; }
   if (!mem || !mem.start) mem = { start: iso(new Date()), done: {}, sets: {} };
   mem.done = mem.done || {}; mem.sets = mem.sets || {}; mem.mode = mem.mode || 'home';
-  ['rest', 'makeup', 'madeUp', 'log', 'swap', 'adj', 'sick', 'short', 'acts', 'lad', 'pick', 'ready', 'recover', 'seen', 'cardio', 'mini'].forEach(function (k) { mem[k] = mem[k] || {}; });
-  mem.stairs = mem.stairs || []; mem.tests = mem.tests || [];
+  ['rest', 'makeup', 'madeUp', 'log', 'swap', 'adj', 'sick', 'short', 'acts', 'lad', 'pick', 'ready', 'recover', 'seen', 'cardio', 'mini', 'food'].forEach(function (k) { mem[k] = mem[k] || {}; });
+  mem.stairs = mem.stairs || []; mem.tests = mem.tests || []; mem.body = mem.body || []; mem.photos = mem.photos || [];
   if (mem.preClean === 0 && iso(today()) >= mem.start) {
     // day one has arrived: practice runs from before it are cleared, so day one really is day one
-    ['sets', 'log', 'done', 'acts', 'short', 'rest', 'sick', 'pick', 'ready', 'recover', 'mini'].forEach(function (k) { Object.keys(mem[k]).forEach(function (x) { if (x.slice(0, 10) < mem.start) delete mem[k][x]; }); });
+    ['sets', 'log', 'done', 'acts', 'short', 'rest', 'sick', 'pick', 'ready', 'recover', 'mini', 'food'].forEach(function (k) { Object.keys(mem[k]).forEach(function (x) { if (x.slice(0, 10) < mem.start) delete mem[k][x]; }); });
     mem.stairs = mem.stairs.filter(function (x) { return x.date >= mem.start; });
+    mem.body = mem.body.filter(function (x) { return x.date >= mem.start; });
     mem.preClean = 1;
   }
   if ([3, 4, 5, 6, 7].indexOf(mem.days) < 0) mem.days = 7;
@@ -3455,7 +3480,11 @@ var CI = {
   widget: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   theme: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>',
   flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6.5-2.7-6.5-6.3 0-2.6 1.6-4.4 3-6 .4 1.6 1.3 2.6 2.4 3.1-.2-3 1-5.8 3.6-8.3.3 3 1.6 4.7 2.9 6.3 1.1 1.4 2.1 2.8 2.1 4.9C19.5 18.3 15.6 21 12 21z" fill="currentColor"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bowl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 01-17 0zM9 20h6M8 8c0-1.5 1-2 1-3.5M12 8c0-1.5 1-2 1-3.5M16 8c0-1.5 1-2 1-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  scale: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 9.5a5 5 0 017 0M12 9.5l1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3V19H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 016 0v2M3.5 13h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
 function pageHead(eyebrow, title, summary) {
   var hd = h('header', 'c-head');
@@ -3594,6 +3623,9 @@ function scrToday() {
   // the main goal
   sc.appendChild(secLabel('Your goal'));
   sc.appendChild(listGroup([goalRow()]));
+
+  // food, sleep and body check-ins
+  if (st.onb) habitsSection(sc, tp);
 
   // outside the gym
   var stairsDone = actWeek('stairs') > 0, walksN = actWeek('walk');
@@ -3857,6 +3889,257 @@ function whenLabel(day) {
 function greeting() { var hr = new Date().getHours(); return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; }
 function weekDone() { return weekCount(monday(today())); }
 
+/* ================= Body, food and sleep (phase 2) =================
+   Protein target (1.6 g per kg), three daily habit ticks, a weekly weigh-in with waist, a monthly progress photo kept only
+   on this phone, and evening Calendar reminders (pack your bag, wind down) built around the gym start time. */
+function bedMin() { return (remindCfg().gs - 480 + 1440) % 1440; }   // in bed 8 hours before the gym starts
+function bodyLog() { return (load().body || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); }
+function lastBody(k) { var b = bodyLog().filter(function (x) { return x[k]; }); return b.length ? b[b.length - 1] : null; }
+function curWeight() { var b = lastBody('kg'); return b ? b.kg : 73; }
+function proteinTarget() { return Math.round(curWeight() * 1.6 / 5) * 5; }
+function avg1(a) { return a.length ? Math.round(a.reduce(function (s, v) { return s + v; }, 0) / a.length * 10) / 10 : null; }
+// one value per week (daily weight jumps around; the weekly trend is what matters)
+function bodyWeeks() {
+  var wk = {};
+  bodyLog().forEach(function (x) { var m = iso(monday(fromIso(x.date))), w = wk[m] = wk[m] || { kg: [], waist: [] }; if (x.kg) w.kg.push(x.kg); if (x.waist) w.waist.push(x.waist); });
+  return Object.keys(wk).sort().map(function (m) { return { mon: m, kg: avg1(wk[m].kg), waist: avg1(wk[m].waist) }; });
+}
+function weighDue() { var mon = iso(monday(today())); return !practice() && !bodyLog().some(function (x) { return x.date >= mon; }); }
+function photoList() { return (load().photos || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
+function photoDue() { var p = photoList().slice(-1)[0]; return !practice() && (!p || (today() - fromIso(p.date)) / 864e5 >= 28); }
+var HABITS = [
+  { k: 'p', t: 'Protein with every meal', s: 'Eggs, dal, curd, paneer or soya' },
+  { k: 'f', t: 'Fruit or veg, twice', s: 'A fruit and a bowl of sabzi count' },
+  { k: 's', t: 'In bed on time last night', s: '' }
+];
+function habitSub(x) { return x.k === 's' ? 'By ' + hm(bedMin()) + ', so you get 7+ hours' : x.s; }
+function habitsOf(date) { return load().food[date] || {}; }
+function setHabit(k, on) {
+  var st = load(), tk = iso(today()), f = st.food[tk] = st.food[tk] || {};
+  if (on) f[k] = 1; else delete f[k];
+  if (!Object.keys(f).length) delete st.food[tk];
+  save();
+}
+// one food tip that fits the time of day and today's plan
+function foodTip(tp) {
+  var hr = new Date().getHours(), gymDay = tp.day >= 0 && tp.day !== 8 && tp.day !== 6;
+  if (gymDay && !tp.done && hr < 11) return 'Before the gym: a banana or a slice of toast 30–45 min before. After: a protein breakfast like eggs, curd or paneer.';
+  if (tp.done && hr < 14) return 'Good session. Have a protein-rich breakfast in the next hour or two: eggs, curd, paneer or sprouts.';
+  if (hr >= 19) return wd(today()) === 5 ? 'No gym tomorrow. Sleep in and recover well.' : 'Tonight: gym bag ready and in bed by ' + hm(bedMin()) + ', so tomorrow feels easy.';
+  return 'Aim for about ' + proteinTarget() + ' g of protein today, spread over your meals.';
+}
+function habitsSection(sc, tp) {
+  var tk = iso(today()), f = habitsOf(tk), n = HABITS.filter(function (x) { return f[x.k]; }).length;
+  var lab = secLabel('Food and sleep', n + ' of 3 today'), em = lab.querySelector('em');
+  sc.appendChild(lab);
+  var rows = [listRow({ icon: CI.bowl, title: 'Protein · about ' + proteinTarget() + ' g today', sub: 'What to eat, on a budget', onClick: openProteinGuide })];
+  HABITS.forEach(function (x) {
+    var on = !!f[x.k], r = listRow({ icon: '<span class="hb-tick' + (on ? ' on' : '') + '">' + CI.check2 + '</span>', title: x.t, sub: habitSub(x), cls: 'hb-row' + (on ? ' on' : ''), chev: false, onClick: function () {} });
+    r.setAttribute('role', 'switch'); r.setAttribute('aria-checked', String(on));
+    r.onclick = function () {
+      on = !on; setHabit(x.k, on); r.classList.toggle('on', on); r.querySelector('.hb-tick').classList.toggle('on', on); r.setAttribute('aria-checked', String(on));
+      var c = HABITS.filter(function (y) { return habitsOf(tk)[y.k]; }).length; em.textContent = c + ' of 3 today';
+    };
+    rows.push(r);
+  });
+  sc.appendChild(listGroup(rows));
+  sc.appendChild(h('p', 'c-fine', esc(foodTip(tp))));
+  // weekly weigh-in and monthly photo, only when due
+  var due = [];
+  if (weighDue()) { var lb = lastBody('kg'); due.push(listRow({ icon: CI.scale, title: 'Weekly weigh-in', sub: (lb ? 'Last: ' + lb.kg.toFixed(1) + ' kg' : 'Weight and waist') + ' · 30 seconds', onClick: openWeighIn })); }
+  if (photoDue()) due.push(listRow({ icon: CI.camera, title: photoList().length ? 'Monthly progress photo' : 'Take your first progress photo', sub: 'Front and side · stays on this phone', onClick: openPhotos }));
+  if (due.length) { sc.appendChild(secLabel('Your body', 'Due')); sc.appendChild(listGroup(due)); }
+}
+var PROTEIN_FOODS = [
+  ['Soya chunks', '50 g dry', 26, 1], ['Eggs', '2 boiled', 12, 1], ['Chana or rajma', '1 bowl cooked', 12, 1], ['Peanuts', '1 handful (30 g)', 7, 1],
+  ['Paneer', '100 g', 18, 0], ['Dal', '1 bowl', 9, 0], ['Curd', '1 bowl (200 g)', 7, 0], ['Milk', '1 glass', 8, 0],
+  ['Moong sprouts', '1 bowl', 7, 0], ['Chicken breast', '100 g cooked', 30, 0], ['Whey (optional)', '1 scoop', 24, 0], ['Roti', '2 pieces', 6, 0]
+];
+function openProteinGuide() {
+  var tgt = proteinTarget();
+  openSheet(function (card) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Food · no calorie counting'));
+    card.appendChild(h('h3', '', 'About ' + tgt + ' g of protein a day'));
+    card.appendChild(h('p', '', 'That\'s 1.6 g for every kg you weigh (' + curWeight().toFixed(curWeight() % 1 ? 1 : 0) + ' kg). Protein builds muscle and keeps you full, so it helps with fat loss too. Spread it over 3–4 meals.'));
+    card.appendChild(h('p', 'sh-label', 'Cheap, easy sources'));
+    card.appendChild(listGroup(PROTEIN_FOODS.map(function (x) { return listRow({ title: x[0] + (x[3] ? ' <span class="pg-best">Best value</span>' : ''), sub: x[1], value: '<b>' + x[2] + ' g</b>' }); })));
+    card.appendChild(h('p', 'sh-label', 'A day that hits it'));
+    var ul = h('ul', 'rq-list');
+    ['Breakfast: 3 eggs or a bowl of sprouts + a glass of milk · ~26 g', 'Lunch: dal + chana + curd + 3 roti · ~37 g', 'Snack: peanuts + a glass of milk · ~15 g', 'Dinner: soya chunk sabzi + 100 g paneer or chicken · ~44 g']
+      .forEach(function (x) { ul.appendChild(h('li', '', x)); });
+    card.appendChild(ul);
+    card.appendChild(h('p', 'c-fine', 'Numbers are rough, which is fine. The daily tick "protein with every meal" is what matters most.'));
+  });
+}
+function openWeighIn() {
+  var lb = lastBody('kg'), lw = lastBody('waist'), kg = lb ? lb.kg : curWeight(), waist = lw ? lw.waist : 80;
+  openSheet(function (card, close) {
+    card.appendChild(h('p', 'sh-eyebrow', 'Weekly weigh-in'));
+    card.appendChild(h('h3', '', 'Weight and waist'));
+    card.appendChild(h('p', '', 'Same morning each week: after the toilet, before food or water. The weekly trend matters, not one day.'));
+    card.appendChild(stepper2('kg', kg, 0.1, 30, function (x) { return x.toFixed(1); }, function (x) { kg = Math.round(x * 10) / 10; }, 200));
+    card.appendChild(stepper2('cm around the waist', waist, 0.5, 50, function (x) { return x.toFixed(1); }, function (x) { waist = Math.round(x * 2) / 2; }, 160));
+    card.appendChild(h('p', 'c-fine', 'Waist: tape around your belly button, standing relaxed, after a normal breath out. Muscle weighs more than fat, so the waist tells the truth when the scale doesn\'t move.'));
+    var ok = h('button', 'btn btn-primary btn-wide', 'Save');
+    ok.onclick = function () {
+      var st = load(), tk = iso(today());
+      st.body = st.body.filter(function (x) { return x.date !== tk; }); st.body.push({ date: tk, kg: kg, waist: waist }); save();
+      close(); render('swap'); toast('Weigh-in saved', kg.toFixed(1) + ' kg · ' + waist + ' cm waist');
+    };
+    card.appendChild(ok);
+  });
+}
+/* ----- progress photos: shrunk on the phone and kept in its own storage, never uploaded or put in backups ----- */
+function photoKey(date, side) { return 'ph:' + date + ':' + side; }
+function shrinkPhoto(file) {
+  return new Promise(function (res, rej) {
+    var img = new Image(), u = URL.createObjectURL(file);
+    img.onload = function () {
+      var sc = Math.min(1, 1100 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(function (b) { if (b) res(b); else rej(new Error('photo')); }, 'image/jpeg', .82);
+    };
+    img.onerror = function () { URL.revokeObjectURL(u); rej(new Error('photo')); };
+    img.src = u;
+  });
+}
+function photoImg(date, side) {
+  var f = h('figure', 'ph-fig', '<span class="ph-empty">' + (side === 'front' ? 'Front' : 'Side') + '</span><figcaption>' + fmtDate(fromIso(date), { day: 'numeric', month: 'short' }) + '</figcaption>');
+  vidGet(photoKey(date, side)).then(function (url) { if (!url) return; var im = new Image(); im.src = url; im.alt = side + ' photo, ' + date; f.insertBefore(im, f.firstChild); f.querySelector('.ph-empty').remove(); });
+  return f;
+}
+function openPhotos() {
+  openSheet(function (card, close) {
+    var box = h('div', 'ph-box'); card.appendChild(box);
+    function paint() {
+      var list = photoList(), tk = iso(today()), cur = list.filter(function (x) { return x.date === tk; })[0];
+      box.innerHTML = '';
+      box.appendChild(h('p', 'sh-eyebrow', 'Monthly · stays on this phone'));
+      box.appendChild(h('h3', '', 'Progress photos'));
+      box.appendChild(h('p', '', 'Same spot, same light, same clothes, once a month. The mirror changes slowly, so side by side is where you see it.'));
+      var g = h('div', 'pick-grid pick2');
+      ['front', 'side'].forEach(function (side) {
+        var has = cur && cur.sides.indexOf(side) >= 0;
+        var b = h('button', 'pick' + (has ? ' on' : ''), '<b>' + (has ? 'Retake' : 'Add') + '</b><span>' + (side === 'front' ? 'Front photo' : 'Side photo') + '</span>');
+        var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.className = 'mv-input';
+        inp.onchange = function () {
+          var file = inp.files && inp.files[0]; if (!file) return;
+          shrinkPhoto(file).then(function (blob) { return vidPut(photoKey(tk, side), blob); }).then(function () {
+            var st = load(), p = st.photos.filter(function (x) { return x.date === tk; })[0];
+            if (!p) { p = { date: tk, sides: [] }; st.photos.push(p); }
+            if (p.sides.indexOf(side) < 0) p.sides.push(side);
+            save(); paint(); render('swap');
+          }).catch(function () { toast('Couldn\'t save the photo', 'Please try another one.'); });
+        };
+        b.onclick = function () { inp.click(); };
+        g.appendChild(b); g.appendChild(inp);
+      });
+      box.appendChild(g);
+      if (list.length) {
+        var a = list[0], z = list[list.length - 1];
+        box.appendChild(h('p', 'sh-label', list.length > 1 ? 'First vs latest' : 'Your first photos'));
+        ['front', 'side'].forEach(function (side) {
+          var row = h('div', 'ph-row');
+          row.appendChild(photoImg(a.date, side));
+          if (list.length > 1) row.appendChild(photoImg(z.date, side));
+          box.appendChild(row);
+        });
+        var del = h('button', 'link-btn c-later', 'Delete all photos');
+        del.onclick = function () {
+          if (!confirm('Delete all progress photos from this phone?')) return;
+          var st = load(); st.photos.forEach(function (p) { p.sides.forEach(function (s) { vidDel(photoKey(p.date, s)); }); }); st.photos = []; save(); paint(); render('swap');
+        };
+        box.appendChild(del);
+      }
+      box.appendChild(h('p', 'c-fine', 'Photos are never uploaded and aren\'t part of backups.'));
+    }
+    paint();
+  });
+}
+function openEveningCal() {
+  var rm = remindCfg(), bed = bedMin();
+  openSheet(function (card, close) {
+    card.appendChild(h('h3', '', 'Evening reminders'));
+    card.appendChild(h('p', '', 'The night before each gym day (Sunday to Friday), two quiet alerts from your Calendar:'));
+    card.appendChild(listGroup([
+      listRow({ icon: CI.bag, title: hm(bed - 60) + ' · Pack your gym bag', sub: 'Clothes, shoes, bottle, a banana for the morning' }),
+      listRow({ icon: ICON.moon, title: hm(bed - 30) + ' · Wind down', sub: 'Screens away, so you\'re in bed by ' + hm(bed) })
+    ]));
+    card.appendChild(h('p', 'c-fine', 'Based on your gym time of ' + hm(rm.gs) + ': 7+ hours of sleep is when muscles recover and stamina builds. If you change your gym time later, add these again so they move with it.'));
+    var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
+    go.onclick = function () {
+      var url = openCalFile('cal/evening-' + p2(Math.floor(rm.gs / 60)) + p2(rm.gs % 60) + '.ics', 'eveOn');
+      card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
+      if (rm.eveOn) card.appendChild(h('p', 'c-fine', 'Changed the time? Remove the old one: Calendar → Calendars → tap ⓘ next to Ascend Evening → Unsubscribe.'));
+      var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
+    };
+    card.appendChild(go);
+  });
+}
+// a plain trend line for any list of numbers
+function trendSvg(vals) {
+  var W = 300, H = 70, pad = 8, v = vals.filter(function (x) { return x != null; });
+  if (!v.length) return '';
+  var mx = Math.max.apply(null, v), mn = Math.min.apply(null, v), rng = Math.max(1, mx - mn);
+  var x = function (i) { return v.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (v.length - 1); }, y = function (a) { return pad + (mx - a) / rng * (H - 2 * pad); };
+  return '<svg class="spark spark-s" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + (v.length > 1 ? '<polyline points="' + v.map(function (a, i) { return x(i).toFixed(1) + ',' + y(a).toFixed(1); }).join(' ') + '" class="sp-line"/>' : '') +
+    v.map(function (a, i) { return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(a).toFixed(1) + '" r="' + (i === v.length - 1 ? 4.5 : 3) + '" class="sp-dot"/>'; }).join('') + '</svg>';
+}
+function bodySection(sc) {
+  var wk = bodyWeeks();
+  sc.appendChild(secLabel('Body', wk.length ? 'Weekly average' : ''));
+  if (!wk.length) {
+    sc.appendChild(h('p', 'c-empty', 'Log your weight and waist once a week. The trend shows here, with your monthly photos.'));
+    sc.appendChild(listGroup([listRow({ icon: CI.scale, title: 'First weigh-in', sub: '30 seconds', onClick: openWeighIn }), listRow({ icon: CI.camera, title: 'Progress photos', sub: photoList().length ? photoList().length + ' saved' : 'Front and side, once a month', onClick: openPhotos })]));
+    return;
+  }
+  var a = wk[0], z = wk[wk.length - 1], kgs = wk.map(function (x) { return x.kg; }), ws = wk.filter(function (x) { return x.waist; });
+  function chg(d, u) { d = Math.round(d * 10) / 10; return d ? ' <span class="c-chg">' + (d > 0 ? '+' : '') + d + u + '</span>' : ''; }
+  var card = h('section', 'c-card c-body',
+    '<div class="cb-top"><div><b>' + (z.kg != null ? z.kg.toFixed(1) : '–') + '<small> kg</small></b><span>Weight' + (wk.length > 1 && a.kg != null && z.kg != null ? chg(z.kg - a.kg, ' kg') : '') + '</span></div>' +
+    '<div><b>' + (ws.length ? ws[ws.length - 1].waist.toFixed(1) : '–') + '<small> cm</small></b><span>Waist' + (ws.length > 1 ? chg(ws[ws.length - 1].waist - ws[0].waist, ' cm') : '') + '</span></div></div>' +
+    (wk.length > 1 ? trendSvg(kgs) : '') +
+    '<p class="cg-sub">' + (wk.length < 3 ? 'A few more weeks and the trend becomes clear.' : bodyNote(wk)) + '</p>');
+  sc.appendChild(card);
+  sc.appendChild(listGroup([
+    listRow({ icon: CI.scale, title: weighDue() ? 'Weigh-in for this week' : 'Weigh-in done this week', sub: 'Since ' + fmtDate(fromIso(a.mon), { day: 'numeric', month: 'short' }) + ' · ' + bodyLog().length + ' entries', onClick: openWeighIn }),
+    listRow({ icon: CI.camera, title: 'Progress photos', sub: photoList().length ? photoList().length + ' month' + (photoList().length > 1 ? 's' : '') + ' saved · compare' : 'Front and side, once a month', onClick: openPhotos })
+  ]));
+}
+// what the body numbers say, in plain words
+function bodyNote(wk) {
+  var ws = wk.filter(function (x) { return x.waist; }), z = wk[wk.length - 1], p = wk[Math.max(0, wk.length - 4)];
+  var dW = ws.length >= 2 ? ws[ws.length - 1].waist - ws[Math.max(0, ws.length - 4)].waist : 0, dK = z.kg != null && p.kg != null ? z.kg - p.kg : 0;
+  if (dW <= -1 && dK >= -0.3) return 'Waist down while your weight holds: you\'re losing fat and building muscle. The best kind of change.';
+  if (dW <= -1) return 'Waist down ' + Math.abs(Math.round(dW * 10) / 10) + ' cm in the last few weeks. Fat loss is working.';
+  if (dK >= 1 && dW >= 1) return 'Weight and waist are both creeping up. Keep protein high and add a walk on rest days.';
+  if (dK >= 0.5 && dW < 0.5) return 'Weight up but waist steady: that\'s mostly muscle. Good.';
+  return 'Steady over the last few weeks. Slow change is normal; keep showing up.';
+}
+// food and sleep ticks for the last 7 days
+function habitsCard() {
+  var t = today(), days = [], st = load(), wrap = h('div', 'c-feelwrap');
+  for (var i = 6; i >= 0; i--) days.push(addDays(t, -i));
+  var any = days.some(function (dt) { return st.food[iso(dt)]; });
+  wrap.appendChild(secLabel('Food and sleep', any ? 'Last 7 days' : ''));
+  if (!any) { wrap.appendChild(h('p', 'c-empty', 'Tick protein, fruit and veg, and bedtime on the Today tab. A week of ticks shows up here.')); return wrap; }
+  var html = '', tot = {};
+  HABITS.forEach(function (x) {
+    tot[x.k] = 0;
+    html += '<div class="fl-row"><span class="fl-n">' + { p: 'Protein', f: 'Fruit, veg', s: 'Bedtime' }[x.k] + '</span>' + days.map(function (dt) { var on = (st.food[iso(dt)] || {})[x.k]; if (on) tot[x.k]++; return '<i class="fl-c' + (on ? ' v2' : '') + '"></i>'; }).join('') + '</div>';
+  });
+  html += '<div class="fl-row fl-days"><span class="fl-n"></span>' + days.map(function (dt) { return '<small>' + DAYS[wd(dt)][0] + '</small>'; }).join('') + '</div>';
+  var card = h('section', 'c-card c-feel', html);
+  var low = HABITS.slice().sort(function (a, b) { return tot[a.k] - tot[b.k]; })[0];
+  card.appendChild(h('p', 'fl-tip', tot[low.k] >= 5 ? 'Strong week for food and sleep. This is what makes the training pay off.' :
+    low.k === 'p' ? 'Protein was the gap (' + tot.p + ' of 7 days). An egg or a bowl of curd at each meal closes it.' :
+    low.k === 'f' ? 'Fruit and veg was the gap (' + tot.f + ' of 7 days). A banana before the gym already counts as one.' :
+    'Bedtime was the gap (' + tot.s + ' of 7 nights). The 🌙 wind-down reminder helps.'));
+  wrap.appendChild(card);
+  return wrap;
+}
+
 /* ----- activity log (walks, stairs, cricket) ----- */
 function addAct(a) { var st = load(), k = iso(today()); (st.acts[k] = st.acts[k] || []).push(a); save(); }
 function actWeek(kind) { var st = load(), mon = monday(today()), n = 0; for (var i = 0; i < 7; i++) (st.acts[iso(addDays(mon, i))] || []).forEach(function (a) { if (a.k === kind) n++; }); return n; }
@@ -3974,16 +4257,24 @@ function applyFitnessCheck(v) {
 /* ---------- Me ---------- */
 function scrMe() {
   var s = mkScreen('tab-screen calm'), sc = s.firstChild, st = load();
-  sc.appendChild(pageHead('', 'Me', 'Your level, sound and backups. Everything stays on this phone.'));
+  sc.appendChild(pageHead('', 'Me', 'Your level, body, reminders and backups. Everything stays on this phone.'));
   sc.appendChild(secLabel('Training'));
   sc.appendChild(listGroup([
     listRow({ icon: CI.level, title: 'Level', value: LEVELS[curLevel() - 1].name, onClick: openLevelSheet }),
     listRow({ icon: CI.redo, title: 'Redo fitness check', sub: 'Re-test push-ups, pull-ups and stamina', onClick: openFitnessCheck })
   ]));
+  var lbm = lastBody('kg');
+  sc.appendChild(secLabel('Body and food'));
+  sc.appendChild(listGroup([
+    listRow({ icon: CI.bowl, title: 'Protein target', sub: 'What to eat, on a budget', value: proteinTarget() + ' g', onClick: openProteinGuide }),
+    listRow({ icon: CI.scale, title: 'Weight and waist', sub: lbm ? 'Last: ' + lbm.kg.toFixed(1) + ' kg · ' + fmtDate(fromIso(lbm.date), { day: 'numeric', month: 'short' }) : 'Once a week', onClick: openWeighIn }),
+    listRow({ icon: CI.camera, title: 'Progress photos', sub: photoList().length ? photoList().length + ' saved · only on this phone' : 'Once a month · only on this phone', onClick: openPhotos })
+  ]));
   var rm = remindCfg();
   sc.appendChild(secLabel('Reminders', 'Through your Calendar'));
   sc.appendChild(listGroup([
     listRow({ icon: ICON.plan, title: 'Gym sessions', sub: 'Mon–Sat ' + hm(rm.gs) + '–' + hm(rm.gs + 90) + ' · alert ' + rm.ga + ' min before' + (rm.gymOn ? ' · added' : ''), onClick: openGymCal }),
+    listRow({ icon: ICON.moon, title: 'Evening: pack bag, wind down', sub: 'Sun–Fri ' + hm(bedMin() - 60) + ' and ' + hm(bedMin() - 30) + ' · bed by ' + hm(bedMin()) + (rm.eveOn ? ' · added' : ''), onClick: openEveningCal }),
     listRow({ icon: CI.drop, title: 'Drink water', sub: 'Every ' + (rm.wi === 1 ? 'hour' : '2 hours') + ', ' + hm(rm.wf * 60) + '–' + hm(rm.wt * 60) + (rm.waterOn ? ' · added' : ''), onClick: openWaterCal }),
     listRow({ icon: CI.widget, title: 'Widget on Home or Lock Screen', sub: 'Show your next gym session', onClick: openWidgetHelp })
   ]));
@@ -4031,7 +4322,7 @@ function openFreshStart() {
   });
 }
 /* ----- reminders: iPhone can't schedule alerts from a web app, so Ascend hands ready-made calendar files to the Calendar app ----- */
-function remindCfg() { var st = load(), r = st.remind || {}; return { gs: r.gs != null ? r.gs : 390, ga: r.ga || 30, wi: r.wi || 1, wf: r.wf != null ? r.wf : 8, wt: r.wt != null ? r.wt : 22, gymOn: r.gymOn, waterOn: r.waterOn }; }
+function remindCfg() { var st = load(), r = st.remind || {}; return { gs: r.gs != null ? r.gs : 390, ga: r.ga || 30, wi: r.wi || 1, wf: r.wf != null ? r.wf : 8, wt: r.wt != null ? r.wt : 22, gymOn: r.gymOn, waterOn: r.waterOn, eveOn: r.eveOn }; }
 function setRemind(k, v) { var st = load(); st.remind = st.remind || {}; st.remind[k] = v; save(); }
 function hm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
 function p2(n) { return String(n).padStart(2, '0'); }
@@ -4458,6 +4749,7 @@ function scrProgress() {
 
   sc.appendChild(listGroup([listRow({ icon: ICON.plan, title: 'Calendar', sub: 'Every workout, rest day and missed day', onClick: openCalendarSheet })]));
   sc.appendChild(feelCard());
+  sc.appendChild(habitsCard());
 
   // level
   sc.appendChild(secLabel('Your level', LEVELS[curLevel() - 1].name));
@@ -4473,6 +4765,8 @@ function scrProgress() {
   // the main goal
   sc.appendChild(secLabel('Your goal', '12 floors'));
   var gc = goalCard(); gc.classList.add('tappable'); if (!stairGoal().none) gc.onclick = openGoalSheet; sc.appendChild(gc);
+
+  bodySection(sc);
 
   // start vs now
   var ss = sinceStart();
