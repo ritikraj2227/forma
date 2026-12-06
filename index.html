@@ -92,6 +92,10 @@ svg { width: 20px; height: 20px; flex: none; }
 .dhero { border-radius: 24px; min-height: 210px; display: flex; align-items: flex-end; }
 .hero-fig { position: absolute; right: -2%; top: 0; width: 40%; height: 40%; z-index: -1; opacity: .95; }
 .dhero .hero-fig { top: 4%; height: 66%; width: 50%; }
+/* cartoon sits in its own band above the title, never behind the text */
+.hero-lot svg { display: block; }
+.dhero:has(.hero-lot) { min-height: 300px; }
+.dhero .hero-lot { top: 12px; right: 8px; width: 64%; height: 140px; opacity: 1; }
 .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; opacity: .28; mix-blend-mode: luminosity; z-index: -1; filter: contrast(1.1); }
 .hero::after, .dhero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .55) 100%); }
 .hero-body { padding: 22px 20px 20px; display: grid; gap: 8px; width: 100%; }
@@ -905,6 +909,9 @@ button.c-row:active { background: var(--card2); }
 /* calm: quiet secondary links, single green action per screen */
 .c-links .link-btn { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
 .c-hero .c-fig { width: 46%; height: 50%; top: 0; }
+.c-hero:has(.hero-lot) { padding-top: 142px; }
+.c-hero .c-fig.hero-lot { top: 10px; right: 8px; width: 64%; height: 132px; opacity: 1; }
+.c-hero.is-done .c-fig.hero-lot { opacity: .55; }
 .c-hero:not(.rest) .c-hsub { max-width: 64%; text-wrap: balance; }
 .chips.single .chip { background: var(--card2); border: 0; }
 .chips.single .chip .chip-ico { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
@@ -3292,7 +3299,7 @@ var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl'
   armc: 'big-arm-circles', trow: 'inverted-row', walk: 'treadmill-walk', twalk: 'treadmill-walk', stairint: 'treadmill-walk', hang: 'dead-hang', jog: 'treadmill-running', zone2: 'treadmill-running', dblunge: 'reverse-lunge' };
 // clips whose licence (CC BY-SA 4.0) asks for a visible credit
 var VCRED = { 'barbell-overhead-press': 1, 'dumbbell-front-raise': 1, 'dumbbell-lateral-raise': 1 };
-var VID_VER = 8;
+var VID_VER = 9;
 function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/' + VIDS[ex.id] : null; }
 // animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
 var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1, stepup: 1, wlunge: 'lunge' };
@@ -3317,6 +3324,7 @@ function cacheVids() {
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   var list = [], seen = {}; for (var k in VIDS) if (!seen[VIDS[k]]) { seen[VIDS[k]] = 1; list.push('videos/' + VIDS[k] + '.mp4', 'videos/' + VIDS[k] + '.jpg'); }
   for (var lk in LOTS) if (LOTS[lk] === 1) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
+  for (var hn in HEROS) list.push('anim/hero-' + hn + '.json');
   // after an app update, saved files are re-checked and replaced only if they changed
   var q = prev ? '?rv=' + VID_VER : '', i = 0;
   function abs(u) { return new URL(u, location.href).href; }
@@ -3379,8 +3387,30 @@ function media(ex, size) {
   }
   return wrap;
 }
-function heroFig(ex) {
-  var c = h('canvas', 'hero-fig'); c.setAttribute('aria-hidden', 'true'); requestAnimationFrame(function () { addAnim(c, ex); }); return c; }
+// moving cartoon at the top of a workout (LottieFiles, see anim/SOURCE.md), picked by the day's focus; clear background
+// value: the part of the drawing the figure moves in (x y width height), so it fills its space
+var HEROS = {push: '11 644 1018 353', pull: '442 27 416 1018', legs: '82 374 918 593', dl: '83 0 976 1087', pd: '289 107 531 912', jj: '109 65 491 625', burpee: '157 51 699 840', stretch: '204 70 312 623'}, HKCROP = '174 -6 627 1088';
+function heroOf(focus) {
+  var f = String(focus || '').toLowerCase();
+  if (/cricket/.test(f)) return 'hk';
+  if (/power/.test(f)) return 'hero-dl';
+  if (/push|chest|home/.test(f)) return 'hero-push';
+  if (/pull|back/.test(f)) return 'hero-pull';
+  if (/leg|glute/.test(f)) return 'hero-legs';
+  if (/upper|shoulder|arm/.test(f)) return 'hero-pd';
+  if (/engine|cardio/.test(f)) return 'hero-jj';
+  if (/full/.test(f)) return 'hero-burpee';
+  return 'hero-stretch';
+}
+function heroFig(focus) {
+  var box = h('div', 'hero-fig hero-lot'); box.setAttribute('aria-hidden', 'true');
+  loadLottie().then(function (L) {
+    var n = heroOf(focus), vb = n === 'hk' ? HKCROP : HEROS[n.slice(5)];
+    var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: 'anim/' + n + '.json', rendererSettings: { preserveAspectRatio: 'xMidYMid meet', viewBoxSize: vb } });
+    la.box = box; lots.push(la);
+  }).catch(function () {});
+  return box;
+}
 function addAnim(canvas, ex) {
   var a = { c: canvas, ex: ex, vis: true, clock: Math.random() * 3, last: 0, still: !!canvas.closest('.media-thumb') };
   anims.push(a);
@@ -3808,8 +3838,7 @@ function scrToday() {
   } else {
     var d = buildDay('gym', tp.day), dn = doneCount(d), finished = !!tp.done;
     var hero = h('article', 'c-hero' + (tp.done ? ' is-done' : ''));
-    var lead = d.items.filter(function (it) { return it.sec === 'm' || it.sec === 'k'; })[0];
-    if (lead) { var fig = heroFig(lead.ex); fig.classList.add('c-fig'); hero.appendChild(fig); }
+    var fig = heroFig(d.focus); fig.classList.add('c-fig'); hero.appendChild(fig);
     var eyebrow = tp.recover ? DAYS[di] + ' · Recovery day' : tp.sick ? DAYS[di] + ' · Sick day' : 'Week ' + (cy.week + 1) + ' · ' + (cy.cb && cy.cb.easy ? 'Easy week' : ph.name) + (d.mini ? ' · 20-min minimum' : d.short ? ' · Short version' : '');
     var note = '';
     if (finished) { var tt = dayTargets(t, tp.day), th = tt.filter(function (x) { return x.hit; }).length, drec = st.done[tk] || {}; }
@@ -4462,8 +4491,7 @@ function scrDay(e) {
   var s = mkScreen('push-screen calm'), sc = s.firstChild, d = buildDay(e.mode, e.day), cy = cycle(), ph = PHASES[cy.phase], prog = progOf(e.mode, e.day);
   s.insertBefore(navBar(d.focus, nav.stack.length > 1 ? 'Back' : (nav.tab === 'progress' ? 'Progress' : 'Today')), sc);
   var hero = h('header', 'dhero');
-  var lead = d.items.filter(function (it) { return it.sec === 'm'; })[0];
-  if (lead) hero.appendChild(heroFig(lead.ex));
+  hero.appendChild(heroFig(d.focus));
   hero.appendChild(h('div', 'hero-body', '<p class="c-eyebrow">Week ' + (cy.week + 1) + ' · ' + (cy.cb && cy.cb.easy ? 'Easy week' : ph.name) + (d.short ? ' · Short version' : '') + '</p><h1 class="c-htitle">' + esc(d.focus) + '</h1><p class="c-hsub">' + esc(d.sub) + '</p>' +
     '<p class="c-meta">' + (mainCount(d) ? mainCount(d) + ' exercises · ' : '') + 'about ' + estMin(d) + ' min</p>'));
   sc.appendChild(hero);

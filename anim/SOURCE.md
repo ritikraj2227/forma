@@ -27,3 +27,20 @@ Played by `lottie.min.js` (lottie-web 5.12.2, SVG build, MIT license).
 | Cobra stretch | `cobra.json` | Cobras | Dinh Bui Xuan | https://lottiefiles.com/animations/cobras-w0bL4N81bN |
 | High knees | `hk.json` | High Knees Workout | Bashir Ahmad | https://lottiefiles.com/animations/high-knees-workout-Ym8kDozRNe |
 | Bench step-up | `stepup.json` | Step Up On Chair | Dinh Bui Xuan | https://lottiefiles.com/animations/step-up-on-chair-zcvfCJwhkF |
+
+## Workout header cartoons
+
+Shown at the top of the Today card and the day page, picked by the day's focus. Background layers removed
+so they sit on a clear background; no still frame (the header simply waits for the animation).
+
+| Used for | File | LottieFiles title | Author | Link |
+|---|---|---|---|---|
+| Push, Home session | `hero-push.json` | Push Up | Blinix Solutions | https://lottiefiles.com/animations/push-up-ZWIJ5vETTW |
+| Pull | `hero-pull.json` | Pull ups | Blinix Solutions | https://lottiefiles.com/animations/pull-ups-93dmz6fbeo |
+| Legs | `hero-legs.json` | Leg press | Blinix Solutions | https://lottiefiles.com/animations/leg-press-IirCP8idhZ |
+| Power + lower | `hero-dl.json` | Deadlifts exercise | Blinix Solutions | https://lottiefiles.com/animations/deadlifts-exercise-DSBGziW6Us |
+| Upper body | `hero-pd.json` | Triceps Push down | Blinix Solutions | https://lottiefiles.com/animations/triceps-push-down-JRTryIVfIA |
+| Engine | `hero-jj.json` | Jumping Jack | Dinh Bui Xuan | https://lottiefiles.com/animations/jumping-jack-Q3NN7cRkd4 |
+| Full body | `hero-burpee.json` | Burpee and Jump Exercise | Dinh Bui Xuan | https://lottiefiles.com/animations/burpee-and-jump-exercise-gCOcxxnr1X |
+| Recovery, stretching | `hero-stretch.json` | Shoulder Stretch | Dinh Bui Xuan | https://lottiefiles.com/animations/shoulder-stretch-EN29iDeQQg |
+| Cricket warm-up | `hk.json` (above) | High Knees Workout | Bashir Ahmad | (see above) |
