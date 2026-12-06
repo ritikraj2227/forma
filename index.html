@@ -1183,8 +1183,9 @@ html[data-theme="light"] .btn-primary { background: var(--gold); }
 .tab span { font-size: 12px; }
 
 /* workout list thumbnails: video stills dimmed to sit with the dark 3D figures */
-.media-thumb .demo-pic, .media-thumb .demo-bg { filter: brightness(.74) saturate(.8); }
+.media-thumb .demo-pic, .media-thumb .demo-bg, .media-thumb .demo-lot { filter: brightness(.74) saturate(.8); }
 .media-thumb.has-demo { background: #1A1F27; }
+.media-thumb.is-lot { background: #B4B4B4; }
 
 /* light theme versions */
 html[data-theme="light"] .c-links .link-btn, html[data-theme="light"] .c-hero .link-btn, html[data-theme="light"] .ex-link, html[data-theme="light"] .fb-btn, html[data-theme="light"] .pick, html[data-theme="light"] .alt, html[data-theme="light"] .lg-in, html[data-theme="light"] .lg-tick { background: rgba(20, 45, 32, .06); }
@@ -1192,8 +1193,9 @@ html[data-theme="light"] .fb-card, html[data-theme="light"] .how ol { background
 html[data-theme="light"] .lg-table { background: rgba(20, 45, 32, .03); }
 html[data-theme="light"] .lg-tick.on { background: var(--gold); color: #fff; }
 html[data-theme="light"] .tracker .timer { background: rgba(20, 45, 32, .04); }
-html[data-theme="light"] .media-thumb .demo-pic, html[data-theme="light"] .media-thumb .demo-bg { filter: none; }
+html[data-theme="light"] .media-thumb .demo-pic, html[data-theme="light"] .media-thumb .demo-bg, html[data-theme="light"] .media-thumb .demo-lot { filter: none; }
 html[data-theme="light"] .media-thumb.has-demo { background: #E9EEEB; }
+html[data-theme="light"] .media-thumb.is-lot { background: #F3F3F3; }
 .ex-screen .scroll { gap: 16px; }
 .ex-screen .scroll > * + * { margin-top: 0; }
 .ex-screen .ex-head { margin-top: 8px !important; }
@@ -3311,7 +3313,25 @@ function loadLottie() {
   return lotLib || (lotLib = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'lottie.min.js'; sc.onload = function () { ok(window.lottie); }; sc.onerror = function () { lotLib = null; no(); }; document.head.appendChild(sc); }));
 }
 // stop animations whose screen has closed
-function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; try { a.destroy(); } catch (e) {} return false; }); }
+function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; if (a.io) a.io.disconnect(); try { a.destroy(); } catch (e) {} return false; }); }
+// start an animation in box; small ones (list pictures) start when scrolled into view and pause when out of view
+function lotPlay(box, path, lazy, ready) {
+  function go() {
+    return loadLottie().then(function (L) {
+      var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: path, rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+      la.box = box; lots.push(la); if (ready) la.addEventListener('DOMLoaded', ready);
+      return la;
+    }).catch(function () {});
+  }
+  if (!lazy || !('IntersectionObserver' in window)) { go(); return; }
+  var la = null, asked = false, seen = false;
+  var io = new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting;
+    if (seen && !asked) { asked = true; go().then(function (a) { la = a; if (la) { la.io = io; if (!seen) la.pause(); } }); }
+    else if (la) { if (seen) la.play(); else la.pause(); }
+  });
+  io.observe(box);
+}
 // quietly save every demo video once, so workouts play offline (about 36 MB)
 function cacheVids() {
   if (location.protocol === 'file:' || !('serviceWorker' in navigator) || !window.fetch || !window.caches) return;
@@ -3351,16 +3371,18 @@ function media(ex, size) {
   if (vb) {
     // portrait video, shown whole in the middle, with a soft blurred copy filling the sides
     c.remove(); wrap.classList.add('has-demo');
-    var bg = new Image(); bg.className = 'demo-bg'; bg.alt = ''; bg.decoding = 'async'; bg.src = vb + '.jpg'; wrap.appendChild(bg);
-    if (size !== 'big') { var im = new Image(); im.className = 'demo-pic'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = vb + '.jpg'; wrap.appendChild(im); return wrap; }
+    // list pictures of cartoons get plain grey sides (same as the drawing's own background) instead of a blurred copy
+    if (isLot && size !== 'big') wrap.classList.add('is-lot');
+    else { var bg = new Image(); bg.className = 'demo-bg'; bg.alt = ''; bg.decoding = 'async'; bg.src = vb + '.jpg'; wrap.appendChild(bg); }
+    if (size !== 'big' && !isLot) { var im = new Image(); im.className = 'demo-pic'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = vb + '.jpg'; wrap.appendChild(im); return wrap; }
     if (isLot) {
       // animated drawing: the still shows until the animation is ready
-      var lp = new Image(); lp.className = 'demo-pic'; lp.alt = ''; lp.decoding = 'async'; lp.src = vb + '.jpg'; wrap.appendChild(lp);
-      var box = h('div', 'demo-lot'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', ex.n + ' demo'); wrap.appendChild(box);
-      loadLottie().then(function (L) {
-        var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: vb + '.json', rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
-        la.box = box; lots.push(la); la.addEventListener('DOMLoaded', function () { lp.remove(); });
-      }).catch(function () {});
+      var lp = new Image(); lp.className = 'demo-pic'; lp.alt = ''; lp.decoding = 'async'; if (size !== 'big') lp.loading = 'lazy'; lp.src = vb + '.jpg'; wrap.appendChild(lp);
+      var box = h('div', 'demo-lot');
+      if (size === 'big') { box.setAttribute('role', 'img'); box.setAttribute('aria-label', ex.n + ' demo'); } else box.setAttribute('aria-hidden', 'true');
+      wrap.appendChild(box);
+      lotPlay(box, vb + '.json', size !== 'big', function () { lp.remove(); });
+      if (size !== 'big') return wrap;
     }
     var dv = isLot ? null : document.createElement('video');
     if (dv) {
