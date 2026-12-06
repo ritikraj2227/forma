@@ -28,6 +28,7 @@ Each clip was checked frame by frame, trimmed to the part that shows the exercis
 | V-up | `v-up.mp4` | https://www.pexels.com/video/8233095/ | Roman Odintsov | Pexels License |
 | Brisk walk | `brisk-walk.mp4` | https://www.pexels.com/video/29055706/ | keith byers | Pexels License |
 | Explosive push-up | `explosive-push-up.mp4` | https://www.pexels.com/video/7187085/ | RDNE Stock project | Pexels License |
+| Kettlebell swing | `kettlebell-swing.mp4` | https://mixkit.co/free-stock-video/man-exercising-with-a-kettlebell-4506/ | Mixkit | Mixkit Stock Video Free License (free, no credit needed) |
 | Overhead press | `barbell-overhead-press.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Front raise | `dumbbell-front-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Lateral raise | `dumbbell-lateral-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
