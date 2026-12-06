@@ -16,6 +16,18 @@ Each clip was checked frame by frame, trimmed to the part that shows the exercis
 | Bicycle crunch | `bicycle-crunch.mp4` | https://www.pexels.com/video/5025822/ | Pexels contributor | Pexels License |
 | Hanging knee raise | `hanging-knee-raise.mp4` | https://www.pexels.com/video/4804761/ | Pexels contributor | Pexels License |
 | Hip circles | `hip-circles.mp4` | https://www.pexels.com/video/5510104/ | Pexels contributor | Pexels License |
+| Reverse lunge | `reverse-lunge.mp4` | https://www.pexels.com/video/5025832/ | olia danilevich | Pexels License |
+| Seated hamstring stretch | `seated-hamstring-stretch.mp4` | https://www.pexels.com/video/6932946/ | Mikhail Nilov | Pexels License |
+| Assisted pull-up | `assisted-pull-up.mp4` | https://www.pexels.com/video/15859716/ | Sport O'Scope | Pexels License |
+| Goblet squat (kettlebell) | `goblet-squat.mp4` | https://www.pexels.com/video/8893509/ | Jill Burrow | Pexels License |
+| Running intervals | `treadmill-running.mp4` | https://www.pexels.com/video/4468823/ | Engin Altundağ | Pexels License |
+| Rowing machine | `rowing-machine.mp4` | https://www.pexels.com/video/4920820/ | Antoni Shkraba | Pexels License |
+| Exercise bike | `exercise-bike.mp4` | https://www.pexels.com/video/6892538/ | Kampus Production | Pexels License |
+| Single-leg glute bridge | `single-leg-glute-bridge.mp4` | https://www.pexels.com/video/4267359/ | Gustavo Fring | Pexels License |
+| Superman | `superman.mp4` | https://www.pexels.com/video/6326662/ | Pavel Danilyuk | Pexels License |
+| V-up | `v-up.mp4` | https://www.pexels.com/video/8233095/ | Roman Odintsov | Pexels License |
+| Brisk walk | `brisk-walk.mp4` | https://www.pexels.com/video/29055706/ | keith byers | Pexels License |
+| Explosive push-up | `explosive-push-up.mp4` | https://www.pexels.com/video/7187085/ | RDNE Stock project | Pexels License |
 | Overhead press | `barbell-overhead-press.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Front raise | `dumbbell-front-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Lateral raise | `dumbbell-lateral-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
