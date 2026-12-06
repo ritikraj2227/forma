@@ -3292,7 +3292,7 @@ var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl'
   armc: 'big-arm-circles', trow: 'inverted-row', walk: 'treadmill-walk', twalk: 'treadmill-walk', stairint: 'treadmill-walk', hang: 'dead-hang', jog: 'treadmill-running', zone2: 'treadmill-running', dblunge: 'reverse-lunge' };
 // clips whose licence (CC BY-SA 4.0) asks for a visible credit
 var VCRED = { 'barbell-overhead-press': 1, 'dumbbell-front-raise': 1, 'dumbbell-lateral-raise': 1 };
-var VID_VER = 7;
+var VID_VER = 8;
 function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/' + VIDS[ex.id] : null; }
 // animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
 var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1, stepup: 1, wlunge: 'lunge' };
@@ -3307,15 +3307,33 @@ function loadLottie() {
 function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; try { a.destroy(); } catch (e) {} return false; }); }
 // quietly save every demo video once, so workouts play offline (about 36 MB)
 function cacheVids() {
-  if (location.protocol === 'file:' || !navigator.onLine || !('serviceWorker' in navigator) || !window.fetch) return;
-  try { if (+localStorage.getItem('ascend.vids') === VID_VER) return; } catch (e) { return; }
+  if (location.protocol === 'file:' || !('serviceWorker' in navigator) || !window.fetch || !window.caches) return;
+  var sw = navigator.serviceWorker, prev;
+  try { prev = localStorage.getItem('ascend.vids'); } catch (e) { return; }
+  if (+prev === VID_VER) return;
+  // the files must pass through the service worker to be saved: wait until it controls this page
+  if (!sw.controller) { sw.addEventListener('controllerchange', function () { setTimeout(cacheVids, 1500); }, { once: true }); return; }
+  if (!navigator.onLine) { window.addEventListener('online', function () { setTimeout(cacheVids, 3000); }, { once: true }); return; }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   var list = [], seen = {}; for (var k in VIDS) if (!seen[VIDS[k]]) { seen[VIDS[k]] = 1; list.push('videos/' + VIDS[k] + '.mp4', 'videos/' + VIDS[k] + '.jpg'); }
-  list.push('lottie.min.js'); for (var lk in LOTS) if (LOTS[lk] === 1) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
-  var i = 0, ok = 0;
+  for (var lk in LOTS) if (LOTS[lk] === 1) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
+  // after an app update, saved files are re-checked and replaced only if they changed
+  var q = prev ? '?rv=' + VID_VER : '', i = 0;
+  function abs(u) { return new URL(u, location.href).href; }
+  function finish() {
+    caches.open('ascend-media').then(function (mc) {
+      return Promise.all(list.map(function (u) { return mc.match(abs(u)); })).then(function (hits) {
+        if (hits.every(Boolean)) try { localStorage.setItem('ascend.vids', String(VID_VER)); } catch (e) {}
+        // drop saved files the app no longer uses
+        var want = {}; list.forEach(function (u) { want[abs(u)] = 1; });
+        return mc.keys().then(function (ks) { ks.forEach(function (r) { if (!want[r.url]) mc.delete(r); }); });
+      });
+    }).catch(function () {});
+  }
   (function next() {
-    if (i >= list.length) { if (ok === list.length) try { localStorage.setItem('ascend.vids', String(VID_VER)); } catch (e) {} return; }
-    if (!navigator.onLine) return;
-    fetch(list[i++]).then(function (r) { if (r.ok) ok++; return r.blob(); }).catch(function () {}).then(function () { setTimeout(next, 150); });
+    if (i >= list.length) return finish();
+    if (!navigator.onLine) { window.addEventListener('online', function () { setTimeout(cacheVids, 3000); }, { once: true }); return; }
+    fetch(list[i++] + q).then(function (r) { return r.blob(); }).catch(function () {}).then(function () { setTimeout(next, 100); });
   })();
 }
 function media(ex, size) {
@@ -3982,7 +4000,7 @@ function openEveningCal() {
     card.appendChild(h('p', 'c-fine', 'Based on your gym time of ' + hm(rm.gs) + ': 7+ hours of sleep is when muscles recover and stamina builds. If you change your gym time later, add these again so they move with it.'));
     var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
     go.onclick = function () {
-      var url = openCalFile('cal/evening-' + p2(Math.floor(rm.gs / 60)) + p2(rm.gs % 60) + '.ics', 'eveOn');
+      if (calOffline()) return; var url = openCalFile('cal/evening-' + p2(Math.floor(rm.gs / 60)) + p2(rm.gs % 60) + '.ics', 'eveOn');
       card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
       if (rm.eveOn) card.appendChild(h('p', 'c-fine', 'Changed the time? Remove the old one: Calendar → Calendars → tap ⓘ next to Ascend Evening → Unsubscribe.'));
       var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
@@ -4323,6 +4341,7 @@ function hm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart
 function p2(n) { return String(n).padStart(2, '0'); }
 // iPhone hands webcal:// links straight to the Calendar app, even from a Home Screen web app
 // (an https link to the file would open inside Ascend, where Calendar can't see it)
+function calOffline() { if (navigator.onLine) return false; toast('You\'re offline', 'Adding Calendar reminders needs internet once. Try again when you\'re connected.'); return true; }
 function openCalFile(path, flag) {
   var url = new URL(path, location.href).href;
   var a = document.createElement('a'); a.href = url.replace(/^https?:/, 'webcal:'); document.body.appendChild(a); a.click(); a.remove();
@@ -4360,7 +4379,7 @@ function openGymCal() {
     var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
     go.onclick = function () {
       setRemind('gs', gs); setRemind('ga', ga);
-      var url = openCalFile('cal/gym-' + p2(Math.floor(gs / 60)) + p2(gs % 60) + '-' + ga + '.ics', 'gymOn');
+      if (calOffline()) return; var url = openCalFile('cal/gym-' + p2(Math.floor(gs / 60)) + p2(gs % 60) + '-' + ga + '.ics', 'gymOn');
       card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
       if (rm.gymOn) card.appendChild(h('p', 'c-fine', 'Changed the time? Remove the old one: Calendar → Calendars → tap ⓘ next to Ascend Gym → Unsubscribe.'));
       var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
@@ -4389,7 +4408,7 @@ function openWaterCal() {
     var go = h('button', 'btn btn-primary btn-wide', 'Add to Calendar');
     go.onclick = function () {
       setRemind('wi', wi); setRemind('wf', wf); setRemind('wt', wt);
-      var url = openCalFile('cal/water-' + wi + 'h-' + p2(wf) + '-' + p2(wt) + '.ics', 'waterOn');
+      if (calOffline()) return; var url = openCalFile('cal/water-' + wi + 'h-' + p2(wf) + '-' + p2(wt) + '.ics', 'waterOn');
       card.innerHTML = ''; card.appendChild(h('h3', '', 'Almost done')); calSteps(card, url);
       card.appendChild(h('p', 'c-fine', 'In Calendar these show as small 💧 events. Changed the times? Remove the old ones: Calendar → Calendars → tap ⓘ next to Ascend Water → Unsubscribe.'));
       var dn = h('button', 'btn btn-primary btn-wide', 'Done'); dn.onclick = function () { close(); render('swap'); }; card.appendChild(dn);
