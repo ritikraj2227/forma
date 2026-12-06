@@ -1186,6 +1186,7 @@ html[data-theme="light"] .btn-primary { background: var(--gold); }
 .media-thumb .demo-pic, .media-thumb .demo-bg, .media-thumb .demo-lot, .media-thumb .demo-vid { filter: brightness(.74) saturate(.8); }
 .media-thumb.has-demo { background: #1A1F27; }
 .media-thumb.is-lot { background: #B4B4B4; }
+.media-thumb .demo-lot { left: 0; width: 100%; transform: none; aspect-ratio: auto; }
 
 /* light theme versions */
 html[data-theme="light"] .c-links .link-btn, html[data-theme="light"] .c-hero .link-btn, html[data-theme="light"] .ex-link, html[data-theme="light"] .fb-btn, html[data-theme="light"] .pick, html[data-theme="light"] .alt, html[data-theme="light"] .lg-in, html[data-theme="light"] .lg-tick { background: rgba(20, 45, 32, .06); }
@@ -3306,6 +3307,8 @@ function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/
 // animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
 var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1, stepup: 1, wlunge: 'lunge' };
 // a text value shows another exercise's animation (same movement)
+// list pictures zoom in on the part of each drawing the figure moves in (x y width height)
+var LOTCROP = { wpu: '-25 161 772 532', inch: '63 163 592 496', dip: '43 103 526 537', plank: '70 589 976 361', splank: '48 239 704 288', bdog: '117 321 867 351', sqj: '135 -17 442 764', lunge: '154 56 466 722', jlunge: '134 -11 709 903', ws: '288 102 317 543', sb: '194 64 416 668', lr: '60 98 691 415', rt: '211 230 720 634', fk: '-2 532 1096 451', cobra: '-12 196 744 404', hk: '131 -28 713 1139', stepup: '187 35 334 678' };
 function lotOf(ex) { var v = ex && ex.kind !== 'breath' && !VIDS[ex.id] && LOTS[ex.id]; return v ? 'anim/' + (typeof v === 'string' ? v : ex.id) : null; }
 var lotLib = null, lots = [];
 function loadLottie() {
@@ -3334,10 +3337,11 @@ function vidThumb(wrap, vb) {
   t.io.observe(wrap); vthumbs.push(t);
 }
 // start an animation in box; small ones (list pictures) start when scrolled into view and pause when out of view
-function lotPlay(box, path, lazy, ready) {
+function lotPlay(box, path, lazy, ready, crop) {
   function go() {
     return loadLottie().then(function (L) {
-      var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: path, rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+      var rs = { preserveAspectRatio: 'xMidYMid meet' }; if (crop) rs.viewBoxSize = crop;
+      var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: path, rendererSettings: rs });
       la.box = box; lots.push(la); if (ready) la.addEventListener('DOMLoaded', ready);
       return la;
     }).catch(function () {});
@@ -3400,7 +3404,7 @@ function media(ex, size) {
       var box = h('div', 'demo-lot');
       if (size === 'big') { box.setAttribute('role', 'img'); box.setAttribute('aria-label', ex.n + ' demo'); } else box.setAttribute('aria-hidden', 'true');
       wrap.appendChild(box);
-      lotPlay(box, vb + '.json', size !== 'big', function () { lp.remove(); });
+      lotPlay(box, vb + '.json', size !== 'big', function () { lp.remove(); }, size !== 'big' && LOTCROP[vb.slice(5)]);
       if (size !== 'big') return wrap;
     }
     var dv = isLot ? null : document.createElement('video');
