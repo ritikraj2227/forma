@@ -2635,7 +2635,7 @@ var INTERVAL_FIN = { p: ['row', 'bike'], rx: [5, 60, 60], t: 's', note: 'From En
 var PROG = [
   { f: 'Push', sub: 'Chest · shoulders · triceps', k: ['push'],
     t: [F('twalk', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('pu', 1, 10, 0)],
+    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('hipflex', 1, 30, 0, 's'), F('inch', 1, 5, 0), F('pu', 1, 10, 0)],
     m: [{ p: ['bench', 'dbbench', 'ilbench'], l1: ['dbbench'], rx: 'main', rot: 'b' },
         { p: ['ohp', 'sdbp'], l1: ['sdbp'], rx: 'acc', rot: 'b' },
         { p: ['idbp', 'cfly'], rx: 'acc' },
@@ -2645,12 +2645,12 @@ var PROG = [
     c: [F('cobra', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Pull', sub: 'Back · biceps · grip', k: ['pull'],
     t: [F('jog', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('cat', 1, 8, 0), F('hang', 1, 20, 0, 's')],
+    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('cat', 1, 8, 0)],
     m: [{ p: ['lpd', 'clpd'], rx: 'main', rot: 'b' },
         { p: ['scrow', 'bbrow', 'dbrow'], l1: ['scrow', 'dbrow'], rx: 'main', rot: 'b' },
         { p: ['fpull', 'rdfly'], rx: 'iso' },
         { p: ['ezcurl', 'bbcurl', 'cbcurl'], rx: 'iso' },
-        { p: ['farm'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
+        { p: ['hang'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
     x: [{ p: ['hkr', 'lr'], rx: L4([2, 8, 45], [3, 10, 45], [3, 12, 45], [3, 15, 45]) }],
     c: [F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Legs', sub: 'Quads · hamstrings · glutes · core', k: ['squat'],
@@ -2674,10 +2674,10 @@ var PROG = [
         { p: ['irow'], rx: L4([3, 8, 15], [3, 10, 15], [4, 12, 15], [4, 12, 15]), circ: 'A' },
         { p: ['mc'], rx: L4([3, 30, 15], [3, 30, 15], [4, 40, 15], [4, 40, 15]), t: 's', circ: 'A' },
         { p: ['sqj'], rx: L4([3, 8, 75], [3, 10, 75], [4, 12, 75], [4, 12, 60]), circ: 'A' }],
-    c: [F('cat', 1, 8, 0), F('wgs', 1, 4, 0, 'e'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
+    c: [F('cat', 1, 8, 0), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
   { f: 'Upper body', sub: 'Chest · back · all 3 shoulder parts · arms', k: ['hand'],
     t: [F('twalk', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('pu', 1, 10, 0)],
+    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('hipflex', 1, 30, 0, 's'), F('pu', 1, 10, 0)],
     m: [{ p: ['clpd', 'lpd'], rx: 'acc', rot: 'b' },
         { p: ['idbp', 'ilbench', 'dbbench'], rx: 'acc', rot: 'b' },
         { p: ['dbrow', 'scrow', 'bbrow'], rx: 'acc' },
@@ -2696,7 +2696,7 @@ var PROG = [
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['hipt'], rx: 'acc' },
         { p: ['stepup'], rx: 'acc', t: 'e', note: 'Every Saturday: the closest move to climbing stairs' },
-        { p: ['farm'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
+        { p: ['hang'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
     x: [{ p: ['zone2'], rx: L4([1, 1200, 0], [1, 1200, 0], [1, 1200, 0], [1, 1200, 0]), t: 's' }],
     c: [F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Home session', sub: 'Optional · push-ups · pull-ups · stretch', k: ['push', 'pull'], home: 1,
@@ -2718,10 +2718,10 @@ var PROG = [
     t: [F('bwalk', 1, 1200, 0, 's')],
     c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] },
   { f: 'Cricket warm-up', sub: 'Before a match · loosen up, then a few sprints', k: [], extra: 1,
-    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] },
+    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('hipflex', 1, 30, 0, 's'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] },
   { f: 'Active recovery', sub: 'Sunday · easy walk, then 10 min of mobility', k: [], extra: 1,
     t: [F('bwalk', 1, 1800, 0, 's')],
-    c: [F('cat', 1, 8, 0), F('wgs', 1, 4, 0, 'e'), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
+    c: [F('cat', 1, 8, 0), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
 ];
 PLAN.gym = PROG; // older screens read PLAN[mode][day].f
 
