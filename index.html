@@ -94,8 +94,8 @@ svg { width: 20px; height: 20px; flex: none; }
 .dhero .hero-fig { top: 4%; height: 66%; width: 50%; }
 /* cartoon sits in its own band above the title, never behind the text */
 .hero-lot svg { display: block; }
-.dhero:has(.hero-lot) { min-height: 300px; }
-.dhero .hero-lot { top: 12px; right: 8px; width: 64%; height: 140px; opacity: 1; }
+.dhero:has(.hero-lot) { min-height: 360px; }
+.dhero .hero-lot { top: 10px; right: 4px; width: 86%; height: 200px; opacity: 1; }
 .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; opacity: .28; mix-blend-mode: luminosity; z-index: -1; filter: contrast(1.1); }
 .hero::after, .dhero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .55) 100%); }
 .hero-body { padding: 22px 20px 20px; display: grid; gap: 8px; width: 100%; }
@@ -909,8 +909,8 @@ button.c-row:active { background: var(--card2); }
 /* calm: quiet secondary links, single green action per screen */
 .c-links .link-btn { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
 .c-hero .c-fig { width: 46%; height: 50%; top: 0; }
-.c-hero:has(.hero-lot) { padding-top: 142px; }
-.c-hero .c-fig.hero-lot { top: 10px; right: 8px; width: 64%; height: 132px; opacity: 1; }
+.c-hero:has(.hero-lot) { padding-top: 202px; }
+.c-hero .c-fig.hero-lot { top: 10px; right: 4px; width: 86%; height: 192px; opacity: 1; }
 .c-hero.is-done .c-fig.hero-lot { opacity: .55; }
 .c-hero:not(.rest) .c-hsub { max-width: 64%; text-wrap: balance; }
 .chips.single .chip { background: var(--card2); border: 0; }
