@@ -51,6 +51,7 @@ svg { width: 20px; height: 20px; flex: none; }
 /* transitions */
 .in-push { animation: inPush .34s cubic-bezier(.2, .8, .2, 1) both; box-shadow: -12px 0 30px rgba(0, 0, 0, .35); z-index: 2; }
 .under { animation: under .34s cubic-bezier(.2, .8, .2, 1) both; }
+.swipe-under { pointer-events: none; z-index: 0; }
 .in-pop { animation: inPop .3s cubic-bezier(.2, .8, .2, 1) both; }
 .out-pop { animation: outPop .3s cubic-bezier(.2, .8, .2, 1) both; z-index: 2; }
 .in-fade { animation: fade .22s ease both; }
@@ -3108,7 +3109,7 @@ function levelCoach() {
   var hitAvg = hits.length ? hits.reduce(function (a, b) { return a + b; }, 0) / hits.length : null;
   var c = [
     { k: 'count', label: Math.min(recs.length, need) + ' of ' + need + ' workouts done at this level', p: Math.min(1, recs.length / need) },
-    { k: 'cons', label: sched >= 4 ? Math.round(cons * 100) + '% of planned days done (aim for 75%)' : 'Turn up on at least 3 of every 4 planned days', p: sched >= 4 ? Math.min(1, cons / .75) : Math.min(.5, sched / 8) },
+    { k: 'cons', label: sched >= 4 ? Math.round(cons * 100) + '% of planned days done (aim for 75%)' : 'Turn up on at least 3 of every 4 planned days', p: sched >= 4 ? Math.min(1, cons / .75) : Math.min(.75, did / 4) },
     { k: 'hit', label: hitAvg == null ? 'Hit your target reps in at least 9 of 10 sets' : Math.round(hitAvg * 100) + '% of sets hit the target (aim for 90%)', p: hitAvg == null ? 0 : Math.min(1, hitAvg / .9) }
   ];
   var score = Math.round(c.reduce(function (a, x) { return a + x.p; }, 0) / c.length * 100);
@@ -3386,15 +3387,49 @@ window.addEventListener('popstate', function () { if (nav.stack.length) { nav.st
 function replaceTop(entry) { nav.stack[nav.stack.length - 1] = entry; render('swap'); }
 function setTab(t) { nav.tab = t; render('tab'); }
 
+/* Native-style memory: every screen comes back where you left it (back, swipe back, tab switch, any refresh).
+   A screen opened fresh starts at the top; tapping the tab you're on scrolls it to the top. */
+var scrollMem = {}, curKey = null, swipeUnder = null;
+function screenKey(depth) { var e = nav.stack[depth - 1]; return depth ? 's' + depth + ':' + e.name + ':' + e.day + ':' + (e.idx == null ? '' : e.idx) : 'tab:' + nav.tab; }
+function buildTop() {
+  var top = nav.stack[nav.stack.length - 1];
+  if (!top) return nav.tab === 'today' ? scrToday() : nav.tab === 'me' ? scrMe() : scrProgress();
+  return top.name === 'day' ? scrDay(top) : top.name === 'play' ? scrPlay(top) : scrEx(top);
+}
+// the iOS large title that shrinks into a top bar as you scroll
+function decorate(scr) {
+  var ch = scr.querySelector('.c-head .c-title'), scl = scr.querySelector('.scroll');
+  if (ch && scl && !scr.querySelector('.c-topbar')) {
+    scr.appendChild(h('div', 'c-topbar', '<span>' + esc(scr.dataset.bar || ch.textContent) + '</span>'));
+    scl.addEventListener('scroll', function () { scr.classList.toggle('scrolled', scl.scrollTop > 56); }, { passive: true });
+  }
+}
+function restoreScroll(scr, y) {
+  var scl = scr.querySelector('.scroll'); if (!scl || !y) return;
+  scl.scrollTop = y; scr.classList.toggle('scrolled', scl.scrollTop > 56);
+  requestAnimationFrame(function () { if (Math.abs(scl.scrollTop - y) > 2) { scl.scrollTop = y; scr.classList.toggle('scrolled', scl.scrollTop > 56); } });
+}
 function render(how) {
   if (restTimer) { clearInterval(restTimer); restTimer = null; }
   if (workTimer) { clearInterval(workTimer); workTimer = null; }
   if (player) { player.stop(); player = null; }
   if (how === 'push' || how === 'pop' || how === 'tab') animHold = performance.now() + 360;
-  var top = nav.stack[nav.stack.length - 1], scr;
-  if (!top) scr = nav.tab === 'today' ? scrToday() : nav.tab === 'me' ? scrMe() : scrProgress();
-  else scr = top.name === 'day' ? scrDay(top) : top.name === 'play' ? scrPlay(top) : scrEx(top);
-  var old = stackEl.lastElementChild;
+  var old = stackEl.lastElementChild, oldScl = old && old.querySelector('.scroll');
+  if (curKey && oldScl && how !== 'pop') scrollMem[curKey] = oldScl.scrollTop;
+  var depth = nav.stack.length, key = screenKey(depth), top = nav.stack[depth - 1], scr;
+  if (how === 'pop') Object.keys(scrollMem).forEach(function (k) { if (k.charAt(0) === 's' && parseInt(k.slice(1), 10) > depth) delete scrollMem[k]; });
+  if (how === 'push') delete scrollMem[key];
+  var y = how === 'push' ? 0 : how === 'swap' && oldScl && key === curKey ? oldScl.scrollTop : (scrollMem[key] || 0);
+  curKey = key;
+  if (how === 'pop' && swipeUnder) {
+    // the swipe already showed this screen underneath: keep it and drop the one swiped away
+    scr = swipeUnder; swipeUnder = null; scr.classList.remove('swipe-under'); scr.style.transform = ''; scr.style.transition = '';
+    clearAnims(scr); if (old && old !== scr) old.remove();
+    tabsEl.hidden = !!top;
+    Array.prototype.forEach.call(tabsEl.children, function (b) { b.classList.toggle('on', b.dataset.t === nav.tab); b.setAttribute('aria-current', b.dataset.t === nav.tab ? 'page' : 'false'); });
+    wake(!!top); return;
+  }
+  scr = buildTop();
   clearAnims(scr);
   if (old && (how === 'push')) {
     scr.classList.add('in-push'); old.classList.add('under'); stackEl.appendChild(scr);
@@ -3408,13 +3443,8 @@ function render(how) {
     stackEl.appendChild(scr);
   }
   tabsEl.hidden = !!top;
-  // iOS-style: the big title shrinks into a top bar as you scroll
-  var ch = scr.querySelector('.c-head .c-title');
-  if (ch && !scr.querySelector('.c-topbar')) {
-    var tb = h('div', 'c-topbar', '<span>' + esc(scr.dataset.bar || ch.textContent) + '</span>'), scl = scr.querySelector('.scroll');
-    scr.appendChild(tb);
-    scl.addEventListener('scroll', function () { scr.classList.toggle('scrolled', scl.scrollTop > 56); }, { passive: true });
-  }
+  decorate(scr);
+  restoreScroll(scr, y);
   Array.prototype.forEach.call(tabsEl.children, function (b) { b.classList.toggle('on', b.dataset.t === nav.tab); b.setAttribute('aria-current', b.dataset.t === nav.tab ? 'page' : 'false'); });
   wake(!!top);
 }
@@ -3433,25 +3463,46 @@ function navBar(title, label, right) {
   return b;
 }
 
-/* edge swipe back */
+/* edge swipe back: the screen follows your finger and the previous one slides in underneath, where you left it */
 (function () {
-  var sx = 0, sy = 0, dx = 0, on = false, el = null;
+  var sx = 0, sy = 0, dx = 0, t0 = 0, on = false, el = null, under = null, W = 1;
+  function buildUnder() {
+    var cur = nav.stack.pop(), key = screenKey(nav.stack.length), u;
+    try { u = buildTop(); } finally { nav.stack.push(cur); }
+    u.classList.add('swipe-under'); decorate(u);
+    stackEl.insertBefore(u, el); restoreScroll(u, scrollMem[key] || 0);
+    return u;
+  }
+  function drop() { if (under) { under.remove(); clearAnims(el); under = null; } }
   document.addEventListener('touchstart', function (e) {
-    if (!nav.stack.length) return;
+    if (!nav.stack.length || document.querySelector('.sheet-ov')) return;
     var t = e.touches[0]; if (t.clientX > 28) return;
-    sx = t.clientX; sy = t.clientY; dx = 0; on = true; el = stackEl.lastElementChild;
+    sx = t.clientX; sy = t.clientY; dx = 0; t0 = Date.now(); on = true; el = stackEl.lastElementChild; W = el.offsetWidth || 390;
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!on || !el) return;
     var t = e.touches[0]; dx = t.clientX - sx;
-    if (Math.abs(t.clientY - sy) > 40 && dx < 30) { on = false; el.style.transform = ''; return; }
-    if (dx > 0) { el.style.transition = 'none'; el.style.transform = 'translateX(' + dx + 'px)'; }
+    if (Math.abs(t.clientY - sy) > 40 && dx < 30) { on = false; el.style.transform = ''; drop(); return; }
+    if (dx > 6 && !under) { var cur = curKey, sc0 = el.querySelector('.scroll'); if (sc0) scrollMem[cur] = sc0.scrollTop; under = buildUnder(); }
+    if (dx > 0) {
+      var p = Math.min(1, dx / W);
+      el.style.transition = 'none'; el.style.transform = 'translateX(' + dx + 'px)'; el.style.boxShadow = '-12px 0 30px rgba(0, 0, 0, ' + (.35 * (1 - p)).toFixed(2) + ')';
+      if (under) { under.style.transition = 'none'; under.style.transform = 'translateX(' + (-30 * (1 - p)).toFixed(1) + '%)'; }
+    }
   }, { passive: true });
   document.addEventListener('touchend', function () {
     if (!on || !el) return; on = false;
-    el.style.transition = 'transform .22s ease';
-    if (dx > 80) { el.style.transform = 'translateX(100%)'; setTimeout(function () { el.style.transition = 'none'; el.style.opacity = '0'; back(); }, 200); }
-    else el.style.transform = '';
+    var fast = dx > 30 && dx / Math.max(1, Date.now() - t0) > .5, go = dx > W * .35 || fast;
+    el.style.transition = 'transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s';
+    if (under) under.style.transition = 'transform .24s cubic-bezier(.2, .8, .2, 1)';
+    if (go) {
+      el.style.transform = 'translateX(100%)'; if (under) under.style.transform = 'translateX(0)';
+      var u = under; under = null;
+      setTimeout(function () { swipeUnder = u; el.style.transition = 'none'; el.style.opacity = '0'; back(); }, 230);
+    } else {
+      el.style.transform = ''; el.style.boxShadow = '';
+      if (under) { under.style.transform = 'translateX(-30%)'; var dead = under; under = null; setTimeout(function () { dead.remove(); }, 250); }
+    }
   });
 })();
 
@@ -5128,7 +5179,11 @@ var LOGO_SVG = '<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect
   tabsEl = h('nav', 'tabbar'); tabsEl.setAttribute('aria-label', 'Main');
   [['today', 'Today'], ['progress', 'Progress'], ['me', 'Me']].forEach(function (x) {
     var b = h('button', 'tab', ICON[x[0]] + '<span>' + x[1] + '</span>'); b.dataset.t = x[0];
-    b.onclick = function () { if (nav.tab !== x[0]) setTab(x[0]); };
+    b.onclick = function () {
+      if (nav.tab !== x[0]) { setTab(x[0]); return; }
+      var sc = !nav.stack.length && stackEl.lastElementChild && stackEl.lastElementChild.querySelector('.scroll');
+      if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+    };
     tabsEl.appendChild(b);
   });
   app.appendChild(tabsEl);
