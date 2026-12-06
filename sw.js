@@ -1,4 +1,4 @@
-const C="ascend-v35",M="ascend-media";const A=["./", "./index.html", "./three.min.js", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./icon-32.png"];
+const C="ascend-v36",M="ascend-media";const A=["./", "./index.html", "./three.min.js", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./icon-32.png", "./lottie.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()));});
 // old app caches (and the old "forma-media" video store) are deleted; demo videos live in "ascend-media"
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==M).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
@@ -14,5 +14,5 @@ self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new
 if(/\/cal\//.test(u.pathname))return;
 // only app pages are cached as the app shell
 if(e.request.mode==="navigate"&&/\/(index\.html)?$/.test(u.pathname)){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put("./index.html",c));return r;}).catch(()=>caches.match("./index.html")));return;}
-if(/\/videos\/[^/]+\.(mp4|jpg)$/.test(u.pathname)){e.respondWith(media(e.request).catch(()=>new Response("",{status:504})));return;}
+if(/\/(videos\/[^/]+\.(mp4|jpg)|anim\/[^/]+\.(json|jpg))$/.test(u.pathname)){e.respondWith(media(e.request).catch(()=>new Response("",{status:504})));return;}
 e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res;})));});

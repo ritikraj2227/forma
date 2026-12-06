@@ -726,6 +726,8 @@ svg { width: 20px; height: 20px; flex: none; }
 .media .demo-bg { position: absolute; inset: -14%; width: 128%; height: 128%; object-fit: cover; filter: blur(18px) brightness(.48) saturate(.35); }
 .media .demo-vid, .media .demo-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; display: block; }
 .media.has-demo .media-tag { z-index: 2; }
+.media .demo-lot { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 1; max-width: 100%; background: #F3F3F3; }
+.media .demo-lot svg { display: block; }
 /* ================= Calm UI layer: quiet type, fewer boxes, one accent ================= */
 :root {
   --bg: #07090D; --card: #0F1319; --card2: #171C24; --line: rgba(255, 255, 255, .07); --line2: rgba(255, 255, 255, .12);
@@ -3280,14 +3282,25 @@ function vidDel(id) {
 }
 try { localStorage.removeItem('forma.pack'); } catch (e) {}
 /* ---- demo videos: each one was checked frame by frame and shows exactly this exercise; every other exercise uses the 3D figure ---- */
-var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl', gb: 'band-glute-bridge', bbsq: 'barbell-back-squat', pbsq: 'barbell-back-squat', bench: 'barbell-bench-press', bbrow: 'barbell-bent-over-row', bbcurl: 'barbell-bicep-curl', dl: 'barbell-deadlift', hipt: 'barbell-hip-thrust', ilbench: 'barbell-incline-bench-press', skull: 'barbell-lying-tricep-extension', rdl: 'barbell-romanian-deadlift', bdip: 'bench-dip', bss: 'bulgarian-split-squat', cbcurl: 'cable-bicep-curl', cablat: 'cable-leaning-lateral-raise', rdfly: 'cable-one-arm-reverse-fly', clpd: 'cable-parallel-grip-pulldown', lpd: 'cable-pulldown', ocext: 'cable-seated-overhead-tricep-extension', scrow: 'cable-seated-row', fpull: 'cable-standing-face-pull', pd: 'cable-tricep-pushdown', calf: 'calf-raise', craise: 'calf-raise', cat: 'cat-cow-stretch', pdip: 'chest-dip', child: 'child-s-pose-back-stretch', hcurl: 'seated-hammer-curl', dbug: 'dead-bug', decpu: 'decline-push-up', dd: 'downward-facing-dog', cfly: 'dumbbell-bench-fly', dbrow: 'dumbbell-bench-one-arm-row', dbbench: 'dumbbell-bench-press', idbp: 'dumbbell-incline-bench-press', dbrdl: 'dumbbell-romanian-deadlift', sdbp: 'dumbbell-seated-shoulders-press', ohe: 'dumbbell-standing-tricep-extension', hipflex: 'hip-flexor-stretch', icurl: 'incline-bicep-curl', inpu: 'incline-push-up', irow: 'inverted-row', jj: 'jumping-jack', lcurl: 'lever-lying-leg-curl', pike: 'pike-push-up', pu: 'regular-push-up', pullup: 'regular-pull-up', sbend: 'side-tilt', lpress: 'sled-leg-press', ssq: 'split-squat', quad: 'standing-quadricep-stretch', crunch: 'crunch', burpee: 'burpee', bk: 'butt-kicks', bsq: 'dumbbell-squat' };
-var VID_VER = 1;
+var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl', gb: 'band-glute-bridge', bbsq: 'barbell-back-squat', pbsq: 'barbell-back-squat', bench: 'barbell-bench-press', bbrow: 'barbell-bent-over-row', bbcurl: 'barbell-bicep-curl', dl: 'barbell-deadlift', hipt: 'barbell-hip-thrust', ilbench: 'barbell-incline-bench-press', skull: 'barbell-lying-tricep-extension', rdl: 'barbell-romanian-deadlift', bdip: 'bench-dip', bss: 'bulgarian-split-squat', cbcurl: 'cable-bicep-curl', cablat: 'cable-leaning-lateral-raise', rdfly: 'cable-one-arm-reverse-fly', clpd: 'cable-parallel-grip-pulldown', lpd: 'cable-pulldown', ocext: 'cable-seated-overhead-tricep-extension', scrow: 'cable-seated-row', fpull: 'cable-standing-face-pull', pd: 'cable-tricep-pushdown', calf: 'calf-raise', craise: 'calf-raise', cat: 'cat-cow-stretch', pdip: 'chest-dip', child: 'child-s-pose-back-stretch', hcurl: 'seated-hammer-curl', dbug: 'dead-bug', decpu: 'decline-push-up', dd: 'downward-facing-dog', cfly: 'dumbbell-bench-fly', dbrow: 'dumbbell-bench-one-arm-row', dbbench: 'dumbbell-bench-press', idbp: 'dumbbell-incline-bench-press', dbrdl: 'dumbbell-romanian-deadlift', sdbp: 'dumbbell-seated-shoulders-press', ohe: 'dumbbell-standing-tricep-extension', hipflex: 'hip-flexor-stretch', icurl: 'incline-bicep-curl', inpu: 'incline-push-up', irow: 'inverted-row', jj: 'jumping-jack', lcurl: 'lever-lying-leg-curl', pike: 'pike-push-up', pu: 'regular-push-up', pullup: 'regular-pull-up', sbend: 'side-tilt', lpress: 'sled-leg-press', ssq: 'split-squat', quad: 'standing-quadricep-stretch', crunch: 'crunch', burpee: 'burpee', bk: 'butt-kicks', bsq: 'dumbbell-squat', tpu: 'regular-push-up' };
+var VID_VER = 2;
 function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/' + VIDS[ex.id] : null; }
+// animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
+var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1 };
+function lotOf(ex) { return ex && ex.kind !== 'breath' && !VIDS[ex.id] && LOTS[ex.id] ? 'anim/' + ex.id : null; }
+var lotLib = null, lots = [];
+function loadLottie() {
+  if (window.lottie) return Promise.resolve(window.lottie);
+  return lotLib || (lotLib = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'lottie.min.js'; sc.onload = function () { ok(window.lottie); }; sc.onerror = function () { lotLib = null; no(); }; document.head.appendChild(sc); }));
+}
+// stop animations whose screen has closed
+function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; try { a.destroy(); } catch (e) {} return false; }); }
 // quietly save every demo video once, so workouts play offline (about 17 MB)
 function cacheVids() {
   if (location.protocol === 'file:' || !navigator.onLine || !('serviceWorker' in navigator) || !window.fetch) return;
   try { if (+localStorage.getItem('ascend.vids') === VID_VER) return; } catch (e) { return; }
   var list = [], seen = {}; for (var k in VIDS) if (!seen[VIDS[k]]) { seen[VIDS[k]] = 1; list.push('videos/' + VIDS[k] + '.mp4', 'videos/' + VIDS[k] + '.jpg'); }
+  list.push('lottie.min.js'); for (var lk in LOTS) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
   var i = 0, ok = 0;
   (function next() {
     if (i >= list.length) { if (ok === list.length) try { localStorage.setItem('ascend.vids', String(VID_VER)); } catch (e) {} return; }
@@ -3298,17 +3311,28 @@ function cacheVids() {
 function media(ex, size) {
   var wrap = h('div', 'media media-' + size);
   var c = h('canvas'); c.setAttribute('aria-hidden', 'true'); wrap.appendChild(c);
-  var tag = null, vb = vidOf(ex);
+  var tag = null, isLot = !vidOf(ex) && !!lotOf(ex), vb = vidOf(ex) || lotOf(ex);
   if (vb) {
     // portrait video, shown whole in the middle, with a soft blurred copy filling the sides
     c.remove(); wrap.classList.add('has-demo');
     var bg = new Image(); bg.className = 'demo-bg'; bg.alt = ''; bg.decoding = 'async'; bg.src = vb + '.jpg'; wrap.appendChild(bg);
     if (size !== 'big') { var im = new Image(); im.className = 'demo-pic'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = vb + '.jpg'; wrap.appendChild(im); return wrap; }
-    var dv = document.createElement('video');
+    if (isLot) {
+      // animated drawing: the still shows until the animation is ready
+      var lp = new Image(); lp.className = 'demo-pic'; lp.alt = ''; lp.decoding = 'async'; lp.src = vb + '.jpg'; wrap.appendChild(lp);
+      var box = h('div', 'demo-lot'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', ex.n + ' demo'); wrap.appendChild(box);
+      loadLottie().then(function (L) {
+        var la = L.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, path: vb + '.json', rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        la.box = box; lots.push(la); la.addEventListener('DOMLoaded', function () { lp.remove(); });
+      }).catch(function () {});
+    }
+    var dv = isLot ? null : document.createElement('video');
+    if (dv) {
     dv.className = 'demo-vid'; dv.muted = true; dv.loop = true; dv.autoplay = true; dv.playsInline = true; dv.preload = 'auto';
     dv.setAttribute('playsinline', ''); dv.setAttribute('muted', ''); dv.setAttribute('aria-label', ex.n + ' demo video');
     dv.poster = vb + '.jpg'; dv.src = vb + '.mp4'; wrap.appendChild(dv);
     var pl0 = dv.play(); if (pl0 && pl0.catch) pl0.catch(function () {});
+    }
   }
   if (size === 'big' && ex.kind !== 'breath') { tag = h('span', 'media-tag', '<i></i>' + esc(ex.tg)); if (!Object.keys(musclesOf(ex)).length) tag.classList.add('no-mus'); wrap.appendChild(tag); }
   if (!vb) requestAnimationFrame(function () { addAnim(c, ex); });
@@ -3318,7 +3342,7 @@ function media(ex, size) {
       var v = document.createElement('video');
       v.src = url; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', ex.n + ' demo video');
       var pv = wrap.querySelector('video'); if (pv) { pv.pause(); pv.remove(); } if (!tag) { tag = h('span', 'media-tag'); wrap.appendChild(tag); }
-      Array.prototype.forEach.call(wrap.querySelectorAll('.demo-bg, .demo-pic'), function (x) { x.remove(); }); wrap.classList.remove('has-demo');
+      Array.prototype.forEach.call(wrap.querySelectorAll('.demo-bg, .demo-pic, .demo-lot'), function (x) { x.remove(); }); wrap.classList.remove('has-demo');
       wrap.classList.add('has-video'); if (c.parentNode) { wrap.insertBefore(v, c); c.remove(); } else wrap.insertBefore(v, wrap.firstChild);
       if (tag) tag.innerHTML = '<i class="v"></i>Your video';
       var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -3473,6 +3497,7 @@ function restoreScroll(scr, y) {
   requestAnimationFrame(function () { if (Math.abs(scl.scrollTop - y) > 2) { scl.scrollTop = y; scr.classList.toggle('scrolled', scl.scrollTop > 56); } });
 }
 function render(how) {
+  setTimeout(lotSweep, 900);
   if (restTimer) { clearInterval(restTimer); restTimer = null; }
   if (workTimer) { clearInterval(workTimer); workTimer = null; }
   if (player) { player.stop(); player = null; }
@@ -5082,7 +5107,7 @@ function scrPlay(e) {
   function stepEx(st) { return d.items[st.i]; }
   function setStage(ex) {
     if (curEx === ex) return; curEx = ex;
-    clearAnims(null); stage.innerHTML = '';
+    clearAnims(null); stage.innerHTML = ''; lotSweep();
     var m = media(ex, 'big'); stage.appendChild(m);
   }
   // the breathing ring starts at "breathe in" together with the count
