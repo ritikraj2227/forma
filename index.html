@@ -1361,6 +1361,13 @@ html[data-theme="light"] .c-week .c-day.ok span, html[data-theme="light"] .c-wee
 html[data-theme="light"] .c-week .c-day.miss { background: #FCE4D6; box-shadow: inset 0 0 0 1.5px #E59A6E; }
 html[data-theme="light"] .c-week .c-day.miss span, html[data-theme="light"] .c-week .c-day.miss i { color: #B4521F; }
 html[data-theme="light"] .c-week .c-day.now.ok { box-shadow: inset 0 0 0 2px #12814F; }
+
+/* ===== Backdrop: glow + mountain ridges behind the main tabs (scrolls away with the page) ===== */
+.tab-screen .scroll { position: relative; isolation: isolate; }
+.c-bg { position: absolute; top: 0; left: 0; right: 0; height: 300px; z-index: -1; pointer-events: none; color: var(--gold);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+.c-bg svg { display: block; width: 100%; height: 100%; }
+html[data-theme="light"] .c-bg { opacity: .8; }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -3448,7 +3455,22 @@ function render(how) {
   Array.prototype.forEach.call(tabsEl.children, function (b) { b.classList.toggle('on', b.dataset.t === nav.tab); b.setAttribute('aria-current', b.dataset.t === nav.tab ? 'page' : 'false'); });
   wake(!!top);
 }
-function mkScreen(cls) { var s = h('section', 'screen ' + (cls || '')); s.appendChild(h('div', 'scroll')); return s; }
+function mkScreen(cls) {
+  var s = h('section', 'screen ' + (cls || '')), sc = h('div', 'scroll');
+  if (/tab-screen/.test(cls || '')) sc.appendChild(h('div', 'c-bg', BG_ART));
+  s.appendChild(sc); return s;
+}
+// the backdrop behind the main tabs: a soft glow and faint mountain ridges (Ascend)
+var BG_ART = '<svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' +
+  '<defs><linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".11"/><stop offset=".75" stop-color="currentColor" stop-opacity="0"/></linearGradient>' +
+  '<linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset=".8" stop-color="currentColor" stop-opacity="0"/></linearGradient>' +
+  '<radialGradient id="bgG" cx=".82" cy="0" r=".75"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>' +
+  '<rect width="390" height="300" fill="url(#bgG)"/>' +
+  '<path d="M0 150 L48 118 L86 134 L150 72 L196 112 L232 92 L290 136 L338 104 L390 128 V300 H0 Z" fill="url(#bgA)"/>' +
+  '<path d="M0 190 L62 146 L104 168 L178 108 L226 150 L270 128 L330 170 L390 140 V300 H0 Z" fill="url(#bgB)"/>' +
+  '<path d="M0 190 L62 146 L104 168 L178 108 L226 150 L270 128 L330 170 L390 140" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>' +
+  '<path d="M150 72 L196 112 M232 92 L290 136" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1" stroke-dasharray="2 4"/>' +
+  '</svg>';
 function largeTitle(eyebrow, title) {
   var hd = h('header', 'lt');
   if (eyebrow) hd.appendChild(h('p', 'lt-eyebrow', eyebrow));
