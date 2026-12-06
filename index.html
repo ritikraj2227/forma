@@ -1183,7 +1183,7 @@ html[data-theme="light"] .btn-primary { background: var(--gold); }
 .tab span { font-size: 12px; }
 
 /* workout list thumbnails: video stills dimmed to sit with the dark 3D figures */
-.media-thumb .demo-pic, .media-thumb .demo-bg, .media-thumb .demo-lot { filter: brightness(.74) saturate(.8); }
+.media-thumb .demo-pic, .media-thumb .demo-bg, .media-thumb .demo-lot, .media-thumb .demo-vid { filter: brightness(.74) saturate(.8); }
 .media-thumb.has-demo { background: #1A1F27; }
 .media-thumb.is-lot { background: #B4B4B4; }
 
@@ -1193,7 +1193,7 @@ html[data-theme="light"] .fb-card, html[data-theme="light"] .how ol { background
 html[data-theme="light"] .lg-table { background: rgba(20, 45, 32, .03); }
 html[data-theme="light"] .lg-tick.on { background: var(--gold); color: #fff; }
 html[data-theme="light"] .tracker .timer { background: rgba(20, 45, 32, .04); }
-html[data-theme="light"] .media-thumb .demo-pic, html[data-theme="light"] .media-thumb .demo-bg, html[data-theme="light"] .media-thumb .demo-lot { filter: none; }
+html[data-theme="light"] .media-thumb .demo-pic, html[data-theme="light"] .media-thumb .demo-bg, html[data-theme="light"] .media-thumb .demo-lot, html[data-theme="light"] .media-thumb .demo-vid { filter: none; }
 html[data-theme="light"] .media-thumb.has-demo { background: #E9EEEB; }
 html[data-theme="light"] .media-thumb.is-lot { background: #F3F3F3; }
 .ex-screen .scroll { gap: 16px; }
@@ -3312,8 +3312,27 @@ function loadLottie() {
   if (window.lottie) return Promise.resolve(window.lottie);
   return lotLib || (lotLib = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'lottie.min.js'; sc.onload = function () { ok(window.lottie); }; sc.onerror = function () { lotLib = null; no(); }; document.head.appendChild(sc); }));
 }
-// stop animations whose screen has closed
-function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; if (a.io) a.io.disconnect(); try { a.destroy(); } catch (e) {} return false; }); }
+// stop animations and list videos whose screen has closed
+var vthumbs = [];
+function lotSweep() {
+  lots = lots.filter(function (a) { if (a.box.isConnected) return true; if (a.io) a.io.disconnect(); try { a.destroy(); } catch (e) {} return false; });
+  // a closed list's videos are emptied so the phone frees their memory
+  vthumbs = vthumbs.filter(function (t) { if (t.wrap.isConnected) return true; t.io.disconnect(); if (t.v) { t.v.pause(); t.v.removeAttribute('src'); try { t.v.load(); } catch (e) {} } return false; });
+}
+// small video in a list: loads and plays only while on screen (the still picture shows until then)
+function vidThumb(wrap, vb) {
+  if (!('IntersectionObserver' in window)) return;
+  var t = { wrap: wrap, v: null };
+  t.io = new IntersectionObserver(function (es) {
+    var on = es[es.length - 1].isIntersecting;
+    if (on && !t.v) {
+      var v = t.v = document.createElement('video'); v.className = 'demo-vid'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.src = vb + '.mp4'; wrap.appendChild(v);
+    }
+    if (t.v) { if (on) { var p = t.v.play(); if (p && p.catch) p.catch(function () {}); } else t.v.pause(); }
+  });
+  t.io.observe(wrap); vthumbs.push(t);
+}
 // start an animation in box; small ones (list pictures) start when scrolled into view and pause when out of view
 function lotPlay(box, path, lazy, ready) {
   function go() {
@@ -3374,7 +3393,7 @@ function media(ex, size) {
     // list pictures of cartoons get plain grey sides (same as the drawing's own background) instead of a blurred copy
     if (isLot && size !== 'big') wrap.classList.add('is-lot');
     else { var bg = new Image(); bg.className = 'demo-bg'; bg.alt = ''; bg.decoding = 'async'; bg.src = vb + '.jpg'; wrap.appendChild(bg); }
-    if (size !== 'big' && !isLot) { var im = new Image(); im.className = 'demo-pic'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = vb + '.jpg'; wrap.appendChild(im); return wrap; }
+    if (size !== 'big' && !isLot) { var im = new Image(); im.className = 'demo-pic'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = vb + '.jpg'; wrap.appendChild(im); vidThumb(wrap, vb); return wrap; }
     if (isLot) {
       // animated drawing: the still shows until the animation is ready
       var lp = new Image(); lp.className = 'demo-pic'; lp.alt = ''; lp.decoding = 'async'; if (size !== 'big') lp.loading = 'lazy'; lp.src = vb + '.jpg'; wrap.appendChild(lp);
