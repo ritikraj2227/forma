@@ -4643,6 +4643,7 @@ function scrProgress() {
   })));
 
   if (!practice()) { sc.appendChild(secLabel('Your 12 weeks', 'Week ' + roadmap().wk + ' of 12')); var rc = roadmapCard(true); rc.onclick = openRoadmap; sc.appendChild(rc); }
+  sc.appendChild(secLabel('History'));
   sc.appendChild(listGroup([listRow({ icon: ICON.plan, title: 'Calendar', sub: 'Every workout, rest day and missed day', onClick: openCalendarSheet })]));
   return s;
 }
