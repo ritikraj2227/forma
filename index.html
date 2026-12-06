@@ -1363,7 +1363,13 @@ html[data-theme="light"] .c-week .c-day.miss span, html[data-theme="light"] .c-w
 html[data-theme="light"] .c-week .c-day.now.ok { box-shadow: inset 0 0 0 2px #12814F; }
 
 /* ===== Backdrop: glow + mountain ridges behind the main tabs (scrolls away with the page) ===== */
-.tab-screen .scroll { position: relative; isolation: isolate; }
+.tab-screen .scroll, .push-screen .scroll { position: relative; isolation: isolate; }
+.push-screen .c-bg { top: -40px; }
+/* the guided workout: the same ridges along the bottom, tinted by the phase (get ready, work, rest) */
+.pl-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; pointer-events: none; color: var(--phase); transition: color .5s;
+  -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent); mask-image: linear-gradient(0deg, #000 35%, transparent); }
+.pl-bg svg { display: block; width: 100%; height: 100%; }
+.player.reps-step .pl-bg, .player[data-phase="done"] .pl-bg { opacity: .8; }
 .c-bg { position: absolute; top: 0; left: 0; right: 0; height: 300px; z-index: -1; pointer-events: none; color: var(--gold);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
 .c-bg svg { display: block; width: 100%; height: 100%; }
@@ -3457,7 +3463,7 @@ function render(how) {
 }
 function mkScreen(cls) {
   var s = h('section', 'screen ' + (cls || '')), sc = h('div', 'scroll');
-  if (/tab-screen/.test(cls || '')) sc.appendChild(h('div', 'c-bg', BG_ART));
+  if (/tab-screen|push-screen/.test(cls || '')) sc.appendChild(h('div', 'c-bg', BG_ART));
   s.appendChild(sc); return s;
 }
 // the backdrop behind the main tabs: a soft glow and faint mountain ridges (Ascend)
@@ -4967,6 +4973,7 @@ function scrPlay(e) {
   s.appendChild(top);
   var bar = h('div', 'pl-bar', '<span></span>'); s.appendChild(bar);
 
+  s.appendChild(h('div', 'pl-bg', BG_ART));
   var body = h('div', 'pl-body'); s.appendChild(body);
   var stage = h('div', 'pl-stage'); body.appendChild(stage);
   var info = h('div', 'pl-info'); body.appendChild(info);
@@ -5000,6 +5007,13 @@ function scrPlay(e) {
     if (curEx === ex) return; curEx = ex;
     clearAnims(null); stage.innerHTML = '';
     var m = media(ex, 'big'); stage.appendChild(m);
+  }
+  // the breathing ring starts at "breathe in" together with the count
+  function syncStage() { anims.forEach(function (a) { if (stage.contains(a.c)) { a.clock = 0; a.last = 0; a.drawn = false; } }); }
+  function restartStep() {
+    if (paused) { paused = false; pausedTotal += Date.now() - pausedAt; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    show(); syncStage(); tick(); haptic();
   }
   function setsDone() { return d.items.reduce(function (a, it) { return a + Math.min(it.sets, prog[it.key] || 0); }, 0); }
   function show() {
@@ -5078,9 +5092,13 @@ function scrPlay(e) {
       tbox.appendChild(h('p', 'pl-last', lts && lts.sec ? 'Last time: ' + fmtSec(lts.sec) + '. Tap + to push a little further.' : 'Feeling strong? Tap + to add 10 seconds.'));
       paintTv(); info.appendChild(tbox);
     }
+    // timed steps (breathing, holds, cardio): start this one again if you weren't ready in time
+    if (k === 'work' && st.dur) { bExtra.style.visibility = ''; bExtra.innerHTML = CI.redo + '<span>Restart</span>'; bExtra.setAttribute('aria-label', 'Restart this ' + (it.type === 'b' ? 'breathing' : 'timer') + ' from the beginning'); bExtra.onclick = restartStep; }
+    else bExtra.removeAttribute('aria-label');
     bExtra.className = 'pl-extra';
     lastSec = -1; startAt = Date.now();
     if (st.dur) { endAt = Date.now() + st.dur * 1000; } else { endAt = 0; }
+    if (k === 'work' && it.type === 'b') syncStage();
     if (paused) { pausedLeft = st.dur * 1000; pausedAt = Date.now(); }
     // voice
     if (k === 'ready') say((st.s === 0 ? ex.n + '. ' : 'Set ' + (st.s + 1) + '. ') + spokenPresc(it) + '. Get ready.');
