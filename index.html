@@ -333,6 +333,7 @@ svg { width: 20px; height: 20px; flex: none; }
 .pl-finish p { color: var(--muted); font-weight: 600; }
 .pl-finish .stats2 { width: 100%; margin-top: 16px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@media (max-height: 880px) { .pl-stage .media-big { aspect-ratio: 16 / 10; } .pl-dial { width: min(48vw, 180px); } }
 @media (max-height: 740px) { .pl-stage .media-big { aspect-ratio: 16 / 9; } .pl-dial { width: min(44vw, 160px); } .pd-text b { font-size: 50px; } .pl-info h1 { font-size: 27px; } }
 
 /* level picker */
@@ -681,6 +682,7 @@ svg { width: 20px; height: 20px; flex: none; }
 .lad-next { font-size: 12.5px; color: var(--faint); }
 .ladders > .fine { text-align: left; padding: 10px 0 0; }
 .pl-note { color: var(--gold); font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+.ex-note { color: var(--gold); font-size: 14px; font-weight: 600; margin: 4px 2px 0; }
 .row-note { display: block; color: var(--gold); font-size: 12.5px; font-weight: 600; }
 .flash { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: var(--gold); animation: flashEnd .7s ease-out forwards; }
 @keyframes flashEnd { 0% { opacity: .55; } 100% { opacity: 0; } }
@@ -895,6 +897,7 @@ button.c-row:active { background: var(--card2); }
 /* calm: quiet secondary links, single green action per screen */
 .c-links .link-btn { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
 .c-hero .c-fig { width: 46%; height: 50%; top: 0; }
+.c-hero:not(.rest) .c-hsub { max-width: 64%; text-wrap: balance; }
 .chips.single .chip { background: var(--card2); border: 0; }
 .chips.single .chip .chip-ico { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
 .chips.single .chip-txt { color: var(--text); font-weight: 600; }
@@ -1017,6 +1020,8 @@ html[data-theme="light"] .c-day.off, html[data-theme="light"] .c-day.pre { backg
 html[data-theme="light"] .c-day.miss { box-shadow: inset 0 -2px 0 #E59A6E, 0 1px 2px rgba(30, 60, 45, .06); }
 html[data-theme="light"] .c-day.miss i { color: #C0612E; }
 html[data-theme="light"] .c-hero, html[data-theme="light"] .c-hero.pre, html[data-theme="light"] .calm .dhero { background: linear-gradient(155deg, #D3F0E1 0%, #EAF8F0 55%, #FFFFFF 100%); box-shadow: 0 1px 2px rgba(30, 60, 45, .05), 0 18px 36px -20px rgba(30, 90, 60, .35); }
+html[data-theme="light"] .dhero { color: var(--text); }
+html[data-theme="light"] .dhero::after { display: none; }
 html[data-theme="light"] .c-hero.rest { background: linear-gradient(155deg, #E9E3FA, #F8F6FE 60%, #FFFFFF); }
 html[data-theme="light"] .c-note { color: #0F6E43; }
 html[data-theme="light"] .c-cta { box-shadow: 0 12px 24px -12px rgba(18, 129, 79, .6); }
@@ -1700,19 +1705,19 @@ function drawBreath(c, ex, t, col) {
   var k = ph === 0 ? into : ph === 1 ? 1 : ph === 2 ? 1 - into : 0;
   if (ex.sigh) k = ph === 0 ? into * .78 : ph === 1 ? .78 + .22 * into : ph === 2 ? 1 - into : 0;
   var e = (1 - Math.cos(Math.PI * k)) / 2;
-  var r = 13 + e * 25;
-  c.strokeStyle = col.ground; c.lineWidth = 1; ring(c, 60, 44, 38); ring(c, 60, 44, 13);
+  var r = 23 + e * 15;
+  c.strokeStyle = col.ground; c.lineWidth = 1; ring(c, 60, 44, 38); ring(c, 60, 44, 23);
   c.globalAlpha = 0.16 + 0.22 * e; disc(c, 60, 44, r, col.breath); c.globalAlpha = 1;
   c.strokeStyle = col.breath; c.lineWidth = 2.2; ring(c, 60, 44, r);
   var labels = ex.labels || ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
   var left = Math.max(1, Math.ceil(pat[ph] - (tt - acc)));
   c.fillStyle = col.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.font = '600 9px "Barlow Condensed", "Arial Narrow", sans-serif';
-  c.fillText(labels[ph].toUpperCase(), 60, 40);
-  c.font = '600 13px "Barlow Condensed", "Arial Narrow", sans-serif';
-  c.fillText(String(left), 60, 52);
+  c.font = '600 8px "Barlow Condensed", "Arial Narrow", sans-serif';
+  c.fillText(labels[ph].toUpperCase(), 60, 39);
+  c.font = '600 14px "Barlow Condensed", "Arial Narrow", sans-serif';
+  c.fillText(String(left), 60, 51);
   c.font = '500 7.5px "Barlow", sans-serif'; c.fillStyle = col.far;
-  c.fillText(pat.filter(function (x) { return x; }).join(' · ') + ' seconds', 60, 96);
+  c.fillText(pat.filter(function (x) { return x; }).join(' · ') + ' seconds', 60, 90);
 }
 
 function repU(ex, timeSec) {
@@ -2020,7 +2025,7 @@ like('jog', 'run', { n: 'Easy jog', tg: 'Stamina · heart', T: 0.75,
 like('twalk', 'walk', { n: 'Steep treadmill walk', tg: 'Stamina · stair fitness',
   how: ['Set the incline to 8–12% and walk briskly.', 'This feels a lot like climbing stairs.', 'Don\'t hold the rails. Breathe through your nose if you can.'] });
 like('stairint', 'walk', { n: 'Treadmill stair intervals', tg: 'Stamina · stair fitness',
-  how: ['1 minute steep and brisk: 12–15% incline, like climbing stairs.', '1 minute easy: drop to about 5% and slow down.', 'Same as climbing a few floors, then walking along a landing. Don\'t hold the rails.'] });
+  how: ['Walk briskly and stand tall. Set the incline before each minute starts.', 'On the easy minute, slow down and let your breathing settle.', 'Same as climbing a few floors, then walking along a landing. Don\'t hold the rails.'] });
 like('zone2', 'run', { n: 'Easy cardio', tg: 'Long-lasting stamina', T: 0.75,
   how: ['Treadmill, bike or rower at an easy, steady pace.', 'Talk test: you can still speak in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
 /* skill ladders: pull */
@@ -3330,7 +3335,7 @@ function sizeCanvas(a) {
   a.c.width = Math.round(r.width * dpr); a.c.height = Math.round(r.height * dpr);
   var zoom = a.c.closest('.media-thumb') ? 1.3 : a.c.classList.contains('hero-fig') ? 1 : 1.08;
   a.scale = Math.min(a.c.width / VB.w, a.c.height / VB.h) * zoom;
-  var fx = 60, fy = a.ex.kind === 'breath' ? 44 : 52;
+  var fx = 60, fy = a.ex.kind === 'breath' ? 48 : 52;
   a.ox = a.c.width / 2 - (fx - VB.x) * a.scale; a.oy = a.c.height / 2 - (fy - VB.y) * a.scale;
 }
 function clearAnims(keep) { anims = anims.filter(function (a) { var k = keep && keep.contains(a.c); if (!k && a.io) a.io.disconnect(); return k; }); }
@@ -3552,6 +3557,7 @@ var CI = {
   bowl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 01-17 0zM9 20h6M8 8c0-1.5 1-2 1-3.5M12 8c0-1.5 1-2 1-3.5M16 8c0-1.5 1-2 1-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   scale: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 9.5a5 5 0 017 0M12 9.5l1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3V19H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  bat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 3.5l2 2-9.8 9.8-3.4.6.6-3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.2 15.8L4 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 016 0v2M3.5 13h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
 function pageHead(eyebrow, title, summary) {
@@ -3765,6 +3771,7 @@ function testWeek() { var cy = cycle(); return cy.phase === 3 && !cy.deload && !
 function nextTestWeek() { var cy = cycle(), mon = monday(today()); return testWeek() ? mon : addDays(mon, ((3 - cy.phase + 4) % 4 || 4) * 7); }
 function doneThisWeek(list) { var mon = iso(monday(today())); return (list || []).some(function (x) { return x.date >= mon; }); }
 function sparkline(tests, target) {
+  if (tests.length < 2) return '';
   var W = 300, H = 84, pad = 10, vals = tests.map(function (x) { return x.sec; }).concat([target]);
   var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals), rng = Math.max(10, mx - mn);
   var y = function (v) { return pad + (v - mn) / rng * (H - 2 * pad); }, x = function (i) { return tests.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (tests.length - 1); };
@@ -3775,7 +3782,7 @@ function sparkline(tests, target) {
 function goalRow() {
   var g = stairGoal();
   if (g.none) return listRow({ icon: CI.stairs, title: '12 floors without losing breath', sub: 'Log your first stair test to set a target time', cls: 'accent', onClick: openStairTest });
-  return listRow({ icon: '<span class="c-ring" style="--p:' + Math.round(g.pct * 100) + '"></span>', title: '12 floors in ' + fmtSec(g.target), sub: 'Last: ' + fmtSec(g.last.sec) + (g.justHit ? ' · goal reached, new target set' : g.eta ? ' · about ' + g.eta + ' week' + (g.eta > 1 ? 's' : '') + ' to go' : ' · ' + Math.round(g.pct * 100) + '% of the way'), onClick: openGoalSheet });
+  return listRow({ icon: g.pct < 0.05 ? CI.stairs : '<span class="c-ring" style="--p:' + Math.round(g.pct * 100) + '"></span>', title: '12 floors in ' + fmtSec(g.target), sub: 'Last: ' + fmtSec(g.last.sec) + (g.justHit ? ' · goal reached, new target set' : g.eta ? ' · about ' + g.eta + ' week' + (g.eta > 1 ? 's' : '') + ' to go' : ' · ' + Math.round(g.pct * 100) + '% of the way'), onClick: openGoalSheet });
 }
 function goalCard() {
   var g = stairGoal(), card = h('section', 'c-card c-goal');
@@ -4176,7 +4183,7 @@ function bodySection(sc) {
   sc.appendChild(card);
   var fc = fatCheck(); if (fc) sc.appendChild(fatCard(fc));
   sc.appendChild(listGroup([
-    listRow({ icon: CI.scale, title: weighDue() ? 'Weigh-in for this week' : 'Weigh-in done this week', sub: 'Since ' + fmtDate(fromIso(a.mon), { day: 'numeric', month: 'short' }) + ' · ' + bodyLog().length + ' entries', onClick: openWeighIn }),
+    listRow({ icon: CI.scale, title: weighDue() ? 'Weigh-in for this week' : 'Weigh-in done this week', sub: 'Since ' + fmtDate(fromIso(a.mon), { day: 'numeric', month: 'short' }) + ' · ' + bodyLog().length + (bodyLog().length === 1 ? ' entry' : ' entries'), onClick: openWeighIn }),
     listRow({ icon: CI.camera, title: 'Progress photos', sub: photoList().length ? photoList().length + ' month' + (photoList().length > 1 ? 's' : '') + ' saved · compare' : 'Front and side, once a month', onClick: openPhotos })
   ]));
 }
@@ -4451,8 +4458,8 @@ function checkMiles() {
 function milesSection(sc) {
   var st = load(), ms = mileStats(), got = MILES.filter(function (m) { return st.miles && st.miles[m.id]; }), next = MILES.filter(function (m) { return !(st.miles && st.miles[m.id]); }).slice(0, 3);
   sc.appendChild(secLabel('Milestones', got.length + ' of ' + MILES.length));
-  sc.appendChild(listGroup(got.map(function (m) { return listRow({ icon: '<span class="c-done">' + CI.check2 + '</span>', title: m.n, sub: st.miles[m.id].indexOf('start:') === 0 ? 'Already there at your first fitness check' : 'Reached ' + fmtDate(fromIso(st.miles[m.id]), { day: 'numeric', month: 'short', year: 'numeric' }), cls: 'ms-got' }); })
-    .concat(next.map(function (m) { var g = mileGoal(m), v = ms[m.k]; return listRow({ icon: '<span class="ms-lock"></span>', title: m.n, sub: m.k === 'stair' ? 'Log a stair test where you can still talk at the top' : 'Now: ' + (Math.round(v * 10) / 10) + (m.u || '') + ' of ' + g + (m.u || ''), cls: 'ms-next' }); }))));
+  sc.appendChild(listGroup(got.map(function (m) { return listRow({ icon: '<span class="c-done">' + CI.check2 + '</span>', title: m.n, sub: st.miles[m.id].indexOf('start:') === 0 ? 'Already there at your first fitness check' : 'Reached ' + fmtDate(fromIso(st.miles[m.id]), fromIso(st.miles[m.id]).getFullYear() === today().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }), cls: 'ms-got' }); })
+    .concat(next.map(function (m) { var g = mileGoal(m), v = ms[m.k]; return listRow({ icon: '<span class="ms-lock"></span>', title: m.n, sub: m.k === 'stair' ? 'Log a stair test where you can still talk at the top' : 'Now: ' + (Math.round(v * 10) / 10) + (m.u && m.u !== ' weeks' ? m.u : '') + ' of ' + g + (m.u || ''), cls: 'ms-next' }); }))));
 }
 
 /* ================= Fine-tuning (phase 4) =================
@@ -4644,9 +4651,10 @@ function openWalkSheet() {
       g.appendChild(b);
     });
     card.appendChild(g);
+    card.appendChild(h('p', 'sh-label', 'Cricket'));
     card.appendChild(listGroup([
-      listRow({ icon: '<span class="c-plus">🏏</span>', title: 'Match today? Cricket warm-up', sub: 'About ' + estMin(buildDay('gym', 9)) + ' min · loosen up, then a few jumps', onClick: function () { close(); unlockAudio(); setTimeout(function () { push({ name: 'play', mode: 'gym', day: 9, wd: wd(today()) }); }, 240); } }),
-      listRow({ icon: '<span class="c-plus">🏏</span>', title: 'Played cricket today', sub: 'Tomorrow\'s workout will be a little lighter', onClick: function () { addAct({ k: 'cricket' }); close(); render('swap'); toast('Cricket logged', 'Great for stamina. Tomorrow is a little lighter.'); } })
+      listRow({ icon: CI.bat, title: 'Match today? Cricket warm-up', sub: 'About ' + estMin(buildDay('gym', 9)) + ' min · loosen up, then a few jumps', onClick: function () { close(); unlockAudio(); setTimeout(function () { push({ name: 'play', mode: 'gym', day: 9, wd: wd(today()) }); }, 240); } }),
+      listRow({ icon: CI.check2, title: 'Played cricket today', sub: 'Tomorrow\'s workout will be a little lighter', onClick: function () { addAct({ k: 'cricket' }); close(); render('swap'); toast('Cricket logged', 'Great for stamina. Tomorrow is a little lighter.'); } })
     ]));
   });
 }
@@ -4754,7 +4762,7 @@ function scrMe() {
   sc.appendChild(secLabel('Training'));
   sc.appendChild(listGroup([
     listRow({ icon: CI.level, title: 'Level', value: LEVELS[curLevel() - 1].name, onClick: openLevelSheet }),
-    listRow({ icon: CI.flame, title: 'Your focus', sub: focusNext() ? 'From ' + fmtDate(fromIso(focusNext().from), { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + FOCUS[focusNext().f].n : FOCUS[focusNow().f].s, value: FOCUS[focusNow().f].n + (focusNow().part ? ' · ' + MGROUPS.filter(function (m) { return m[0] === focusNow().part; })[0][1] : ''), onClick: openFocusSheet }),
+    listRow({ icon: CI.flame, title: 'Your focus', sub: focusNext() ? 'From ' + fmtDate(fromIso(focusNext().from), { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + FOCUS[focusNext().f].n : null, value: FOCUS[focusNow().f].n + (focusNow().part ? ' · ' + MGROUPS.filter(function (m) { return m[0] === focusNow().part; })[0][1] : ''), onClick: openFocusSheet }),
     listRow({ icon: CI.redo, title: 'Redo fitness check', sub: 'Re-test push-ups, pull-ups and stamina', onClick: openFitnessCheck })
   ]));
   var lbm = lastBody('kg');
@@ -4792,7 +4800,7 @@ function scrMe() {
   sc.appendChild(listGroup([
     listRow({ icon: CI.trash, title: 'Start fresh', sub: 'Erase everything and pick your day one', cls: 'danger', onClick: openFreshStart })
 ]));
-  sc.appendChild(h('p', 'c-fine c-center', 'Ascend works fully offline. Your own demo videos aren\'t included in backups.'));
+  sc.appendChild(h('p', 'c-fine c-center', 'Ascend works fully offline. Progress photos and your own demo videos aren\'t included in backups.'));
   return s;
 }
 function openFreshStart() {
@@ -5009,6 +5017,7 @@ function scrEx(e) {
   if (it.sets > 1 && it.rest) tl.push(it.rest > 60 && it.rest % 60 ? ['Rest (min)', clk(it.rest)] : ['Rest', fmtSec(it.rest)]);
   tl.forEach(function (x) { tiles.appendChild(h('div', 'tile', '<b>' + x[1] + '</b><span>' + x[0] + '</span>')); });
   sc.appendChild(tiles);
+  if (it.note) sc.appendChild(h('p', 'ex-note', esc(it.note)));
   if (it.sec === 't' && CARDIO_BASE[ex.id]) sc.appendChild(h('p', 'c-ready g ex-coach', '<i></i><span>' + esc(cardioNote(ex.id)) + '</span>'));
   var pnx = canLog ? progressNote(it) : '';
   if (pnx) sc.appendChild(h('p', 'c-ready g ex-coach', '<i></i><span>' + esc(pnx) + '</span>'));
@@ -5017,7 +5026,7 @@ function scrEx(e) {
     if (bkg && WARM_LIFTS[ex.id] && warmupText(bkg)) sc.appendChild(h('p', 'c-ready g ex-coach', '<i></i><span>' + esc(warmupText(bkg)) + '</span>'));
     if (bkg) sc.appendChild(h('p', 'c-ready g ex-coach', '<i></i><span>' + esc(plateText(bkg)) + '</span>'));
   }
-  if (isNew(it) && canLog) sc.appendChild(h('p', 'c-fine ex-learn', 'Learn mode: light weight, 3 seconds on the way down, and focus on the steps below. The app adds weight once you\'ve done it twice.'));
+  if (isNew(it) && canLog) sc.appendChild(h('p', 'c-fine ex-learn', loggable(it) ? 'Learn mode: light weight, 3 seconds on the way down, and focus on the steps below. The app adds weight once you\'ve done it twice.' : 'Learn mode: take it easy and focus on the steps below. The app asks for more once you\'ve done it twice.'));
 
   // quiet links: swap and an outside video
   var xl = h('div', 'ex-links');
