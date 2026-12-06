@@ -1404,16 +1404,21 @@ html[data-theme="light"] .c-ws + .c-ws { border-color: rgba(20, 45, 32, .08); }
 .c-chip.ok { background: var(--ok-soft); color: var(--ok); }
 .c-chip.ok svg { color: var(--ok); }
 .c-opts { display: grid; gap: 8px; margin-top: 14px; }
-.c-opt { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .06); text-align: left; color: var(--text); }
-.c-opt:active { transform: scale(.985); background: rgba(255, 255, 255, .08); }
+.c-opt { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 10px 4px 4px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .06); }
+.c-opt-see { flex: 1; min-width: 0; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; text-align: left; color: var(--text); }
+.c-opt-see:active { background: rgba(255, 255, 255, .06); }
+.c-ot em { display: inline-flex; align-items: center; gap: 2px; margin-top: 3px; font: 600 13px var(--sans); font-style: normal; color: var(--gold2); }
+.c-ot em svg { width: 13px; height: 13px; }
+.c-opt-go { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 14px 0 11px; border-radius: 99px; background: var(--gold); color: var(--gold-ink); font: 700 14px var(--sans); }
+.c-opt-go svg { width: 14px; height: 14px; }
+.c-opt-go:active { transform: scale(.96); }
+html[data-theme="light"] .c-ot em { color: var(--gold); }
 .c-oi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(150, 132, 255, .14); color: #B4A8FF; }
 .c-oi svg { width: 21px; height: 21px; }
 .c-opt + .c-opt .c-oi { background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold2); }
 .c-ot { display: grid; gap: 2px; min-width: 0; }
 .c-ot b { font: 600 15.5px var(--sans); }
 .c-ot small { color: var(--muted); font-size: 13px; }
-.c-om { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 500 13.5px var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.c-om svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); }
 .c-hero .link-btn.c-arrow { gap: 4px; padding-right: 10px; }
 .c-arrow svg { width: 15px; height: 15px; opacity: .7; }
 .c-hero:not(.rest) .c-chips { margin-top: 12px; }
@@ -3726,10 +3731,16 @@ function scrToday() {
     list.forEach(function (x) { if (x) c.appendChild(h('span', 'c-chip' + (x[2] ? ' ' + x[2] : ''), x[0] + '<span>' + x[1] + '</span>')); });
     return c;
   }
-  // a tappable option inside a card: icon, title, line, time on the right
-  function optRow(icon, title, sub, time, fn) {
-    var b = h('button', 'c-opt', '<span class="c-oi">' + icon + '</span><span class="c-ot"><b>' + title + '</b><small>' + sub + '</small></span><span class="c-om">' + time + ICON.play + '</span>');
-    b.onclick = fn; return b;
+  // an optional session inside a card: tap the row to see its exercises, or Start to begin straight away
+  function optRow(icon, title, sub, day) {
+    var od = buildDay('gym', day), n = mainCount(od) || od.items.length;
+    var row = h('div', 'c-opt');
+    var see = h('button', 'c-opt-see', '<span class="c-oi">' + icon + '</span><span class="c-ot"><b>' + title + '</b><small>' + sub + ' · ' + estMin(od) + ' min</small><em>See the ' + n + ' exercises' + ICON.chev + '</em></span>');
+    see.onclick = function () { push({ name: 'day', mode: 'gym', day: day, wd: di }); };
+    var go = h('button', 'c-opt-go', ICON.play + '<span>Start</span>');
+    go.setAttribute('aria-label', 'Start ' + title);
+    go.onclick = function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: day, wd: di }); };
+    row.appendChild(see); row.appendChild(go); return row;
   }
   function arrowLink(text, fn) { var b = h('button', 'link-btn c-arrow', '<span>' + text + '</span>' + ICON.chev); b.onclick = fn; return b; }
   function hm(m) { return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
@@ -3754,8 +3765,8 @@ function scrToday() {
       });
       hb.appendChild(ws);
       var opts = h('div', 'c-opts');
-      opts.appendChild(optRow(CI.stretch, 'Light stretching', 'Loosen up for Monday', estMin(buildDay('gym', 10)) + ' min', function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 10, wd: di }); }));
-      opts.appendChild(optRow(CI.home, 'Home session', 'Optional skill work', estMin(buildDay('gym', 6)) + ' min', function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 6, wd: di }); }));
+      opts.appendChild(optRow(CI.stretch, 'Light stretching', 'Loosen up for Monday', 10));
+      opts.appendChild(optRow(CI.home, 'Home session', 'Optional skill work', 6));
       hb.appendChild(opts);
       hb.appendChild(arrowLink('See next week\'s targets', function () { setTab('progress'); }));
     } else if (tp.sick) {
