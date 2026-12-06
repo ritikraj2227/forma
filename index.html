@@ -1392,6 +1392,10 @@ html[data-theme="light"] .c-bg { opacity: .8; }
 .c-hbadge { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; color: #B4A8FF; background: rgba(150, 132, 255, .14); box-shadow: inset 0 0 0 1px rgba(150, 132, 255, .22); }
 .c-hbadge svg { width: 25px; height: 25px; }
 .c-hero.rest .c-eyebrow { padding-right: 60px; min-height: 22px; }
+/* rest cards: cartoon in the top band, left of the badge */
+.c-hero.rest:has(.hero-lot) { padding-top: 206px; }
+.c-hero.rest .c-fig.hero-lot { top: 12px; left: 12px; right: 76px; width: auto; height: 190px; }
+.c-hero.rest:has(.hero-lot) .c-eyebrow { padding-right: 0; }
 .c-hero.rest .c-htitle { padding-right: 34px; }
 .c-hero.rest { background: radial-gradient(90% 70% at 100% 0%, rgba(140, 120, 255, .16), transparent 60%), linear-gradient(160deg, #151A23, #0E1217); }
 .c-hero.rest.win, .c-hero.rest.pre { background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%), linear-gradient(160deg, #142019, #0F141A 55%, #0D1116); }
@@ -3819,9 +3823,11 @@ function scrToday() {
     if (!tp.pre) { sc.appendChild(h('p', 'c-fine', 'Your first workout appears here once the check is done.')); return s; }
   }
 
-  function restHero(eyebrow, title, sub, icon, tone) {
+  // fig: day focus for the moving cartoon at the top (none on sick days)
+  function restHero(eyebrow, title, sub, icon, tone, fig) {
     var rh = h('article', 'c-hero rest' + (tone ? ' ' + tone : ''));
     rh.innerHTML = '<span class="c-hbadge">' + (icon || CI.moon) + '</span><p class="c-eyebrow">' + eyebrow + '</p><h2 class="c-htitle">' + title + '</h2>' + (sub ? '<p class="c-hsub">' + sub + '</p>' : '');
+    if (fig) { var rf = heroFig(fig); rf.classList.add('c-fig'); rh.insertBefore(rf, rh.firstChild); }
     sc.appendChild(rh); return rh;
   }
   // small facts in a row: [icon, html, 'ok'?]
@@ -3845,7 +3851,7 @@ function scrToday() {
   function hm(m) { return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
   if (tp.pre) {
     var days = Math.round((tp.start - t) / 864e5), fp = PROG[tp.first];
-    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Rest up and get ready.', CI.flame);
+    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Rest up and get ready.', CI.flame, null, fp.f);
     pre.classList.add('pre');
     var pv = h('button', 'btn btn-primary btn-wide c-cta', 'See day one'); pv.onclick = function () { push({ name: 'day', mode: 'gym', day: tp.first, wd: wd(tp.start) }); };
     pre.appendChild(pv);
@@ -3856,7 +3862,7 @@ function scrToday() {
     if (tp.sunday) {
       var wt = weekTargets(mon), mins = 0;
       for (var wi = 0; wi < 7; wi++) { var wr = st.done[iso(addDays(mon, wi))]; if (wr && wr.min) mins += wr.min; }
-      hb = restHero('Sunday · Rest day', 'Recover and recharge', 'Muscles grow on rest days. Rest fully, or pick something light.');
+      hb = restHero('Sunday · Rest day', 'Recover and recharge', 'Muscles grow on rest days. Rest fully, or pick something light.', null, null, 'rest');
       hb.appendChild(h('p', 'c-hlabel', 'Your week'));
       var ws = h('div', 'c-wstats');
       [[cnt + '<small>/' + goal + '</small>', 'workouts', cnt >= goal], wt.n ? [wt.hit + '<small>/' + wt.n + '</small>', 'targets', wt.hit >= wt.n] : null, [mins >= 60 ? Math.floor(mins / 60) + '<small>h</small> ' + (mins % 60) + '<small>m</small>' : mins + '<small>m</small>', 'trained']].forEach(function (x) {
@@ -3872,13 +3878,13 @@ function scrToday() {
       hb = restHero(DAYS[di] + ' · Sick day', 'Full rest today', 'Rest is the best training today. It won\'t count against your week.', CI.drop, 'sick');
       var us = h('button', 'link-btn', 'I feel better, undo'); us.onclick = function () { delete st.sick[tk]; save(); render('swap'); }; hb.appendChild(us);
     } else if (tp.rest) {
-      hb = restHero(DAYS[di] + ' · Rest day', 'Taking it easy', 'You chose to rest. The rest of the week adjusts on its own.');
+      hb = restHero(DAYS[di] + ' · Rest day', 'Taking it easy', 'You chose to rest. The rest of the week adjusts on its own.', null, null, 'rest');
       var un = h('button', 'link-btn', 'Undo rest day'); un.onclick = function () { delete st.rest[tk]; save(); render('swap'); }; hb.appendChild(un);
     } else if (tp.weekDone) {
-      hb = restHero(DAYS[di] + ' · Week complete', 'All done this week', 'Every workout this week is finished. Enjoy a walk or rest.', CI.trophy, 'win');
+      hb = restHero(DAYS[di] + ' · Week complete', 'All done this week', 'Every workout this week is finished. Enjoy a walk or rest.', CI.trophy, 'win', 'rest');
       hb.appendChild(chips([[CI.check2, '<b>' + cnt + '</b> of ' + goal + ' workouts', 'ok']]));
     } else {
-      restHero(DAYS[di] + ' · Done', 'Done for today', 'Workout saved. See you tomorrow.', CI.check2, 'win');
+      restHero(DAYS[di] + ' · Done', 'Done for today', 'Workout saved. See you tomorrow.', CI.check2, 'win', 'rest');
     }
   } else {
     var d = buildDay('gym', tp.day), dn = doneCount(d), finished = !!tp.done;
