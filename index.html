@@ -1374,6 +1374,56 @@ html[data-theme="light"] .c-week .c-day.now.ok { box-shadow: inset 0 0 0 2px #12
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
 .c-bg svg { display: block; width: 100%; height: 100%; }
 html[data-theme="light"] .c-bg { opacity: .8; }
+
+/* Today card: badge, fact chips, options */
+.c-hbadge { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; color: #B4A8FF; background: rgba(150, 132, 255, .14); box-shadow: inset 0 0 0 1px rgba(150, 132, 255, .22); }
+.c-hbadge svg { width: 25px; height: 25px; }
+.c-hero.rest .c-eyebrow { padding-right: 60px; min-height: 22px; }
+.c-hero.rest .c-htitle { padding-right: 34px; }
+.c-hero.rest { background: radial-gradient(90% 70% at 100% 0%, rgba(140, 120, 255, .16), transparent 60%), linear-gradient(160deg, #151A23, #0E1217); }
+.c-hero.rest.win, .c-hero.rest.pre { background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%), linear-gradient(160deg, #142019, #0F141A 55%, #0D1116); }
+.c-hero.win .c-hbadge, .c-hero.pre .c-hbadge { color: var(--gold2); background: color-mix(in srgb, var(--gold) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent); }
+.c-hero.sick .c-hbadge { color: #7FC4FF; background: rgba(110, 180, 255, .13); box-shadow: inset 0 0 0 1px rgba(110, 180, 255, .24); }
+.c-hlabel { margin: 14px 0 0; color: var(--muted); font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.c-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.c-hlabel + .c-chips { margin-top: 2px; }
+.c-wstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-top: 8px; border-radius: 18px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .06); }
+.c-ws { display: grid; gap: 2px; padding: 12px 12px 11px; }
+.c-ws + .c-ws { border-left: 1px solid rgba(255, 255, 255, .07); }
+.c-ws b { font: 700 22px/1.1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-ws b small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 1px; }
+.c-ws span { color: var(--muted); font-size: 12.5px; }
+.c-ws.ok b { color: var(--ok); }
+html[data-theme="light"] .c-wstats { background: rgba(255, 255, 255, .7); border-color: rgba(20, 45, 32, .07); }
+html[data-theme="light"] .c-ws + .c-ws { border-color: rgba(20, 45, 32, .08); }
+.c-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 10px; border-radius: 99px; background: rgba(255, 255, 255, .06); color: var(--text); font: 500 13.5px var(--sans); font-variant-numeric: tabular-nums; }
+.c-chip svg { width: 15px; height: 15px; color: var(--muted); flex: none; }
+.c-chip b { font-weight: 700; }
+.c-chip.ok { background: var(--ok-soft); color: var(--ok); }
+.c-chip.ok svg { color: var(--ok); }
+.c-opts { display: grid; gap: 8px; margin-top: 14px; }
+.c-opt { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .06); text-align: left; color: var(--text); }
+.c-opt:active { transform: scale(.985); background: rgba(255, 255, 255, .08); }
+.c-oi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(150, 132, 255, .14); color: #B4A8FF; }
+.c-oi svg { width: 21px; height: 21px; }
+.c-opt + .c-opt .c-oi { background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold2); }
+.c-ot { display: grid; gap: 2px; min-width: 0; }
+.c-ot b { font: 600 15.5px var(--sans); }
+.c-ot small { color: var(--muted); font-size: 13px; }
+.c-om { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 500 13.5px var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-om svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); }
+.c-hero .link-btn.c-arrow { gap: 4px; padding-right: 10px; }
+.c-arrow svg { width: 15px; height: 15px; opacity: .7; }
+.c-hero:not(.rest) .c-chips { margin-top: 12px; }
+.c-hero.is-done .c-fig { opacity: .55; }
+html[data-theme="light"] .c-hero.rest { background: radial-gradient(90% 70% at 100% 0%, rgba(120, 100, 230, .16), transparent 62%), linear-gradient(155deg, #EEEAFB, #F8F6FE 60%, #FFFFFF); }
+html[data-theme="light"] .c-hero.rest.win, html[data-theme="light"] .c-hero.rest.pre { background: linear-gradient(155deg, #D3F0E1 0%, #EAF8F0 55%, #FFFFFF 100%); }
+html[data-theme="light"] .c-hbadge, html[data-theme="light"] .c-oi { color: #5B49D6; background: rgba(110, 90, 230, .12); box-shadow: none; }
+html[data-theme="light"] .c-hero.win .c-hbadge, html[data-theme="light"] .c-hero.pre .c-hbadge, html[data-theme="light"] .c-opt + .c-opt .c-oi { color: var(--gold); background: color-mix(in srgb, var(--gold) 13%, transparent); box-shadow: none; }
+html[data-theme="light"] .c-hero.sick .c-hbadge { color: #2A72C8; background: rgba(42, 114, 200, .12); }
+html[data-theme="light"] .c-chip { background: rgba(20, 45, 32, .06); }
+html[data-theme="light"] .c-chip.ok { background: var(--ok-soft); }
+html[data-theme="light"] .c-opt { background: rgba(255, 255, 255, .75); border-color: rgba(20, 45, 32, .07); box-shadow: 0 1px 2px rgba(30, 60, 45, .05); }
 </style></head><body><div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sp-ring" pathLength="2000" d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="sp-f"><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg><div class="sp-word">ASCEND</div><div class="sp-tag">Climb higher · every day</div></div><div id="app"></div><script src="three.min.js"></script><script>/* ---------- Figure engine: angle-based stick figure with IK pins ---------- */
 var RAD = Math.PI / 180;
 var LEN = { T: 28, UA: 14, FA: 13, TH: 18, SH: 18, NK: 4, HR: 5.5 };
@@ -3564,6 +3614,12 @@ var DC = ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6'];
 
 /* ---------- calm UI building blocks ---------- */
 var CI = {
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.5v3M14.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  stretch: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-4.5 6M12 14.5l4.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2L12 4.5l8 6.7M6.5 9.5V19.5h11V9.5M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="7" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="17" r="1.3" fill="currentColor"/></svg>',
+  target: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8v5a4 4 0 0 1-8 0zM8 6.5H5a3 3 0 0 0 3 4M16 6.5h3a3 3 0 0 1-3 4M12 13.5v3.5M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   walk: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M10.5 21l2-6-2.5-2.5 1-5 3.5 3 3 1M9 9.5l-2.5 3M12.5 15l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   stairs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20h5v-5h5v-5h5V5h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   timer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v3.5l2.2 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -3634,14 +3690,27 @@ function scrToday() {
     if (!tp.pre) { sc.appendChild(h('p', 'c-fine', 'Your first workout appears here once the check is done.')); return s; }
   }
 
-  function restHero(eyebrow, title, sub) {
-    var rh = h('article', 'c-hero rest');
-    rh.innerHTML = '<p class="c-eyebrow">' + eyebrow + '</p><h2 class="c-htitle">' + title + '</h2><p class="c-hsub">' + sub + '</p>';
+  function restHero(eyebrow, title, sub, icon, tone) {
+    var rh = h('article', 'c-hero rest' + (tone ? ' ' + tone : ''));
+    rh.innerHTML = '<span class="c-hbadge">' + (icon || CI.moon) + '</span><p class="c-eyebrow">' + eyebrow + '</p><h2 class="c-htitle">' + title + '</h2>' + (sub ? '<p class="c-hsub">' + sub + '</p>' : '');
     sc.appendChild(rh); return rh;
   }
+  // small facts in a row: [icon, html, 'ok'?]
+  function chips(list) {
+    var c = h('div', 'c-chips');
+    list.forEach(function (x) { if (x) c.appendChild(h('span', 'c-chip' + (x[2] ? ' ' + x[2] : ''), x[0] + '<span>' + x[1] + '</span>')); });
+    return c;
+  }
+  // a tappable option inside a card: icon, title, line, time on the right
+  function optRow(icon, title, sub, time, fn) {
+    var b = h('button', 'c-opt', '<span class="c-oi">' + icon + '</span><span class="c-ot"><b>' + title + '</b><small>' + sub + '</small></span><span class="c-om">' + time + ICON.play + '</span>');
+    b.onclick = fn; return b;
+  }
+  function arrowLink(text, fn) { var b = h('button', 'link-btn c-arrow', '<span>' + text + '</span>' + ICON.chev); b.onclick = fn; return b; }
+  function hm(m) { return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
   if (tp.pre) {
     var days = Math.round((tp.start - t) / 864e5), fp = PROG[tp.first];
-    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Rest up and get ready.');
+    var pre = restHero('Day one · ' + fmtDate(tp.start, { weekday: 'long', day: 'numeric', month: 'short' }), days === 1 ? 'Your plan starts tomorrow' : 'Your plan starts in ' + days + ' days', 'Day one is ' + esc(fp.f) + ': ' + esc(fp.sub.toLowerCase()) + '. Rest up and get ready.', CI.flame);
     pre.classList.add('pre');
     var pv = h('button', 'btn btn-primary btn-wide c-cta', 'See day one'); pv.onclick = function () { push({ name: 'day', mode: 'gym', day: tp.first, wd: wd(tp.start) }); };
     pre.appendChild(pv);
@@ -3650,41 +3719,49 @@ function scrToday() {
   if (tp.day < 0) {
     var hb;
     if (tp.sunday) {
-      var wt = weekTargets(mon);
-      hb = restHero('Sunday · Rest day', 'Recover and recharge', wt.n ? 'This week you reached ' + wt.hit + ' of ' + wt.n + ' targets. Rest well; a new week starts tomorrow.' : 'Muscles grow on rest days. A walk and some stretching is perfect.');
-      var arec = h('button', 'btn btn-ghost btn-wide', ICON.play + ' Light stretching · ' + estMin(buildDay('gym', 10)) + ' min');
-      arec.onclick = function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 10, wd: di }); };
-      hb.appendChild(arec);
-      var home = h('button', 'btn btn-ghost btn-wide', ICON.play + ' Optional home session · ' + estMin(buildDay('gym', 6)) + ' min');
-      home.onclick = function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 6, wd: di }); };
-      hb.appendChild(home);
-      var nxt = h('button', 'link-btn', 'See next week\'s targets'); nxt.onclick = function () { setTab('progress'); }; hb.appendChild(nxt);
+      var wt = weekTargets(mon), mins = 0;
+      for (var wi = 0; wi < 7; wi++) { var wr = st.done[iso(addDays(mon, wi))]; if (wr && wr.min) mins += wr.min; }
+      hb = restHero('Sunday · Rest day', 'Recover and recharge', 'Muscles grow on rest days. Rest fully, or pick something light.');
+      hb.appendChild(h('p', 'c-hlabel', 'Your week'));
+      var ws = h('div', 'c-wstats');
+      [[cnt + '<small>/' + goal + '</small>', 'workouts', cnt >= goal], wt.n ? [wt.hit + '<small>/' + wt.n + '</small>', 'targets', wt.hit >= wt.n] : null, [mins >= 60 ? Math.floor(mins / 60) + '<small>h</small> ' + (mins % 60) + '<small>m</small>' : mins + '<small>m</small>', 'trained']].forEach(function (x) {
+        if (x) ws.appendChild(h('div', 'c-ws' + (x[2] ? ' ok' : ''), '<b>' + x[0] + '</b><span>' + x[1] + '</span>'));
+      });
+      hb.appendChild(ws);
+      var opts = h('div', 'c-opts');
+      opts.appendChild(optRow(CI.stretch, 'Light stretching', 'Loosen up for Monday', estMin(buildDay('gym', 10)) + ' min', function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 10, wd: di }); }));
+      opts.appendChild(optRow(CI.home, 'Home session', 'Optional skill work', estMin(buildDay('gym', 6)) + ' min', function () { unlockAudio(); push({ name: 'play', mode: 'gym', day: 6, wd: di }); }));
+      hb.appendChild(opts);
+      hb.appendChild(arrowLink('See next week\'s targets', function () { setTab('progress'); }));
     } else if (tp.sick) {
-      hb = restHero(DAYS[di] + ' · Sick day', 'Full rest today', 'Rest is the best training today. It won\'t count against your week.');
+      hb = restHero(DAYS[di] + ' · Sick day', 'Full rest today', 'Rest is the best training today. It won\'t count against your week.', CI.drop, 'sick');
       var us = h('button', 'link-btn', 'I feel better, undo'); us.onclick = function () { delete st.sick[tk]; save(); render('swap'); }; hb.appendChild(us);
     } else if (tp.rest) {
       hb = restHero(DAYS[di] + ' · Rest day', 'Taking it easy', 'You chose to rest. The rest of the week adjusts on its own.');
       var un = h('button', 'link-btn', 'Undo rest day'); un.onclick = function () { delete st.rest[tk]; save(); render('swap'); }; hb.appendChild(un);
     } else if (tp.weekDone) {
-      restHero(DAYS[di] + ' · Week complete', 'All done this week', 'Every workout this week is finished. Enjoy a walk or rest.');
+      hb = restHero(DAYS[di] + ' · Week complete', 'All done this week', 'Every workout this week is finished. Enjoy a walk or rest.', CI.trophy, 'win');
+      hb.appendChild(chips([[CI.check2, '<b>' + cnt + '</b> of ' + goal + ' workouts', 'ok']]));
     } else {
-      restHero(DAYS[di] + ' · Done', 'Done for today', 'Workout saved. See you tomorrow.');
+      restHero(DAYS[di] + ' · Done', 'Done for today', 'Workout saved. See you tomorrow.', CI.check2, 'win');
     }
   } else {
     var d = buildDay('gym', tp.day), dn = doneCount(d), finished = !!tp.done;
-    var hero = h('article', 'c-hero');
+    var hero = h('article', 'c-hero' + (tp.done ? ' is-done' : ''));
     var lead = d.items.filter(function (it) { return it.sec === 'm' || it.sec === 'k'; })[0];
     if (lead) { var fig = heroFig(lead.ex); fig.classList.add('c-fig'); hero.appendChild(fig); }
     var eyebrow = tp.recover ? DAYS[di] + ' · Recovery day' : tp.sick ? DAYS[di] + ' · Sick day' : 'Week ' + (cy.week + 1) + ' · ' + (cy.cb && cy.cb.easy ? 'Easy week' : ph.name) + (d.mini ? ' · 20-min minimum' : d.short ? ' · Short version' : '');
     var note = '';
-    if (finished) { var tt = dayTargets(t, tp.day), th = tt.filter(function (x) { return x.hit; }).length; note = tt.length ? 'Done. You reached ' + th + ' of ' + tt.length + ' targets today.' : 'Done and saved. See you tomorrow.'; }
+    if (finished) { var tt = dayTargets(t, tp.day), th = tt.filter(function (x) { return x.hit; }).length, drec = st.done[tk] || {}; }
     else if (tp.sick) note = 'Easy walk and breathing only. Stop if you feel worse.';
     else if (afterCricket() && tp.day !== 8) note = 'You played cricket yesterday, so today is a little lighter.';
     else if (cy.cb) note = cy.cb.note;
     var body = h('div', 'c-hbody');
     body.innerHTML = '<p class="c-eyebrow">' + eyebrow + '</p><h2 class="c-htitle">' + esc(d.focus) + '</h2><p class="c-hsub">' + esc(d.sub) + '</p>' +
-      '<p class="c-meta">' + (mainCount(d) ? mainCount(d) + ' exercises · ' : '') + 'about ' + estMin(d) + ' min' + (dn && !finished ? ' · ' + dn + ' of ' + d.items.length + ' done' : '') + '</p>' +
       (note ? '<p class="c-note">' + esc(note) + '</p>' : '');
+    body.appendChild(finished
+      ? chips([[CI.check2, '<b>Done</b>' + (drec.min ? ' · ' + hm(drec.min) : ''), 'ok'], tt.length ? [CI.target, '<b>' + th + '</b> of ' + tt.length + ' targets', th === tt.length ? 'ok' : ''] : null])
+      : chips([mainCount(d) ? [CI.list, mainCount(d) + ' exercises'] : null, [CI.timer, 'about ' + estMin(d) + ' min'], dn ? [CI.check2, dn + ' of ' + d.items.length + ' done', 'ok'] : null]));
     if (!finished) {
       var cta = h('button', 'btn btn-primary btn-wide c-cta', dn ? ICON.play + ' Continue' : ICON.play + ' Start workout');
       cta.onclick = function () { if (dn) { unlockAudio(); push({ name: 'play', mode: 'gym', day: tp.day, wd: di }); } else startWorkout(tp.day, di); };
