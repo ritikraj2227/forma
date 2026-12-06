@@ -26,3 +26,4 @@ Played by `lottie.min.js` (lottie-web 5.12.2, SVG build, MIT license).
 | Flutter kicks | `fk.json` | Flutter Kicks | Blinix Solutions | https://lottiefiles.com/animations/flutter-kicks-yEimZJq9dF |
 | Cobra stretch | `cobra.json` | Cobras | Dinh Bui Xuan | https://lottiefiles.com/animations/cobras-w0bL4N81bN |
 | High knees | `hk.json` | High Knees Workout | Bashir Ahmad | https://lottiefiles.com/animations/high-knees-workout-Ym8kDozRNe |
+| Bench step-up | `stepup.json` | Step Up On Chair | Dinh Bui Xuan | https://lottiefiles.com/animations/step-up-on-chair-zcvfCJwhkF |

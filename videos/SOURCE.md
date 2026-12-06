@@ -29,6 +29,9 @@ Each clip was checked frame by frame, trimmed to the part that shows the exercis
 | Brisk walk | `brisk-walk.mp4` | https://www.pexels.com/video/29055706/ | keith byers | Pexels License |
 | Explosive push-up | `explosive-push-up.mp4` | https://www.pexels.com/video/7187085/ | RDNE Stock project | Pexels License |
 | Kettlebell swing | `kettlebell-swing.mp4` | https://mixkit.co/free-stock-video/man-exercising-with-a-kettlebell-4506/ | Mixkit | Mixkit Stock Video Free License (free, no credit needed) |
+| Arm circles (big) | `big-arm-circles.mp4` | https://mixkit.co/free-stock-video/a-young-woman-prepares-for-her-workout-session-warming-up-52113/ | Mixkit | Mixkit Stock Video Free License |
+| Treadmill walks | `treadmill-walk.mp4` | https://www.pexels.com/video/32115634/ | Gaurav Kumar | Pexels License |
+| Dead hang | `dead-hang.mp4` | https://www.pexels.com/video/4804756/ | Pexels contributor | Pexels License |
 | Overhead press | `barbell-overhead-press.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Front raise | `dumbbell-front-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Lateral raise | `dumbbell-lateral-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |

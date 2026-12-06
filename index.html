@@ -1837,7 +1837,7 @@ function m(a, b) { var o = {}; for (var k in a) o[k] = a[k]; for (var j in b) o[
 X('jj', { n: 'Jumping jacks', tg: 'Full body · heart rate', front: 1, T: 1.1, ax: 'hip', A: { a: 12, f: 12, l: 3, s: 3 }, B: { a: 160, f: 170, l: 18, s: 18, lift: 3 },
   how: ['Jump feet out wide as both arms sweep overhead.', 'Jump back to feet together, arms at your sides.', 'Stay light on the balls of your feet.'] });
 X('armc', { n: 'Arm circles', tg: 'Shoulders', front: 1, T: 1.1, ax: 'hip', A: { a: 80, f: 80 }, B: { a: 100, f: 104 },
-  how: ['Hold arms straight out at shoulder height.', 'Make small circles forward for half the time, then backward.', 'Keep shoulders down, away from your ears.'] });
+  how: ['Stand tall with your arms straight.', 'Swing both arms in big, slow circles: forward for half the time, then backward.', 'Keep your ribs down and your shoulders relaxed.'] });
 X('hk', { n: 'High knees', tg: 'Legs · heart rate', T: 0.62, ax: 'hip', A: { l: 95, s: 5, l2: 0, s2: 0, a: -35, f: 15, a2: 45, f2: 120 }, B: { l: 0, s: 0, l2: 95, s2: 5, a: 45, f: 120, a2: -35, f2: 15 },
   how: ['Run in place, driving each knee up to hip height.', 'Pump the opposite arm with each knee.', 'Land softly on the front of your foot.'] });
 X('bk', { n: 'Butt kicks', tg: 'Hamstrings · heart rate', T: 0.62, ax: 'hip', A: { l: -5, s: -160, l2: 0, s2: 0, a: 30, f: 100, a2: -20, f2: 20 }, B: { l: 0, s: 0, l2: -5, s2: -160, a: -20, f: 20, a2: 30, f2: 100 },
@@ -2637,11 +2637,11 @@ var PROG = [
     t: [F('twalk', 1, 600, 0, 's')],
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('pu', 1, 10, 0)],
     m: [{ p: ['bench', 'dbbench', 'ilbench'], l1: ['dbbench'], rx: 'main', rot: 'b' },
-        { p: ['ohp', 'sdbp', 'arnold'], l1: ['sdbp', 'arnold'], rx: 'acc', rot: 'b' },
-        { p: ['idbp', 'lowfly', 'cfly'], rx: 'acc' },
+        { p: ['ohp', 'sdbp'], l1: ['sdbp'], rx: 'acc', rot: 'b' },
+        { p: ['idbp', 'cfly'], rx: 'acc' },
         { p: ['lat', 'cablat'], rx: 'iso' },
         { p: ['pd', 'ohe', 'ocext'], rx: 'iso' }],
-    x: [{ p: ['plank', 'hollow'], rx: L4([2, 30, 45], [3, 40, 45], [3, 50, 45], [3, 60, 45]), t: 's' }],
+    x: [{ p: ['plank', 'fk'], rx: L4([2, 30, 45], [3, 40, 45], [3, 50, 45], [3, 60, 45]), t: 's' }],
     c: [F('cobra', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Pull', sub: 'Back · biceps · grip', k: ['pull'],
     t: [F('jog', 1, 600, 0, 's')],
@@ -2655,7 +2655,7 @@ var PROG = [
     c: [F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Legs', sub: 'Quads · hamstrings · glutes · core', k: ['squat'],
     t: [F('twalk', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('lswing', 1, 10, 0, 'e'), F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
+    w: [BREATH_IN, F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
     m: [{ p: ['bbsq', 'pbsq'], l1: ['gsq'], rx: 'main', rot: 'b' },
         { p: ['rdl', 'dbrdl'], l1: ['dbrdl'], rx: 'acc', rot: 'b' },
         { p: ['dblunge', 'wlunge'], rx: 'acc', t: 'e' },
@@ -2663,7 +2663,7 @@ var PROG = [
         { p: ['lcurl'], rx: 'iso' },
         { p: ['craise', 'calf'], rx: L4([2, 15, 45], [3, 15, 45], [4, 15, 45], [4, 20, 45]) }],
     x: [{ p: ['splank'], rx: L4([2, 20, 30], [2, 30, 30], [3, 40, 30], [3, 45, 30]), t: 's' },
-        { p: ['bdog', 'pallof'], rx: L4([2, 8, 30], [2, 10, 30], [3, 10, 30], [3, 12, 30]), t: 'e' }],
+        { p: ['bdog'], rx: L4([2, 8, 30], [2, 10, 30], [3, 10, 30], [3, 12, 30]), t: 'e' }],
     c: [F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Engine', sub: 'Stamina · heart & lungs · full body', k: ['core'],
     t: [{ p: ['stairint'], rx: [4, 60, 60], t: 's', fixed: 1, note: '1 min steep (12–15% incline), then 1 min easy at 5%' }],
@@ -2682,7 +2682,7 @@ var PROG = [
         { p: ['idbp', 'ilbench', 'dbbench'], rx: 'acc', rot: 'b' },
         { p: ['dbrow', 'scrow', 'bbrow'], rx: 'acc' },
         { p: ['pdip'], l1: ['bdip'], rx: L4([2, 8, 90], [3, 8, 90], [3, 10, 90], [4, 10, 90]) },
-        { p: ['arnold', 'sdbp', 'ohp'], rx: 'iso' },
+        { p: ['sdbp', 'ohp'], rx: 'iso' },
         { p: ['rdfly', 'fpull'], rx: 'iso' },
         { p: ['hcurl', 'icurl', 'cbcurl'], rx: 'iso', circ: 'B', note: 'Back to back with the next exercise' },
         { p: ['ocext', 'ohe', 'skull'], rx: 'iso', circ: 'B' }],
@@ -2690,8 +2690,8 @@ var PROG = [
     c: [F('child', 1, 45, 0, 's'), F('cobra', 1, 30, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Power + lower', sub: 'Jumps · deadlift · glutes · easy cardio', k: [], xName: 'Easy cardio',
     t: [F('jog', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('lswing', 1, 10, 0, 'e'), F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('sqj', 1, 5, 0)],
-    m: [{ p: ['bjump', 'sqj'], rx: L4([3, 3, 90], [4, 3, 90], [4, 4, 90], [5, 4, 90]), note: 'Full power, full rest' },
+    w: [BREATH_IN, F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('sqj', 1, 5, 0)],
+    m: [{ p: ['sqj'], rx: L4([3, 3, 90], [4, 3, 90], [4, 4, 90], [5, 4, 90]), note: 'Full power, full rest' },
         { p: ['kbs'], rx: L4([3, 12, 75], [3, 15, 75], [4, 15, 75], [4, 15, 60]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['hipt'], rx: 'acc' },
@@ -2704,8 +2704,8 @@ var PROG = [
     c: [F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
   { f: 'Full body', sub: 'Upper body + power, combined this week', k: [],
     t: [F('jog', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('lswing', 1, 10, 0, 'e'), F('sq', 1, 10, 0), F('pu', 1, 10, 0)],
-    m: [{ p: ['bjump', 'sqj'], rx: L4([3, 3, 90], [3, 3, 90], [4, 4, 90], [4, 4, 90]) },
+    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('pu', 1, 10, 0)],
+    m: [{ p: ['sqj'], rx: L4([3, 3, 90], [3, 3, 90], [4, 4, 90], [4, 4, 90]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['clpd', 'lpd'], rx: 'acc' },
         { p: ['idbp', 'dbbench', 'ilbench'], rx: 'acc' },
@@ -2718,7 +2718,7 @@ var PROG = [
     t: [F('bwalk', 1, 1200, 0, 's')],
     c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] },
   { f: 'Cricket warm-up', sub: 'Before a match · loosen up, then a few sprints', k: [], extra: 1,
-    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('lswing', 1, 10, 0, 'e'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] },
+    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('wgs', 1, 4, 0, 'e'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] },
   { f: 'Active recovery', sub: 'Sunday · easy walk, then 10 min of mobility', k: [], extra: 1,
     t: [F('bwalk', 1, 1800, 0, 's')],
     c: [F('cat', 1, 8, 0), F('wgs', 1, 4, 0, 'e'), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
@@ -3288,14 +3288,16 @@ function vidDel(id) {
 }
 try { localStorage.removeItem('forma.pack'); } catch (e) {}
 /* ---- demo videos: each one was checked frame by frame and shows exactly this exercise; every other exercise uses the 3D figure ---- */
-var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl', gb: 'band-glute-bridge', bbsq: 'barbell-back-squat', pbsq: 'barbell-back-squat', bench: 'barbell-bench-press', bbrow: 'barbell-bent-over-row', bbcurl: 'barbell-bicep-curl', dl: 'barbell-deadlift', hipt: 'barbell-hip-thrust', ilbench: 'barbell-incline-bench-press', skull: 'barbell-lying-tricep-extension', rdl: 'barbell-romanian-deadlift', bdip: 'bench-dip', bss: 'bulgarian-split-squat', cbcurl: 'cable-bicep-curl', cablat: 'cable-leaning-lateral-raise', rdfly: 'cable-one-arm-reverse-fly', clpd: 'cable-parallel-grip-pulldown', lpd: 'cable-pulldown', ocext: 'cable-seated-overhead-tricep-extension', scrow: 'cable-seated-row', fpull: 'cable-standing-face-pull', pd: 'cable-tricep-pushdown', calf: 'calf-raise', craise: 'calf-raise', cat: 'cat-cow-stretch', pdip: 'chest-dip', child: 'child-s-pose-back-stretch', hcurl: 'seated-hammer-curl', dbug: 'dead-bug', decpu: 'decline-push-up', dd: 'downward-facing-dog', cfly: 'dumbbell-bench-fly', dbrow: 'dumbbell-bench-one-arm-row', dbbench: 'dumbbell-bench-press', idbp: 'dumbbell-incline-bench-press', dbrdl: 'dumbbell-romanian-deadlift', sdbp: 'dumbbell-seated-shoulders-press', ohe: 'dumbbell-standing-tricep-extension', hipflex: 'hip-flexor-stretch', icurl: 'incline-bicep-curl', inpu: 'incline-push-up', irow: 'inverted-row', jj: 'jumping-jack', lcurl: 'lever-lying-leg-curl', pike: 'pike-push-up', pu: 'regular-push-up', pullup: 'regular-pull-up', sbend: 'side-tilt', lpress: 'sled-leg-press', ssq: 'split-squat', quad: 'standing-quadricep-stretch', crunch: 'crunch', burpee: 'burpee', bk: 'butt-kicks', bsq: 'dumbbell-squat', tpu: 'regular-push-up', mc: 'mountain-climbers', bc: 'bicycle-crunch', hkr: 'hanging-knee-raise', hipc: 'hip-circles', ohp: 'barbell-overhead-press', frr: 'dumbbell-front-raise', lat: 'dumbbell-lateral-raise', rlunge: 'reverse-lunge', hamstr: 'seated-hamstring-stretch', latpd: 'assisted-pull-up', gsq: 'goblet-squat', run: 'treadmill-running', row: 'rowing-machine', bike: 'exercise-bike', slgb: 'single-leg-glute-bridge', sup: 'superman', vup: 'v-up', bwalk: 'brisk-walk', cpu: 'explosive-push-up', kbs: 'kettlebell-swing' };
+var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl', gb: 'band-glute-bridge', bbsq: 'barbell-back-squat', pbsq: 'barbell-back-squat', bench: 'barbell-bench-press', bbrow: 'barbell-bent-over-row', bbcurl: 'barbell-bicep-curl', dl: 'barbell-deadlift', hipt: 'barbell-hip-thrust', ilbench: 'barbell-incline-bench-press', skull: 'barbell-lying-tricep-extension', rdl: 'barbell-romanian-deadlift', bdip: 'bench-dip', bss: 'bulgarian-split-squat', cbcurl: 'cable-bicep-curl', cablat: 'cable-leaning-lateral-raise', rdfly: 'cable-one-arm-reverse-fly', clpd: 'cable-parallel-grip-pulldown', lpd: 'cable-pulldown', ocext: 'cable-seated-overhead-tricep-extension', scrow: 'cable-seated-row', fpull: 'cable-standing-face-pull', pd: 'cable-tricep-pushdown', calf: 'calf-raise', craise: 'calf-raise', cat: 'cat-cow-stretch', pdip: 'chest-dip', child: 'child-s-pose-back-stretch', hcurl: 'seated-hammer-curl', dbug: 'dead-bug', decpu: 'decline-push-up', dd: 'downward-facing-dog', cfly: 'dumbbell-bench-fly', dbrow: 'dumbbell-bench-one-arm-row', dbbench: 'dumbbell-bench-press', idbp: 'dumbbell-incline-bench-press', dbrdl: 'dumbbell-romanian-deadlift', sdbp: 'dumbbell-seated-shoulders-press', ohe: 'dumbbell-standing-tricep-extension', hipflex: 'hip-flexor-stretch', icurl: 'incline-bicep-curl', inpu: 'incline-push-up', irow: 'inverted-row', jj: 'jumping-jack', lcurl: 'lever-lying-leg-curl', pike: 'pike-push-up', pu: 'regular-push-up', pullup: 'regular-pull-up', sbend: 'side-tilt', lpress: 'sled-leg-press', ssq: 'split-squat', quad: 'standing-quadricep-stretch', crunch: 'crunch', burpee: 'burpee', bk: 'butt-kicks', bsq: 'dumbbell-squat', tpu: 'regular-push-up', mc: 'mountain-climbers', bc: 'bicycle-crunch', hkr: 'hanging-knee-raise', hipc: 'hip-circles', ohp: 'barbell-overhead-press', frr: 'dumbbell-front-raise', lat: 'dumbbell-lateral-raise', rlunge: 'reverse-lunge', hamstr: 'seated-hamstring-stretch', latpd: 'assisted-pull-up', gsq: 'goblet-squat', run: 'treadmill-running', row: 'rowing-machine', bike: 'exercise-bike', slgb: 'single-leg-glute-bridge', sup: 'superman', vup: 'v-up', bwalk: 'brisk-walk', cpu: 'explosive-push-up', kbs: 'kettlebell-swing',
+  armc: 'big-arm-circles', trow: 'inverted-row', walk: 'treadmill-walk', twalk: 'treadmill-walk', stairint: 'treadmill-walk', hang: 'dead-hang', jog: 'treadmill-running', zone2: 'treadmill-running', dblunge: 'reverse-lunge' };
 // clips whose licence (CC BY-SA 4.0) asks for a visible credit
 var VCRED = { 'barbell-overhead-press': 1, 'dumbbell-front-raise': 1, 'dumbbell-lateral-raise': 1 };
-var VID_VER = 5;
+var VID_VER = 7;
 function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/' + VIDS[ex.id] : null; }
 // animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
-var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1 };
-function lotOf(ex) { return ex && ex.kind !== 'breath' && !VIDS[ex.id] && LOTS[ex.id] ? 'anim/' + ex.id : null; }
+var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1, stepup: 1, wlunge: 'lunge' };
+// a text value shows another exercise's animation (same movement)
+function lotOf(ex) { var v = ex && ex.kind !== 'breath' && !VIDS[ex.id] && LOTS[ex.id]; return v ? 'anim/' + (typeof v === 'string' ? v : ex.id) : null; }
 var lotLib = null, lots = [];
 function loadLottie() {
   if (window.lottie) return Promise.resolve(window.lottie);
@@ -3303,12 +3305,12 @@ function loadLottie() {
 }
 // stop animations whose screen has closed
 function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; try { a.destroy(); } catch (e) {} return false; }); }
-// quietly save every demo video once, so workouts play offline (about 34 MB)
+// quietly save every demo video once, so workouts play offline (about 39 MB)
 function cacheVids() {
   if (location.protocol === 'file:' || !navigator.onLine || !('serviceWorker' in navigator) || !window.fetch) return;
   try { if (+localStorage.getItem('ascend.vids') === VID_VER) return; } catch (e) { return; }
   var list = [], seen = {}; for (var k in VIDS) if (!seen[VIDS[k]]) { seen[VIDS[k]] = 1; list.push('videos/' + VIDS[k] + '.mp4', 'videos/' + VIDS[k] + '.jpg'); }
-  list.push('lottie.min.js'); for (var lk in LOTS) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
+  list.push('lottie.min.js'); for (var lk in LOTS) if (LOTS[lk] === 1) list.push('anim/' + lk + '.json', 'anim/' + lk + '.jpg');
   var i = 0, ok = 0;
   (function next() {
     if (i >= list.length) { if (ok === list.length) try { localStorage.setItem('ascend.vids', String(VID_VER)); } catch (e) {} return; }
