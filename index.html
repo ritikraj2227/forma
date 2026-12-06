@@ -3305,7 +3305,7 @@ function loadLottie() {
 }
 // stop animations whose screen has closed
 function lotSweep() { lots = lots.filter(function (a) { if (a.box.isConnected) return true; try { a.destroy(); } catch (e) {} return false; }); }
-// quietly save every demo video once, so workouts play offline (about 39 MB)
+// quietly save every demo video once, so workouts play offline (about 36 MB)
 function cacheVids() {
   if (location.protocol === 'file:' || !navigator.onLine || !('serviceWorker' in navigator) || !window.fetch) return;
   try { if (+localStorage.getItem('ascend.vids') === VID_VER) return; } catch (e) { return; }
