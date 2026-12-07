@@ -308,6 +308,9 @@ svg { width: 20px; height: 20px; flex: none; }
 .pl-phase { font: 800 15px var(--display); text-transform: uppercase; letter-spacing: .16em; color: var(--phase); }
 .pl-info h1 { font: 800 32px/1 var(--display); text-transform: uppercase; }
 .pl-rx { color: var(--muted); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pl-water { display: flex; width: fit-content; max-width: 100%; justify-self: center; align-self: center; text-align: left; align-items: center; gap: 8px; margin: 10px auto 0; padding: 8px 14px 8px 10px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #8FD0FF; background: rgba(110, 180, 255, .13); }
+.pl-water svg { width: 18px; height: 18px; flex: none; }
+html[data-theme="light"] .pl-water { color: #2A72C8; background: rgba(42, 114, 200, .1); }
 .pl-dial { position: relative; width: min(54vw, 210px); aspect-ratio: 1; margin: 0 auto; }
 .pl-dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .pd-track { fill: none; stroke: var(--line); stroke-width: 6; }
@@ -2898,7 +2901,8 @@ function presc(it) {
 }
 function estMin(d) {
   var s = 0;
-  d.items.forEach(function (it) {
+  d.items.forEach(function (it, n) {
+    s += secBreak(it, d.items[n + 1]);
     var per = it.type === 's' ? it.amt : it.type === 'b' ? it.amt * it.ex.pat.reduce(function (a, b) { return a + b; }, 0) : it.amt * (it.type === 'e' ? 2 : 1) * 3 + (WEIGHTED[it.ex.id] ? 15 : 0);
     s += it.sets * per + Math.max(0, it.sets - 1) * it.rest + (workSec(it) ? (WEIGHTED[it.ex.id] ? 75 : 40) : 10);
   });
@@ -5117,6 +5121,8 @@ function talkPills(on) {
 var player = null;
 var PH = { ready: { t: 'Get ready', c: 'ready' }, work: { t: 'Work', c: 'work' }, rest: { t: 'Rest', c: 'rest' } };
 function cycleSec(ex) { return ex.pat.reduce(function (a, b) { return a + b; }, 0); }
+// a proper break when moving to a new part of the workout: 90 s after the treadmill (step off, drink water), 60 s otherwise
+function secBreak(it, nx) { return !nx || nx.sec === it.sec ? 0 : it.sec === 't' ? 90 : 60; }
 function buildSteps(d) {
   var p = progOf(d.mode, d.day), steps = [], todo = [], items = d.items, i = 0;
   while (i < items.length) {
@@ -5137,8 +5143,8 @@ function buildSteps(d) {
     steps.push({ kind: 'work', i: x.i, s: x.s, dur: dur });
     var nx = todo[n + 1];
     if (nx) {
-      var same = nx.i === x.i, rest = x.circ || same ? (it.rest || 15) : (workSec(it) ? Math.max(it.rest || 0, 45) : 15);
-      steps.push({ kind: 'rest', i: nx.i, s: nx.s, from: x.i, dur: rest, same: same });
+      var same = nx.i === x.i, rest = x.circ || same ? (it.rest || 15) : (workSec(it) ? Math.max(it.rest || 0, 45) : 15), brk = secBreak(it, items[nx.i]);
+      steps.push({ kind: 'rest', i: nx.i, s: nx.s, from: x.i, dur: Math.max(rest, brk), same: same, brk: brk ? it.sec : '' });
     }
   });
   return steps;
@@ -5243,7 +5249,7 @@ function scrPlay(e) {
     where.innerHTML = '<b>' + (d.names[it.sec] || SEC_NAMES[it.sec]) + '</b><span>' + (spp.n > 1 ? 'Exercise ' + spp.i + ' of ' + spp.n : '') + '</span>';
     bar.firstChild.style.width = (setsDone() / totalSets * 100) + '%';
     var repsStep = k === 'work' && !st.dur, target = it.type === 's' ? fmtSec(it.amt) : it.type === 'b' ? presc(it) : it.amt + ' reps' + (it.type === 'e' ? ' each side' : '');
-    var phase = k === 'ready' ? 'Get ready' : k === 'rest' ? (st.same ? 'Rest' : 'Rest · next exercise') : repsStep ? (it.sets > 1 ? 'Set ' + (st.s + 1) + ' of ' + it.sets : 'Your turn') : (it.type === 'b' ? 'Breathe' : 'Go');
+    var phase = k === 'ready' ? 'Get ready' : k === 'rest' ? (st.brk ? 'Break · next: ' + (d.names[it.sec] || SEC_NAMES[it.sec]) : st.same ? 'Rest' : 'Rest · next exercise') : repsStep ? (it.sets > 1 ? 'Set ' + (st.s + 1) + ' of ' + it.sets : 'Your turn') : (it.type === 'b' ? 'Breathe' : 'Go');
     var nextKg = k === 'rest' && WEIGHTED[ex.id] && loggable(it) ? setGuess(it, e.mode, e.day, st.s).kg : 0;
     var rx = k === 'rest' ? 'Up next: ' + (it.sets > 1 ? 'set ' + (st.s + 1) + ' of ' + it.sets + ' · ' : '') + target + (nextKg ? ' · ' + nextKg + ' kg' : '') : repsStep ? 'Target: ' + target : target + (it.sets > 1 ? ' · set ' + (st.s + 1) + ' of ' + it.sets : '');
     var learn = k !== 'rest' && isNew(it);
@@ -5251,6 +5257,8 @@ function scrPlay(e) {
     var nxt = null; for (var q = idx + 1; q < steps.length; q++) if (steps[q].i !== st.i) { nxt = stepEx(steps[q]).ex; break; }
     info.innerHTML = '<p class="pl-phase">' + phase + '</p><h1>' + esc(ex.n) + '</h1><p class="pl-rx">' + esc(rx) + '</p>' + (it.note && k !== 'rest' ? '<p class="pl-note">' + esc(it.note) + '</p>' : '') + (cue ? '<p class="pl-cue">' + esc(cue) + '</p>' : '') + (repsStep && nxt && !learn ? '<p class="pl-next">Up next: ' + esc(nxt.n) + '</p>' : '');
     s.classList.toggle('reps-step', repsStep);
+    // rests of 30 s or more: a reminder to drink
+    if (k === 'rest' && st.dur >= 30) info.appendChild(h('p', 'pl-water', CI.drop + '<span>' + (st.brk === 't' ? 'Step off and have a few sips of water.' : st.brk ? 'Have a few sips of water.' : 'Take a sip of water.') + '</span>'));
     if (learn) info.appendChild(h('div', 'pl-learn', '<b>New for you · ' + (it.type === 's' ? 'focus on good form' : 'go slow, 3 s down, keep it light') + '</b>' + (ex.how || []).slice(0, curLogNeeded(it) || timedAdj(it) ? 1 : 2).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')));
     curLog = null; curCardio = null; curTalk = null;
     // treadmill: speed and incline targets, then a talk test
@@ -5320,6 +5328,7 @@ function scrPlay(e) {
     // voice
     if (k === 'ready') say((st.s === 0 ? ex.n + '. ' : 'Set ' + (st.s + 1) + '. ') + spokenPresc(it) + '. Get ready.');
     else if (k === 'work') { if (it.type === 's' || it.type === 'b') { tone(1040, .45, .35); if (it.type === 's') say('Go'); } }
+    else if (st.brk) say('Good work. Take a break and have some water. Next up, ' + ex.n + '.');
     else if (it.type === 's' || it.type === 'b') say('Rest. ' + (st.same ? 'Next, set ' + (st.s + 1) : 'Next up, ' + ex.n));
     tick();
   }
