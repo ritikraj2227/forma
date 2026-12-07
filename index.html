@@ -1861,17 +1861,17 @@ function m(a, b) { var o = {}; for (var k in a) o[k] = a[k]; for (var j in b) o[
 X('jj', { n: 'Jumping jacks', tg: 'Full body · heart rate', front: 1, T: 1.1, ax: 'hip', A: { a: 12, f: 12, l: 3, s: 3 }, B: { a: 160, f: 170, l: 18, s: 18, lift: 3 },
   how: ['Jump feet out wide as both arms sweep overhead.', 'Jump back to feet together, arms at your sides.', 'Stay light on the balls of your feet.'] });
 X('armc', { n: 'Arm circles', tg: 'Shoulders', front: 1, T: 1.1, ax: 'hip', A: { a: 80, f: 80 }, B: { a: 100, f: 104 },
-  how: ['Stand tall with your arms straight.', 'Swing both arms in big, slow circles: forward for half the time, then backward.', 'Keep your ribs down and your shoulders relaxed.'] });
+  how: ['Stand tall with your arms straight.', 'Make big, slow arm circles. Switch direction halfway.', 'Relax your shoulders. Don\'t arch your back.'] });
 X('hk', { n: 'High knees', tg: 'Legs · heart rate', T: 0.62, ax: 'hip', A: { l: 95, s: 5, l2: 0, s2: 0, a: -35, f: 15, a2: 45, f2: 120 }, B: { l: 0, s: 0, l2: 95, s2: 5, a: 45, f: 120, a2: -35, f2: 15 },
   how: ['Run in place, driving each knee up to hip height.', 'Pump the opposite arm with each knee.', 'Land softly on the front of your foot.'] });
 X('bk', { n: 'Butt kicks', tg: 'Hamstrings · heart rate', T: 0.62, ax: 'hip', A: { l: -5, s: -160, l2: 0, s2: 0, a: 30, f: 100, a2: -20, f2: 20 }, B: { l: 0, s: 0, l2: -5, s2: -160, a: -20, f: 20, a2: 30, f2: 100 },
   how: ['Jog in place and kick each heel up toward your glutes.', 'Keep your knees pointing down.', 'Move your arms as if running.'] });
 X('lswing', { n: 'Leg swings', tg: 'Hips · hamstrings', T: 1.5, ax: 'an2', ay: 'an2', A: { l: 55, s: 55, l2: 0, s2: 0, a: 70, f: 80 }, B: { l: -35, s: -35, l2: 0, s2: 0, a: 70, f: 80 },
-  how: ['Hold a wall or chair for balance.', 'Swing one straight leg forward and back, letting the range grow.', 'Do all reps, then switch legs.'] });
+  how: ['Hold a wall or chair for balance.', 'Swing one straight leg forward and back. Go a bit higher each time.', 'Do all reps, then switch legs.'] });
 X('hipc', { n: 'Hip circles', tg: 'Hips · lower back', front: 1, T: 1.8, ax: 'hip', A: { t: 172, a: 40, f: -50 }, B: { t: 188, a: 40, f: -50 },
   how: ['Stand with hands on hips, feet hip-width apart.', 'Draw big slow circles with your hips.', 'Half the reps clockwise, half anticlockwise.'] });
 X('sbend', { n: 'Standing side bend', tg: 'Obliques · lats', front: 1, T: 2.2, ax: 'hip', A: { a: 170, f: 178, a2: 12, f2: 12 }, B: { t: 198, a: 172, f: 192, a2: 18, f2: 12 },
-  how: ['Raise one arm overhead.', 'Lean slowly to the opposite side and feel the stretch along your ribs.', 'Return to upright and switch sides.'] });
+  how: ['Raise one arm overhead.', 'Lean slowly to the other side until you feel a stretch.', 'Return to upright and switch sides.'] });
 X('inch', { n: 'Inchworm', tg: 'Hamstrings · core · shoulders', T: 3.2, ax: 'an', A: { t: 72 }, B: { t: 115, l: -65, s: -65 },
   how: ['Fold forward and place your hands on the floor.', 'Walk your hands out to a high plank.', 'Walk hands back to your feet and stand up.'] });
 X('wgs', { n: "World's greatest stretch", tg: 'Hips · spine · hamstrings', T: 2.8, A: { t: 135, l: 60, s: -5, l2: -45, s2: -45, a: 5, f: 5, a2: 5, f2: 5 }, B: { t: 135, l: 60, s: -5, l2: -45, s2: -45, a: 178, f: 182, a2: 5, f2: 5 },
@@ -1881,7 +1881,7 @@ X('cat', { n: 'Cat–cow', tg: 'Spine mobility', T: 3, ax: 'kn', ay: 'kn', pin: 
 
 /* Breathing */
 X('box', { n: 'Box breathing', tg: 'Focus · calm', kind: 'breath', pat: [4, 4, 4, 4],
-  how: ['Breathe in through your nose for 4.', 'Hold for 4, breathe out slowly for 4, hold for 4.', 'One round = one full box.'] });
+  how: ['Breathe in through your nose for 4.', 'Hold for 4, breathe out slowly for 4, hold for 4.', 'That\'s one round.'] });
 X('dia', { n: 'Belly breathing', tg: 'Lung capacity · stamina', kind: 'breath', pat: [4, 0, 6, 0],
   how: ['One hand on your chest, one on your belly.', 'Breathe in for 4 so only the belly hand rises.', 'Breathe out for 6 through pursed lips.'] });
 X('b478', { n: '4-7-8 breathing', tg: 'Recovery · heart rate down', kind: 'breath', pat: [4, 7, 8, 0],
@@ -1890,7 +1890,7 @@ X('b478', { n: '4-7-8 breathing', tg: 'Recovery · heart rate down', kind: 'brea
 /* Home — push */
 var PUA = { t: 115, l: -65, s: -65 }, PUB = { t: 101, l: -79, s: -79 };
 X('pu', { n: 'Push-up', tg: 'Chest · triceps · shoulders', T: 2.2, pin: ['wr', 'wr2'], A: PUA, B: PUB,
-  how: ['Hands just wider than shoulders, body in one straight line.', 'Lower your chest until it nearly touches the floor.', 'Push back up. Drop to your knees if form breaks.', 'For more muscle, take 3 seconds on the way down.'] });
+  how: ['Hands just wider than shoulders, body in one straight line.', 'Lower your chest until it nearly touches the floor.', 'Push back up. If it gets sloppy, drop to your knees.', 'For more muscle, take 3 seconds on the way down.'] });
 X('wpu', { n: 'Wide push-up', tg: 'Outer chest', T: 2.2, pin: ['wr', 'wr2'], A: PUA, B: PUB,
   how: ['Place hands about 1.5× shoulder width.', 'Lower slowly with elbows pointing out at about 60°.', 'Press up, squeezing your chest.'] });
 X('dpu', { n: 'Close-grip push-up', tg: 'Triceps · inner chest', T: 2.2, pin: ['wr', 'wr2'], A: PUA, B: PUB,
@@ -1902,7 +1902,7 @@ X('decpu', { n: 'Decline push-up', tg: 'Upper chest · shoulders', T: 2.2, ay: '
 X('dip', { n: 'Chair dips', tg: 'Triceps', T: 2.2, pin: ['wr', 'wr2', 'an', 'an2'], props: ['chairW'], A: { t: 180, a: -15, f: -15, l: 75, s: 10 }, B: { t: 180, a: -15, f: -15, l: 75, s: 10, dy: 9 },
   how: ['Hands on the edge of a sturdy chair behind you, fingers forward.', 'Bend your elbows straight back to lower your hips.', 'Press up until arms are straight.', 'Only go down until your upper arms are level with the floor. Stop if your shoulders hurt.'] });
 X('plank', { n: 'Forearm plank', tg: 'Core', T: 3, A: { t: 103, l: -77, s: -77, f: 90 }, B: { t: 104, l: -76, s: -76, f: 90, hd: -4 },
-  how: ['Elbows under shoulders, forearms on the floor.', 'Squeeze glutes and brace your stomach.', 'Hold a straight line from head to heels.'] });
+  how: ['Elbows under shoulders, forearms on the floor.', 'Squeeze your glutes and tighten your stomach.', 'Hold a straight line from head to heels.'] });
 X('sht', { n: 'Plank shoulder taps', tg: 'Core · shoulders', T: 1.4, pin: ['wr2'], A: PUA, B: m(PUA, { a: 110, f: -100 }),
   how: ['Start in a high plank, feet a little wide.', 'Tap one hand to the opposite shoulder.', 'Alternate sides without rocking your hips.'] });
 X('pike', { n: 'Pike push-up', tg: 'Shoulders · triceps', T: 2.2, pin: ['wr', 'wr2'], ps: { arm: -1 }, A: { t: 55, l: -30, s: -30, a: 56, f: 56 }, B: { t: 38, l: -30, s: -30, a: 56, f: 56 },
@@ -1910,7 +1910,7 @@ X('pike', { n: 'Pike push-up', tg: 'Shoulders · triceps', T: 2.2, pin: ['wr', '
 
 /* Home — pull */
 X('trow', { n: 'Table row', tg: 'Back · biceps', T: 2.2, pin: ['wr', 'wr2'], ps: { arm: -1 }, props: ['table'], A: { t: 105, l: -75, s: -75, a: 180, f: 180 }, B: { t: 122, l: -58, s: -58, a: 180, f: 180 },
-  how: ['Lie under a sturdy table and grip the edge.', 'Keep your body straight, heels on the floor.', 'Pull your chest up to the table, then lower slowly.', 'Try an underhand grip on some sets to hit your biceps harder.'] });
+  how: ['Lie under a sturdy table and grip the edge.', 'Keep your body straight, heels on the floor.', 'Pull your chest up to the table, then lower slowly.', 'For more biceps, try palms facing you on some sets.'] });
 X('sup', { n: 'Superman', tg: 'Lower back · glutes', T: 2.2, ax: 'hip', ay: 'hip', gy: 4.5, A: m(PRN, { a: 90, f: 90 }), B: { t: 102, hd: 12, l: -102, s: -102, a: 108, f: 110 },
   how: ['Lie face down, arms stretched forward.', 'Lift arms, chest and legs off the floor together.', 'Hold for 2 seconds and lower slowly.'] });
 X('ytr', { n: 'Prone Y raise', tg: 'Upper back · rear shoulders', T: 2.2, ax: 'hip', ay: 'hip', gy: 4.5, A: m(PRN, { a: 90, f: 90 }), B: m(PRN, { t: 97, hd: 12, a: 118, f: 120 }),
@@ -1920,9 +1920,9 @@ X('bdog', { n: 'Bird dog', tg: 'Core · lower back', T: 2.4, ax: 'hip', ay: 'low
 
 /* Home — legs */
 X('sq', { n: 'Bodyweight squat', tg: 'Quads · glutes', T: 2.2, A: { a: 90, f: 90 }, B: { t: 145, l: 85, s: -25, a: 90, f: 90 },
-  how: ['Feet shoulder-width apart, toes slightly out.', 'Sit your hips back and down until thighs are parallel.', 'Drive through your heels to stand.'] });
+  how: ['Feet shoulder-width apart, toes slightly out.', 'Sit back and down until your thighs are level with the floor.', 'Drive through your heels to stand.'] });
 X('sqj', { n: 'Jump squat', tg: 'Legs · power · stamina', T: 1.4, A: { t: 145, l: 85, s: -25, a: -20, f: -20 }, B: { a: 150, f: 160, lift: 9 },
-  how: ['Squat down to parallel.', 'Explode up into a jump, arms swinging up.', 'Land softly and go straight into the next squat.'] });
+  how: ['Squat until your thighs are level with the floor.', 'Jump up hard, swinging your arms up.', 'Land softly and go straight into the next squat.'] });
 X('lunge', { n: 'Forward lunge', tg: 'Quads · glutes', T: 2.4, A: {}, B: { t: 178, l: 80, s: -2, l2: -15, s2: -90 },
   how: ['Step forward with one leg.', 'Lower until your back knee nearly touches the floor.', 'Push back to standing. Alternate legs.'] });
 X('rlunge', { n: 'Reverse lunge', tg: 'Glutes · quads', T: 2.4, A: {}, B: { t: 178, l: 80, s: -2, l2: -15, s2: -90 },
@@ -1940,27 +1940,27 @@ X('mc', { n: 'Mountain climbers', tg: 'Core · stamina', T: 0.7, ax: 'wr', ay: '
 X('burpee', { n: 'Burpee', tg: 'Full body · stamina', T: 2, ax: 'hip', ay: 'low', A: { a: 165, f: 172, lift: 4 }, B: { t: 115, l: -65, s: -65 },
   how: ['Squat and put your hands on the floor.', 'Jump feet back to a plank, then jump them back in.', 'Stand and jump with arms overhead.'] });
 X('sb', { n: 'Shadow boxing', tg: 'Shoulders · stamina', T: 0.55, ax: 'hip', A: { t: 178, l: 15, s: 5, l2: -15, s2: -5, a: 40, f: 165, a2: 30, f2: 170 }, B: { t: 176, l: 15, s: 5, l2: -15, s2: -5, a: 92, f: 92, a2: 30, f2: 170 },
-  how: ['Stand in a staggered stance, hands up guarding your face.', 'Throw fast straight punches, alternating arms.', 'Stay on your toes and keep moving.'] });
+  how: ['Stand with one foot forward, hands up by your face.', 'Throw fast straight punches, alternating arms.', 'Stay on your toes and keep moving.'] });
 X('crunch', { n: 'Crunch', tg: 'Upper abs', T: 1.8, ax: 'hip', ay: 'hip', gy: 5, A: m(SUP, { l: 140, s: -15, a: 120, f: 120 }), B: { t: -125, hd: -15, l: 140, s: -15, a: 95, f: 95 },
-  how: ['Lie on your back, knees bent.', 'Curl your shoulders off the floor, reaching toward your knees.', 'Lower slowly. Do not pull on your neck.'] });
+  how: ['Lie on your back, knees bent.', 'Curl your shoulders off the floor, reaching toward your knees.', 'Lower slowly. Don\'t pull on your neck.'] });
 X('lr', { n: 'Lying leg raise', tg: 'Lower abs', T: 2.4, ax: 'hip', ay: 'hip', gy: 5, A: m(SUP, { l: 92, s: 92, a: 90, f: 90 }), B: m(SUP, { l: 178, s: 178, a: 90, f: 90 }),
   how: ['Lie flat, hands by your hips, lower back pressed down.', 'Lift straight legs to vertical.', 'Lower slowly without touching the floor.'] });
 X('bc', { n: 'Bicycle crunch', tg: 'Obliques · abs', T: 1.2, ax: 'hip', ay: 'hip', gy: 5, A: { t: -118, hd: -30, l: 150, s: 60, l2: 100, s2: 100, a: -150, f: 30 }, B: { t: -118, hd: -30, l: 100, s: 100, l2: 150, s2: 60, a: -150, f: 30 },
-  how: ['Lie on your back, hands lightly behind your head.', 'Bring one knee in while turning the opposite elbow toward it.', 'Switch sides in a pedalling motion.'] });
+  how: ['Lie on your back, hands lightly behind your head.', 'Bring one knee in while turning the opposite elbow toward it.', 'Switch sides like you\'re pedalling a bike.'] });
 X('rt', { n: 'Russian twist', tg: 'Obliques', T: 1.2, ax: 'hip', ay: 'hip', gy: 4, A: { t: -160, hd: 15, l: 130, s: 30, a: 70, f: 100 }, B: { t: -160, hd: 15, l: 130, s: 30, a: 110, f: 80 },
   how: ['Sit leaning back, knees bent, feet off the floor if you can.', 'Rotate your hands to one hip, then the other.', 'Each side counts as one rep.'] });
 X('fk', { n: 'Flutter kicks', tg: 'Lower abs', T: 0.7, ax: 'hip', ay: 'hip', gy: 5, A: m(SUP, { l: 105, s: 105, l2: 85, s2: 85, a: 90, f: 90 }), B: m(SUP, { l: 85, s: 85, l2: 105, s2: 105, a: 90, f: 90 }),
-  how: ['Lie flat, lower back pressed into the floor.', 'Lift both legs a few inches.', 'Kick them up and down in small fast movements.'] });
+  how: ['Lie flat, lower back pressed into the floor.', 'Lift both legs a few inches.', 'Kick them up and down, small and fast.'] });
 X('splank', { n: 'Side plank', tg: 'Obliques · core', front: 1, T: 3, ay: 'low', A: { t: 110, l: -70, s: -70, l2: 70, s2: 70, a: 0, f: 90, a2: -180, f2: -180 }, B: { t: 106, l: -74, s: -74, l2: 74, s2: 74, a: 0, f: 90, a2: -180, f2: -180 },
   how: ['Lie on one side, elbow under your shoulder.', 'Lift your hips so your body forms a straight line.', 'Hold, then switch sides.'] });
 
 /* Stretches & recovery */
 X('cobra', { n: 'Cobra stretch', tg: 'Abs · lower back', T: 4, ax: 'hip', ay: 'hip', gy: 4.5, pin: ['wr', 'wr2'], A: m(PRN, { t: 92, a: -110, f: 44 }), B: m(PRN, { t: 125, hd: 15, a: -110, f: 44 }),
-  how: ['Lie face down, hands under your shoulders.', 'Press your chest up, hips stay on the floor.', 'Breathe slowly and hold.'] });
+  how: ['Lie face down, hands under your shoulders.', 'Push your chest up. Keep your hips on the floor.', 'Breathe slowly and hold.'] });
 X('child', { n: "Child's pose", tg: 'Back · hips', T: 4, ay: 'low', ax: 'hip', A: { t: 75, hd: 8, l: 45, s: -90, a: 88, f: 88 }, B: { t: 73, hd: 10, l: 45, s: -90, a: 88, f: 88 },
-  how: ['Kneel and sit back on your heels.', 'Fold forward and stretch your arms out on the floor.', 'Let your forehead rest down and breathe into your back.'] });
+  how: ['Kneel and sit back on your heels.', 'Fold forward and stretch your arms out on the floor.', 'Rest your forehead on the floor and breathe slowly.'] });
 X('hamstr', { n: 'Seated hamstring stretch', tg: 'Hamstrings · lower back', T: 4, ax: 'hip', ay: 'hip', gy: 4, A: { t: 172, l: 90, s: 90, a: 70, f: 70 }, B: { t: 120, hd: 10, l: 90, s: 90, a: 95, f: 95 },
-  how: ['Sit with legs straight in front.', 'Hinge at the hips and reach toward your toes.', 'Hold without bouncing.'] });
+  how: ['Sit with legs straight in front.', 'Lean forward from your hips and reach for your toes.', 'Hold it. Don\'t bounce.'] });
 X('quad', { n: 'Standing quad stretch', tg: 'Quads · hip flexors', T: 3, ax: 'an2', ay: 'an2', A: { l: -14, s: -165, l2: 0, s2: 0, a: -18, f: -14, a2: 80, f2: 80 }, B: { l: -16, s: -165, l2: 0, s2: 0, a: -20, f: -14, a2: 80, f2: 80, hd: -3 },
   how: ['Stand on one leg, hold a wall if needed.', 'Pull the other heel toward your glutes.', 'Keep knees together. Hold, then switch.'] });
 X('hipflex', { n: 'Kneeling hip flexor stretch', tg: 'Hip flexors', T: 3.4, A: { t: 183, l: 85, s: -5, l2: -20, s2: -95, a: 20, f: -40 }, B: { t: 186, l: 78, s: -8, l2: -28, s2: -95, a: 20, f: -40 },
@@ -1971,113 +1971,113 @@ X('dd', { n: 'Downward dog', tg: 'Hamstrings · calves · shoulders', T: 4, pin:
 /* Gym — chest & arms */
 var BENCH = { t: -90, hd: -15, l: 65, s: 0 };
 X('bench', { n: 'Barbell bench press', tg: 'Chest · triceps · shoulders', T: 2.4, ax: 'hip', ay: 'hip', gy: 26, props: ['bench', 'plate'], A: m(BENCH, { a: 180, f: 180 }), B: m(BENCH, { a: 58, f: 178 }),
-  how: ['Lie on the bench, eyes under the bar, feet flat.', 'Lower the bar to mid-chest with elbows at about 45°.', 'Press up until arms are straight.', 'Before your working sets, do 2 lighter warm-up sets (about 50% and 75% of the weight).'] });
+  how: ['Lie on the bench, eyes under the bar, feet flat.', 'Lower the bar to mid-chest with elbows at about 45°.', 'Press up until arms are straight.', 'Warm up first with 2 lighter sets, about half and then three-quarters of the weight.'] });
 X('idbp', { n: 'Incline dumbbell press', tg: 'Upper chest · shoulders', T: 2.4, ax: 'hip', ay: 'hip', gy: 22, props: ['incline', 'db'], A: { t: -140, hd: -10, l: 85, s: 0, a: 170, f: 170 }, B: { t: -140, hd: -10, l: 85, s: 0, a: 20, f: 175 },
-  how: ['Set the bench to about 30–45°.', 'Lower the dumbbells to the sides of your upper chest.', 'Press up and slightly together.'] });
+  how: ['Set the bench to about 30–45°.', 'Lower the dumbbells to the sides of your upper chest.', 'Press up, bringing them slightly together.'] });
 X('cfly', { n: 'Dumbbell fly', tg: 'Chest', front: 1, T: 2.4, ax: 'hip', props: ['cable'], cab: [54, 2], A: { a: 95, f: 100, l: 6, s: 6 }, B: { a: 15, f: -40, l: 6, s: 6 },
-  how: ['Lie on a bench, dumbbells above your chest, palms facing.', 'With a slight elbow bend, open your arms wide until you feel a chest stretch.', 'Squeeze the dumbbells back together over your chest.'] });
+  how: ['Lie on a bench, dumbbells above your chest, palms facing each other.', 'Elbows slightly bent, open your arms wide until your chest stretches.', 'Squeeze the dumbbells back together over your chest.'] });
 X('pd', { n: 'Triceps pushdown', tg: 'Triceps', T: 1.8, props: ['cable'], cab: [16, 0], A: { t: 172, a: 8, f: 150, l: 5, s: 5 }, B: { t: 172, a: 8, f: 8, l: 5, s: 5 },
-  how: ['Grab the rope or bar at a high pulley.', 'Keep elbows pinned to your sides.', 'Push down until arms are straight, then return slowly.'] });
+  how: ['Grab the rope or bar at a high pulley.', 'Keep your elbows tight to your sides.', 'Push down until arms are straight, then return slowly.'] });
 X('ohe', { n: 'Overhead dumbbell extension', tg: 'Triceps (long head)', T: 2.2, props: ['db'], A: { a: 175, f: -25 }, B: { a: 175, f: 178 },
-  how: ['Hold one dumbbell overhead with both hands.', 'Lower it behind your head by bending your elbows.', 'Extend back up, elbows pointing forward.'] });
+  how: ['Hold one dumbbell overhead with both hands.', 'Lower it behind your head by bending your elbows.', 'Straighten your arms back up, elbows pointing forward.'] });
 X('skull', { n: 'Skull crusher', tg: 'Triceps', T: 2.2, ax: 'hip', ay: 'hip', gy: 26, props: ['bench', 'plate'], A: m(BENCH, { a: 172, f: 172 }), B: m(BENCH, { a: 172, f: 250 }),
-  how: ['Lie on a bench holding an EZ bar over your chest.', 'Bend only at the elbows to lower it toward your forehead.', 'Extend back up.'] });
+  how: ['Lie on a bench holding an EZ bar over your chest.', 'Bend only your elbows to lower it toward your forehead.', 'Straighten your arms back up.'] });
 X('bdip', { n: 'Bench dips', tg: 'Triceps', T: 2.2, pin: ['wr', 'wr2', 'an', 'an2'], props: ['chairW'], A: { t: 180, a: -15, f: -15, l: 75, s: 10 }, B: { t: 180, a: -15, f: -15, l: 75, s: 10, dy: 9 },
   how: ['Hands on the edge of a bench behind you.', 'Lower your hips by bending elbows straight back.', 'Press up to straight arms.', 'Only go down until your upper arms are level with the floor. Stop if your shoulders hurt.'] });
 
 /* Gym — back & biceps */
 X('pullup', { n: 'Pull-up', tg: 'Lats · biceps', T: 2.4, ax: 'wr', ay: 'wr', gy: 96, pin: ['wr', 'wr2'], ps: { arm: -1 }, props: ['pullbar'], A: { a: 182, f: 182, l: -6, s: -40 }, B: { a: 182, f: 182, l: -6, s: -40, dy: -17 },
-  how: ['Hang from the bar, hands just wider than shoulders.', 'Pull your chest toward the bar.', 'Lower all the way down. Use the assisted machine if needed.', 'Warm up with 1 easy set (band-assisted or a few slow reps) before your working sets.'] });
+  how: ['Hang from the bar, hands just wider than shoulders.', 'Pull your chest toward the bar.', 'Lower all the way down. Use the assisted machine if needed.', 'Warm up first with 1 easy set, using a band or just a few slow reps.'] });
 X('latpd', { n: 'Assisted pull-up', tg: 'Lats · biceps', T: 2.4, ax: 'hip', ay: 'hip', gy: 22, props: ['seat', 'cable', 'hbar'], cab: [4, -6], A: { t: 176, l: 88, s: 2, a: 172, f: 176 }, B: { t: 174, l: 88, s: 2, a: -20, f: 165 },
-  how: ['Kneel on the assisted pull-up machine pad, wide grip on the handles.', 'Pull your chest up toward the handles.', 'Lower slowly with control. Less assistance = harder.'] });
+  how: ['Kneel on the assisted pull-up machine pad, wide grip on the handles.', 'Pull your chest up toward the handles.', 'Lower slowly. Less help from the machine makes it harder.'] });
 X('bbrow', { n: 'Barbell row', tg: 'Mid back · lats', T: 2.2, props: ['plate'], A: { t: 112, hd: -15, l: 18, s: -8 }, B: { t: 112, hd: -15, l: 18, s: -8, a: -55, f: -5 },
-  how: ['Hinge forward with a flat back, knees soft.', 'Pull the bar to your lower ribs.', 'Lower it with control.'] });
+  how: ['Lean forward from your hips, back flat, knees slightly bent.', 'Pull the bar to your lower ribs.', 'Lower it slowly.'] });
 X('scrow', { n: 'Seated cable row', tg: 'Mid back', T: 2.4, ax: 'hip', ay: 'hip', gy: 14, props: ['seat', 'cable'], cab: [56, 72], A: { t: 160, l: 82, s: 82, a: 92, f: 92 }, B: { t: 182, l: 82, s: 82, a: -75, f: 85 },
-  how: ['Sit tall, feet on the platform, knees soft.', 'Pull the handle to your stomach, squeezing shoulder blades.', 'Reach forward slowly.'] });
+  how: ['Sit tall, feet on the platform, knees slightly bent.', 'Pull the handle to your stomach. Squeeze your shoulder blades together.', 'Reach forward slowly.'] });
 X('fpull', { n: 'Face pull', tg: 'Rear shoulders · upper back', T: 2.2, props: ['cable'], cab: [52, 18], A: { t: 182, a: 98, f: 98, l: 8, s: 8, l2: -8, s2: -8 }, B: { t: 182, a: -115, f: 170, l: 8, s: 8, l2: -8, s2: -8 },
-  how: ['Rope at face height on the cable.', 'Pull toward your forehead, elbows high and wide.', 'Pause, then return slowly.'] });
+  how: ['Set the rope at face height.', 'Pull toward your forehead, elbows high and wide.', 'Pause, then return slowly.'] });
 X('bbcurl', { n: 'Barbell curl', tg: 'Biceps', T: 2, props: ['plate'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
   how: ['Stand tall, palms forward, elbows at your sides.', 'Curl the bar up without swinging.', 'Lower slowly.'] });
 X('ezcurl', { n: 'Dumbbell curl', tg: 'Biceps', T: 2, props: ['db'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
   how: ['Hold a dumbbell in each hand, palms forward.', 'Curl up keeping elbows still at your sides.', 'Lower over 2–3 seconds.'] });
 X('hcurl', { n: 'Hammer curl', tg: 'Biceps · forearms', T: 2, props: ['db'], A: { a: 2, f: 2 }, B: { a: 8, f: 155 },
-  how: ['Hold dumbbells with palms facing each other.', 'Curl up keeping that grip.', 'Lower with control.'] });
+  how: ['Hold dumbbells with palms facing each other.', 'Curl up keeping that grip.', 'Lower slowly.'] });
 
 /* Gym — legs */
 X('bsq', { n: 'Dumbbell squat', tg: 'Quads · glutes', T: 2.6, props: ['db'], A: { a: -42, f: 178 }, B: { t: 140, l: 88, s: -28, a: -80, f: 140 },
-  how: ['Hold a dumbbell in each hand at your sides, feet shoulder-width.', 'Brace your core and sit down to at least parallel.', 'Drive up through your whole foot.', 'Before your working sets, do 2 lighter warm-up sets (about 50% and 75% of the weight).'] });
+  how: ['Hold a dumbbell in each hand at your sides, feet shoulder-width.', 'Tighten your stomach. Squat until your thighs are level with the floor.', 'Drive up through your whole foot.', 'Warm up first with 2 lighter sets, about half and then three-quarters of the weight.'] });
 X('lpress', { n: 'Leg press', tg: 'Quads · glutes', T: 2.4, ax: 'hip', ay: 'hip', gy: 18, props: ['incline', 'pad'], A: { t: -125, hd: -15, l: 125, s: 128, a: 60, f: 60 }, B: { t: -125, hd: -15, l: 172, s: 85, a: 60, f: 60 },
   how: ['Feet shoulder-width in the middle of the platform.', 'Lower until knees reach about 90°.', 'Press back up without locking your knees.'] });
 X('rdl', { n: 'Romanian deadlift', tg: 'Hamstrings · glutes', T: 2.6, props: ['plate'], A: { l: 2, s: 2 }, B: { t: 98, hd: -10, l: 14, s: 8 },
-  how: ['Hold the bar at your hips, knees slightly bent.', 'Push your hips back and slide the bar down your legs.', 'Stop when you feel a hamstring stretch, then stand.'] });
+  how: ['Hold the bar at your hips, knees slightly bent.', 'Push your hips back and slide the bar down your legs.', 'Stop when you feel the backs of your legs stretch, then stand.'] });
 X('lcurl', { n: 'Lying leg curl', tg: 'Hamstrings', T: 2.2, ax: 'hip', ay: 'hip', gy: 24, props: ['bench'], bp: ['sh', 'hip', 'kn'], A: m(PRN, { hd: 12, a: 20, f: 20 }), B: m(PRN, { hd: 12, s: -200, a: 20, f: 20 }),
   how: ['Lie face down, pad just above your heels.', 'Curl your heels toward your glutes.', 'Lower slowly.'] });
 X('craise', { n: 'Standing calf raise', tg: 'Calves', T: 1.4, props: ['db'], A: {}, B: { lift: 5 },
-  how: ['Hold dumbbells, balls of your feet on a plate or step.', 'Rise up as high as possible.', 'Lower into a full stretch.'] });
+  how: ['Hold dumbbells, balls of your feet on a plate or step.', 'Rise up as high as possible.', 'Lower your heels until your calves stretch.'] });
 X('dl', { n: 'Deadlift', tg: 'Back · glutes · hamstrings', T: 2.8, props: ['plate'], A: { t: 118, hd: -10, l: 62, s: -14 }, B: {},
-  how: ['Bar over mid-foot, grip just outside your legs.', 'Flat back, push the floor away to stand up.', 'Lower by pushing hips back first.', 'Before your working sets, do 2 lighter warm-up sets (about 50% and 75% of the weight).'] });
+  how: ['Bar over the middle of your feet, hands just outside your legs.', 'Keep your back flat and push the floor away to stand.', 'Lower by pushing hips back first.', 'Warm up first with 2 lighter sets, about half and then three-quarters of the weight.'] });
 X('gsq', { n: 'Goblet squat', tg: 'Quads · glutes · core', T: 2.2, props: ['db'], A: { a: 25, f: 170, a2: 25, f2: 170 }, B: { t: 150, l: 88, s: -25, a: 30, f: 170 },
   how: ['Hold a dumbbell vertically at your chest.', 'Squat down between your knees.', 'Stand up keeping your chest tall.'] });
 X('kbs', { n: 'Kettlebell swing', tg: 'Glutes · hamstrings · stamina', T: 1.3, props: ['kb'], A: { t: 115, hd: -10, l: 18, s: -5, a: -25, f: -25 }, B: { a: 92, f: 92 },
-  how: ['Hike the kettlebell back between your legs.', 'Snap your hips forward to swing it to chest height.', 'Let it fall and repeat. The power comes from the hips.'] });
+  how: ['Swing the kettlebell back between your legs.', 'Snap your hips forward to swing it to chest height.', 'Let it swing back down and repeat. Use your hips, not your arms.'] });
 X('farm', { n: "Farmer's carry", tg: 'Grip · core · traps', T: 1.1, ax: 'hip', props: ['db'], A: { l: 22, s: 15, l2: -18, s2: -30 }, B: { l: -18, s: -30, l2: 22, s2: 15 },
-  how: ['Pick up heavy dumbbells, one in each hand.', 'Walk with short, quick steps, shoulders back.', 'Keep your core tight the whole time.'] });
+  how: ['Pick up heavy dumbbells, one in each hand.', 'Walk with short, quick steps, shoulders back.', 'Keep your stomach tight the whole way.'] });
 
 /* Gym — shoulders */
 X('ohp', { n: 'Overhead press', tg: 'Shoulders · triceps', front: 1, T: 2.4, ax: 'hip', props: ['plate'], A: { a: 45, f: 172 }, B: { a: 172, f: 178 },
-  how: ['Bar at your collarbones, grip just outside shoulders.', 'Press straight overhead, moving your head back slightly.', 'Lower to your collarbones.', 'Before your working sets, do 2 lighter warm-up sets (about 50% and 75% of the weight).'] });
+  how: ['Bar at your collarbones, grip just outside shoulders.', 'Press straight overhead, moving your head back slightly.', 'Lower to your collarbones.', 'Warm up first with 2 lighter sets, about half and then three-quarters of the weight.'] });
 X('lat', { n: 'Lateral raise', tg: 'Side shoulders', front: 1, T: 2, ax: 'hip', props: ['db'], A: { a: 8, f: 8 }, B: { a: 88, f: 92 },
   how: ['Hold light dumbbells at your sides.', 'Raise your arms out to shoulder height.', 'Lower slowly.'] });
 X('frr', { n: 'Front raise', tg: 'Front shoulders', T: 2, props: ['db'], A: { a: 2, f: 2 }, B: { a: 92, f: 92 },
-  how: ['Dumbbells in front of your thighs.', 'Raise straight arms to shoulder height.', 'Lower with control.'] });
+  how: ['Dumbbells in front of your thighs.', 'Raise straight arms to shoulder height.', 'Lower slowly.'] });
 
 /* Gym — cardio & core */
 X('run', { n: 'Running intervals', tg: 'Stamina · heart', T: 0.6, ax: 'hip', gy: 6, props: ['tread'], gait: { l0: 6, la: 36, kb: 14, ksw: 92, kst: 22, a0: 6, aa: 42, ef: 72, b: 2.6, run: 1 }, A: { t: 172, l: 40, s: 15, l2: -30, s2: -85, a: -40, f: 20, a2: 55, f2: 130 }, B: { t: 172, l: -30, s: -85, l2: 40, s2: 15, a: 55, f: 130, a2: -40, f2: 20 },
-  how: ['Each set = a fast run you can just hold (in place, outside or on a treadmill).', 'Rest time = walk slowly.', 'Land softly on the front of your foot.'] });
+  how: ['Each set, run as fast as you can keep up. In place, outside or on a treadmill.', 'During rest, walk slowly.', 'Land softly on the front of your foot.'] });
 X('walk', { n: 'Incline walk', tg: 'Easy cardio · recovery', T: 1.2, ax: 'hip', gy: 6, props: ['tread'], gait: { l0: 2, la: 21, kb: 4, ksw: 48, kst: 10, a0: 2, aa: 20, ef: 14, b: 1 }, A: { l: 22, s: 15, l2: -18, s2: -30, a: -20, f: -10, a2: 20, f2: 30 }, B: { l: -18, s: -30, l2: 22, s2: 15, a: 20, f: 30, a2: -20, f2: -10 },
-  how: ['Set the incline to 5–8%.', 'Walk at a pace where you can still talk.', 'Do not hold the rails.'] });
+  how: ['Set the incline to 5–8%.', 'Walk at a pace where you can still talk.', 'Don\'t hold the rails.'] });
 X('row', { n: 'Rowing machine', tg: 'Full body · stamina', T: 1.8, ay: 'hip', gy: 14, props: ['rail'], A: { t: 148, l: 150, s: 62, a: 90, f: 90 }, B: { t: 192, l: 95, s: 95, a: -65, f: 95 },
-  how: ['Push with legs first, then lean back, then pull arms.', 'Return in reverse: arms, body, then knees.', 'Keep a steady, strong rhythm.'] });
+  how: ['Push with your legs, lean back, then pull with your arms.', 'Go back in reverse. Arms, then body, then knees.', 'Keep a steady rhythm.'] });
 X('bike', { n: 'Exercise bike', tg: 'Legs · stamina', T: 0.9, ax: 'hip', ay: 'hip', gy: 34, props: ['bike'], crank: 1, A: { t: 160, hd: -10, l: 75, s: 15, l2: 30, s2: -25, a: 60, f: 60 }, B: { t: 160, hd: -10, l: 30, s: -25, l2: 75, s2: 15, a: 60, f: 60 },
-  how: ['Seat height: slight knee bend at the bottom.', 'Pedal at an effort where talking is hard.', 'Ease off during rest time.'] });
+  how: ['Set the seat so your knee is slightly bent at the bottom.', 'Pedal hard enough that talking is tough.', 'Go easy during rest.'] });
 X('ccrunch', { n: 'Cable crunch', tg: 'Abs', T: 2.2, ax: 'kn', ay: 'low', props: ['cable'], cab: [6, -4], A: { t: 172, l: 0, s: -90, a: 165, f: -20 }, B: { t: 95, hd: -20, l: 5, s: -90, a: 88, f: -97 },
-  how: ['Kneel facing the high pulley, rope by your head.', 'Crunch down, bringing elbows toward your knees.', 'Hips stay still. Return slowly.'] });
+  how: ['Kneel facing the high pulley, rope by your head.', 'Crunch down, bringing elbows toward your knees.', 'Keep your hips still. Come back up slowly.'] });
 X('hkr', { n: 'Hanging knee raise', tg: 'Lower abs', T: 2, ax: 'wr', ay: 'wr', gy: 96, props: ['pullbar'], A: { a: 180, f: 180 }, B: { a: 180, f: 180, l: 105, s: 5 },
-  how: ['Hang from a bar, shoulders engaged.', 'Raise your knees to your chest.', 'Lower slowly without swinging.'] });
+  how: ['Hang from a bar, shoulders pulled slightly down.', 'Raise your knees to your chest.', 'Lower slowly without swinging.'] });
 
 
 /* Intermediate bodyweight variations */
 X('arpu', { n: 'Archer push-up', tg: 'Chest · triceps (one side at a time)', T: 2.6, pin: ['wr', 'wr2'], A: PUA, B: PUB,
   how: ['Hands very wide, fingers turned slightly out.', 'Lower toward one hand while the other arm stays nearly straight.', 'Push up and alternate sides. Each side counts as one rep.'] });
 X('cpu', { n: 'Explosive push-up', tg: 'Chest power · triceps', T: 1.3, pin: ['wr', 'wr2'], A: PUA, B: PUB,
-  how: ['Lower under control.', 'Push up hard enough that your hands leave the floor.', 'Land softly with bent elbows and go straight into the next rep.'] });
+  how: ['Lower slowly.', 'Push up hard enough that your hands leave the floor.', 'Land softly with bent elbows and go straight into the next rep.'] });
 X('tpu', { n: 'Tempo push-up (3s down)', tg: 'Chest · triceps · control', T: 4, pin: ['wr', 'wr2'], A: PUA, B: PUB,
   how: ['Count 3 seconds on the way down.', 'Pause 1 second just above the floor.', 'Push up at normal speed.'] });
 X('epike', { n: 'Elevated pike push-up', tg: 'Shoulders · triceps', T: 2.4, ay: 'an', gy: 20, props: ['boxF'], pin: ['wr', 'wr2'], ps: { arm: -1 }, A: { t: 25, l: -40, s: -40, a: 30, f: 30 }, B: { t: 12, l: -40, s: -40, a: 30, f: 30 },
-  how: ['Feet on a chair or bed, hands on the floor, hips high.', 'Lower the top of your head toward the floor between your hands.', 'Press back up. Harder than the floor version.'] });
+  how: ['Feet on a chair or bed, hands on the floor, hips high.', 'Lower the top of your head toward the floor between your hands.', 'Press back up. This is harder than on the floor.'] });
 X('bss', { n: 'Bulgarian split squat', tg: 'Quads · glutes (one leg)', T: 2.6, props: ['boxR'], pin: ['an2'], A: { t: 176, l: 30, s: -5, l2: -40, s2: -100, a: 0, f: 0 }, B: { t: 174, l: 82, s: -4, l2: -12, s2: -100, a: 0, f: 0 },
-  how: ['Rest the top of your back foot on a chair or bed behind you.', 'Lower straight down until your front thigh is parallel.', 'Drive up through the front heel. Do all reps, then switch legs.'] });
+  how: ['Rest the top of your back foot on a chair or bed behind you.', 'Lower until your front thigh is level with the floor.', 'Drive up through the front heel. Do all reps, then switch legs.'] });
 X('slgb', { n: 'Single-leg glute bridge', tg: 'Glutes · hamstrings', T: 2.2, ax: 'hip', ay: 'hip', gy: 5, pin: ['an'], A: m(SUP, { l: 140, s: -15, l2: 125, s2: 125, a: 90, f: 90 }), B: { t: -61, hd: -20, l: 140, s: -15, l2: 145, s2: 145, a: 90, f: 90, dy: -12, dx: -3.5 },
   how: ['Lie on your back, one foot flat, the other leg straight in the air.', 'Push through the planted heel to lift your hips.', 'Squeeze at the top, lower, then switch legs.'] });
 X('psq', { n: 'Pause squat', tg: 'Quads · glutes', T: 3.2, A: { a: 90, f: 90 }, B: { t: 145, l: 85, s: -25, a: 90, f: 90 },
-  how: ['Squat down to just below parallel.', 'Hold the bottom for 2 full seconds.', 'Stand up fast.'] });
+  how: ['Squat down until your hips are just below your knees.', 'Hold the bottom for 2 full seconds.', 'Stand up fast.'] });
 X('sqpulse', { n: 'Squat pulse', tg: 'Quads · endurance', T: 0.9, A: { t: 150, l: 75, s: -22, a: 90, f: 90 }, B: { t: 145, l: 88, s: -25, a: 90, f: 90 },
-  how: ['Stay low in a half squat.', 'Pulse up and down a few inches without standing.', 'Keep your chest up and knees out.'] });
+  how: ['Stay low in a half squat.', 'Bounce up and down a few inches. Don\'t stand up.', 'Keep your chest up and knees out.'] });
 X('jlunge', { n: 'Jumping lunge', tg: 'Legs · power · stamina', T: 1.1, ax: 'hip', A: { t: 178, l: 80, s: -2, l2: -15, s2: -90, a: -30, f: -30, a2: 40, f2: 40 }, B: { t: 178, l: -15, s: -90, l2: 80, s2: -2, a: 40, f: 40, a2: -30, f2: -30, lift: 2 },
   how: ['Start in a lunge.', 'Jump up and switch legs in the air.', 'Land softly in a lunge on the other side.'] });
 X('hollow', { n: 'Hollow body hold', tg: 'Deep core', T: 3, ax: 'hip', ay: 'hip', gy: 4, A: { t: -105, hd: -15, l: 105, s: 105, a: -100, f: -100 }, B: { t: -107, hd: -15, l: 107, s: 107, a: -102, f: -102 },
   how: ['Lie on your back, arms overhead.', 'Press your lower back into the floor and lift shoulders and legs.', 'Hold the banana shape and breathe.'] });
 X('vup', { n: 'V-up', tg: 'Abs', T: 1.8, ax: 'hip', ay: 'hip', gy: 4, A: { t: -92, hd: -15, l: 95, s: 95, a: -95, f: -95 }, B: { t: -140, hd: -5, l: 140, s: 140, a: -230, f: -230 },
-  how: ['Lie flat, arms overhead.', 'Lift legs and torso together and reach for your toes.', 'Lower with control.'] });
+  how: ['Lie flat, arms overhead.', 'Lift legs and torso together and reach for your toes.', 'Lower slowly.'] });
 
 
 /* Added after research review */
 X('slc', { n: 'Sliding leg curl (towel)', tg: 'Hamstrings · glutes', T: 2.6, ax: 'sh', ay: 'sh', gy: 4.5, A: { t: -70, hd: -20, l: 112, s: 8, a: 92, f: 92 }, B: { t: -79, hd: -20, l: 77, s: 73, a: 92, f: 92 },
-  how: ['Lie on your back on a smooth floor, heels on a towel, hips lifted.', 'Keep hips up and slowly slide your heels away until legs are nearly straight.', 'Pull your heels back in toward your glutes. That is one rep.'] });
+  how: ['Lie on your back on a smooth floor, heels on a towel, hips lifted.', 'Keep hips up and slowly slide your heels away until legs are nearly straight.', 'Pull your heels back in toward your glutes. That\'s one rep.'] });
 X('bwalk', { n: 'Brisk walk', tg: 'Heart health · stamina · recovery', T: 1.2, ax: 'hip', A: { l: 22, s: 15, l2: -18, s2: -30, a: -20, f: -10, a2: 20, f2: 30 }, B: { l: -18, s: -30, l2: 22, s2: 15, a: 20, f: 30, a2: -20, f2: -10 },
-  how: ['Walk outside or on the spot at a pace where you can talk but not sing.', 'Keep it easy and steady the whole time. This builds your base stamina.', 'Swing your arms and stand tall.'] });
+  how: ['Walk outside or on the spot at a pace where you can talk but not sing.', 'Keep it easy and steady. This builds your stamina.', 'Swing your arms and stand tall.'] });
 X('sigh', { n: 'Cyclic sighing', tg: 'Calm down · recovery', kind: 'breath', pat: [2, 1, 6, 0], sigh: 1, labels: ['Breathe in', 'Top up', 'Breathe out', ''],
-  how: ['Breathe in through your nose until your lungs feel full.', 'Take a second short sip of air through your nose to top up.', 'Breathe out slowly and fully through your mouth. Repeat.'] });
+  how: ['Breathe in through your nose until your lungs feel full.', 'Then take one more short sniff to top up.', 'Breathe out slowly and fully through your mouth. Repeat.'] });
 
 
 /* ---------- Ascend additions: gym variations, skill ladders, stamina ---------- */
@@ -2095,13 +2095,13 @@ like('ilbench', 'idbp', { n: 'Incline barbell press', tg: 'Upper chest · should
 like('sdbp', 'ohp', { n: 'Seated dumbbell shoulder press', tg: 'Shoulders · triceps', props: ['db'],
   how: ['Sit on a bench with the back upright.', 'Start with the dumbbells at shoulder height, palms forward.', 'Press straight up, then lower slowly to your shoulders.'] });
 like('arnold', 'ohp', { n: 'Arnold press', tg: 'Front & side shoulders', props: ['db'],
-  how: ['Start with dumbbells at chin height, palms facing you.', 'Press up while turning your palms to face forward.', 'Reverse the turn on the way down.'] });
+  how: ['Start with dumbbells at chin height, palms facing you.', 'Press up while turning your palms to face forward.', 'Turn them back on the way down.'] });
 like('lowfly', 'cfly', { n: 'Low-to-high cable fly', tg: 'Upper chest',
-  how: ['Set both cables at the lowest point.', 'With soft elbows, sweep your hands up and together to chin height.', 'Lower slowly until you feel a chest stretch.'] });
+  how: ['Set both cables at the lowest point.', 'Elbows slightly bent, sweep your hands up and together to chin height.', 'Lower slowly until you feel a chest stretch.'] });
 like('cablat', 'lat', { n: 'Cable lateral raise', tg: 'Side shoulders',
   how: ['Stand side-on to a low cable, handle in the far hand.', 'Raise your arm out to shoulder height.', 'Lower slowly. Do all reps, then switch sides.'] });
 like('rdfly', 'fpull', { n: 'Rear shoulder cable fly', tg: 'Rear shoulders · posture',
-  how: ['Set the cables at shoulder height and cross them over (left hand holds right cable).', 'Pull your arms out wide and back, elbows soft.', 'Pause, then return slowly. Keep it light.'] });
+  how: ['Set the cables at shoulder height and cross them over (left hand holds right cable).', 'Pull your arms out wide and back, elbows slightly bent.', 'Pause, then return slowly. Keep it light.'] });
 like('ocext', 'ohe', { n: 'Overhead cable extension', tg: 'Triceps (long head)', props: ['cable'],
   how: ['Face away from a cable with the rope behind your head.', 'Keep your elbows pointing forward.', 'Straighten your arms overhead, then lower slowly.'] });
 like('pdip', 'bdip', { n: 'Parallel-bar dips', tg: 'Chest · triceps',
@@ -2110,7 +2110,7 @@ like('pdip', 'bdip', { n: 'Parallel-bar dips', tg: 'Chest · triceps',
 like('lpd', 'latpd', { n: 'Lat pulldown', tg: 'Lats · biceps',
   how: ['Sit with your thighs under the pad and grip the bar just wider than your shoulders.', 'Pull the bar to your upper chest, leaning back a little.', 'Let it rise slowly until your arms are straight.'] });
 like('clpd', 'latpd', { n: 'Close-grip pulldown', tg: 'Lats · biceps',
-  how: ['Use the close V-handle or an underhand grip.', 'Pull it to your upper chest, elbows down and back.', 'Return slowly to straight arms.'] });
+  how: ['Use the V-handle, or grip the bar with palms facing you.', 'Pull it to your upper chest, elbows down and back.', 'Return slowly to straight arms.'] });
 like('dbrow', 'bbrow', { n: 'One-arm dumbbell row', tg: 'Mid back · lats', props: ['db'],
   how: ['Put one knee and hand on a bench, back flat.', 'Pull the dumbbell to your hip.', 'Lower it slowly. Do all reps, then switch sides.'] });
 like('icurl', 'ezcurl', { n: 'Incline dumbbell curl', tg: 'Biceps (long head)',
@@ -2119,17 +2119,17 @@ like('cbcurl', 'ezcurl', { n: 'Cable curl', tg: 'Biceps', props: ['cable'], cab:
   how: ['Hold the bar at a low pulley, palms up.', 'Curl it up keeping your elbows at your sides.', 'Lower slowly.'] });
 /* legs */
 like('bbsq', 'bsq', { n: 'Barbell back squat', tg: 'Quads · glutes · core', props: ['plate'],
-  how: ['Set the bar in the rack at shoulder height and rest it on your upper back.', 'Brace your core and sit down to at least parallel.', 'Drive up through your whole foot.', 'Do 2 lighter warm-up sets first. Use the safety bars.'] });
+  how: ['Set the bar in the rack at shoulder height and rest it on your upper back.', 'Tighten your stomach. Squat until your thighs are level with the floor.', 'Drive up through your whole foot.', 'Do 2 lighter warm-up sets first. Use the safety bars.'] });
 like('pbsq', 'bsq', { n: 'Pause back squat', tg: 'Quads · glutes · control', props: ['plate'],
   how: ['Squat as normal with the bar on your upper back.', 'Hold still at the bottom for 2 seconds.', 'Drive up hard. Use a lighter weight than normal squats.'] });
 like('dbrdl', 'rdl', { n: 'Dumbbell Romanian deadlift', tg: 'Hamstrings · glutes', props: ['db'],
-  how: ['Hold dumbbells in front of your thighs, knees soft.', 'Push your hips back and slide the weights down your legs.', 'Stop at a hamstring stretch, then squeeze your glutes to stand.'] });
+  how: ['Hold dumbbells in front of your thighs, knees slightly bent.', 'Push your hips back and slide the weights down your legs.', 'Stop when the backs of your legs stretch. Squeeze your glutes to stand.'] });
 like('dblunge', 'rlunge', { n: 'Dumbbell reverse lunge', tg: 'Glutes · quads', props: ['db'],
   how: ['Hold a dumbbell in each hand.', 'Step one leg back and lower until the back knee nearly touches.', 'Drive through the front heel to stand. Alternate legs.'] });
 like('wlunge', 'lunge', { n: 'Walking lunge', tg: 'Quads · glutes · stamina', props: ['db'],
-  how: ['Hold dumbbells at your sides.', 'Lunge forward, then bring the back foot through into the next lunge.', 'Keep your chest up and steps long.'] });
+  how: ['Hold dumbbells at your sides.', 'Lunge forward, then bring the back foot through into the next lunge.', 'Chest up, long steps.'] });
 like('stepup', 'lunge', { n: 'Bench step-up', tg: 'Legs · stair power',
-  how: ['Stand facing a flat bench. Hold dumbbells if it\'s easy.', 'Put one whole foot on the bench and push through that heel to stand up on it.', 'Step down slowly. Do all reps, then switch legs.', 'This is the closest move to climbing stairs.'] });
+  how: ['Stand facing a flat bench. Hold dumbbells if it\'s easy.', 'Put your whole foot on the bench. Push through that heel to step up.', 'Step down slowly. Do all reps, then switch legs.', 'It\'s the closest thing to climbing stairs.'] });
 like('hipt', 'gb', { n: 'Barbell hip thrust', tg: 'Glutes · hamstrings', props: ['plate'],
   how: ['Sit with your upper back against a bench, bar across your hips (use a pad).', 'Drive through your heels to lift your hips until your body is flat.', 'Squeeze your glutes at the top, then lower.'] });
 like('bjump', 'sqj', { n: 'Broad jump', tg: 'Leg power',
@@ -2142,36 +2142,36 @@ like('twalk', 'walk', { n: 'Steep treadmill walk', tg: 'Stamina · stair fitness
 like('stairint', 'walk', { n: 'Treadmill stair intervals', tg: 'Stamina · stair fitness',
   how: ['Walk briskly and stand tall. Set the incline before each minute starts.', 'On the easy minute, slow down and let your breathing settle.', 'Same as climbing a few floors, then walking along a landing. Don\'t hold the rails.'] });
 like('zone2', 'run', { n: 'Easy cardio', tg: 'Long-lasting stamina', T: 0.75,
-  how: ['Treadmill or bike at an easy, steady pace.', 'Talk test: you can still speak in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
+  how: ['Treadmill or bike at an easy, steady pace.', 'You should still be able to talk in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
 /* skill ladders: pull */
 like('hang', 'hkr', { n: 'Dead hang', tg: 'Grip · shoulders · lats', B: { a: 180, f: 180 },
   how: ['Grip the bar just wider than your shoulders.', 'Hang with straight arms, shoulders pulled slightly down.', 'Breathe and hold.'] });
 like('irow', 'trow', { n: 'Body row', tg: 'Back · biceps',
   how: ['Set a barbell in the rack at waist height (or use a Smith machine).', 'Hang under it, body straight, heels on the floor.', 'Pull your chest to the bar, then lower slowly.'] });
 like('negpu', 'pullup', { n: 'Slow pull-up lowering', tg: 'Lats · biceps',
-  how: ['Jump or step up so your chin is over the bar.', 'Lower yourself as slowly as you can, about 5 seconds.', 'Drop down, reset, repeat.'] });
+  how: ['Jump or step up so your chin is over the bar.', 'Lower yourself as slowly as you can, about 5 seconds.', 'Drop down and go again.'] });
 like('wpull', 'pullup', { n: 'Weighted pull-up', tg: 'Lats · biceps · strength',
-  how: ['Add weight with a belt or a dumbbell between your feet.', 'Pull your chest toward the bar.', 'Lower all the way with control.'] });
+  how: ['Add weight with a belt or a dumbbell between your feet.', 'Pull your chest toward the bar.', 'Lower all the way, slowly.'] });
 like('muscleup', 'pullup', { n: 'Muscle-up practice', tg: 'Explosive pulling · dips',
-  how: ['Pull explosively so the bar comes to your lower chest.', 'Lean forward over the bar and press up into a dip.', 'Lower with control. Quality over quantity.'] });
+  how: ['Pull hard and fast so the bar reaches your lower chest.', 'Lean forward over the bar and press up into a dip.', 'Lower slowly. A few clean reps beat lots of messy ones.'] });
 /* skill ladders: squat */
 like('ssq', 'rlunge', { n: 'Split squat', tg: 'Quads · glutes (one leg)',
-  how: ['Stand in a long split stance, feet stay planted.', 'Lower straight down until the back knee nearly touches.', 'Push up. Do all reps, then switch legs.'] });
+  how: ['Stand with one foot well in front of the other. Feet stay put.', 'Lower straight down until the back knee nearly touches.', 'Push up. Do all reps, then switch legs.'] });
 like('boxpistol', 'sq', { n: 'Bench pistol squat', tg: 'Quads · balance (one leg)',
   how: ['Stand on one leg in front of a bench, other leg out in front.', 'Lower slowly on one leg until you sit on the bench.', 'Stand back up on that leg. Switch legs.'] });
 like('pistol', 'sq', { n: 'Pistol squat', tg: 'Quads · balance (one leg)',
   how: ['Stand on one leg, other leg straight out in front.', 'Squat all the way down on one leg, arms forward.', 'Stand up without touching the other foot down.'] });
 /* skill ladders: handstand & core */
 like('wwalk', 'epike', { n: 'Wall walk', tg: 'Shoulders · core',
-  how: ['Start in a push-up position, feet against a wall.', 'Walk your feet up the wall and hands toward it.', 'Go only as high as you control, then walk back down.'] });
+  how: ['Start in a push-up position, feet against a wall.', 'Walk your feet up the wall and hands toward it.', 'Only go as high as feels steady, then walk back down.'] });
 like('whs', 'pike', { n: 'Wall handstand hold', tg: 'Shoulders · balance', B: { t: 55, l: -30, s: -30, a: 56, f: 56 },
-  how: ['Walk your feet up a wall into a handstand, chest facing the wall.', 'Push the floor away, body straight.', 'Hold, breathing steadily. Come down before your form breaks.'] });
+  how: ['Walk your feet up a wall into a handstand, chest facing the wall.', 'Push the floor away, body straight.', 'Hold and keep breathing. Come down before you get wobbly.'] });
 like('hspu', 'epike', { n: 'Wall handstand push-up', tg: 'Shoulders · triceps',
   how: ['Kick or walk up into a handstand against the wall.', 'Lower your head slowly toward a cushion.', 'Press back up to straight arms.'] });
 like('lsit', 'hollow', { n: 'L-sit', tg: 'Core · hip flexors · triceps',
   how: ['Support yourself on the dip bars with straight arms.', 'Lift your legs straight out in front (bend the knees to make it easier).', 'Hold, shoulders pushed down.'] });
 like('dbug', 'lr', { n: 'Dead bug', tg: 'Deep core',
-  how: ['Lie on your back, arms up, knees bent at 90° in the air.', 'Lower the opposite arm and leg toward the floor, lower back pressed down.', 'Return and switch sides. Each side is one rep.'] });
+  how: ['Lie on your back, arms up, knees bent at 90° in the air.', 'Lower one arm and the opposite leg. Keep your lower back down.', 'Return and switch sides. Each side is one rep.'] });
 like('pallof', 'frr', { n: 'Pallof press', tg: 'Core (anti-rotation)', props: ['cable'], cab: [52, 18],
   how: ['Stand side-on to a cable at chest height, handle at your chest.', 'Press it straight out and hold 2 seconds without twisting.', 'Bring it back. Do all reps, then switch sides.'] });
 /* breathing */
@@ -2701,7 +2701,7 @@ var PROG = [
         { p: ['mc'], rx: L4([3, 30, 15], [3, 30, 15], [4, 40, 15], [4, 40, 15]), t: 's', circ: 'A' },
         { p: ['gsq'], rx: L4([3, 8, 75], [3, 10, 75], [4, 12, 75], [4, 12, 60]), circ: 'A' }],
     c: [F('cat', 1, 8, 0), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
-  { f: 'Upper body', sub: 'Chest · back · all 3 shoulder parts · arms', k: ['hand'],
+  { f: 'Upper body', sub: 'Chest · back · shoulders · arms', k: ['hand'],
     t: [F('twalk', 1, 600, 0, 's')],
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('hipflex', 1, 30, 0, 's'), F('pu', 1, 10, 0)],
     m: [{ p: ['clpd', 'lpd'], rx: 'acc', rot: 'b' },
@@ -2721,13 +2721,13 @@ var PROG = [
         { p: ['kbs'], rx: L4([3, 12, 75], [3, 15, 75], [4, 15, 75], [4, 15, 60]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['hipt'], rx: 'acc' },
-        { p: ['stepup'], rx: 'acc', t: 'e', note: 'Every Saturday: the closest move to climbing stairs' }],
+        { p: ['stepup'], rx: 'acc', t: 'e', note: 'The closest thing to climbing stairs' }],
     x: [{ p: ['zone2'], rx: L4([1, 1200, 0], [1, 1200, 0], [1, 1200, 0], [1, 1200, 0]), t: 's' }],
     c: [F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Home session', sub: 'Optional · push-ups · pull-ups · stretch', k: ['push', 'pull'], home: 1,
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('cat', 1, 8, 0)],
     c: [F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
-  { f: 'Full body', sub: 'Upper body + power, combined this week', k: [],
+  { f: 'Full body', sub: 'Upper body and Power in one go', k: [],
     t: [F('jog', 1, 600, 0, 's')],
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('pu', 1, 10, 0)],
     m: [{ p: ['sqj'], rx: L4([3, 3, 90], [3, 3, 90], [4, 4, 90], [4, 4, 90]) },
@@ -2744,7 +2744,7 @@ var PROG = [
     c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] },
   { f: 'Cricket warm-up', sub: 'Before a match · loosen up, then a few sprints', k: [], extra: 1,
     w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('armc', 1, 30, 0, 's'), F('hipflex', 1, 30, 0, 's'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'), F('sqj', 1, 5, 0)] },
-  { f: 'Active recovery', sub: 'Sunday · easy walk, then 10 min of mobility', k: [], extra: 1,
+  { f: 'Active recovery', sub: 'Sunday · easy walk, then 10 min of stretching', k: [], extra: 1,
     t: [F('bwalk', 1, 1800, 0, 's')],
     c: [F('cat', 1, 8, 0), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
 ];
@@ -3231,7 +3231,7 @@ function levelCoach() {
   var hitAvg = hits.length ? hits.reduce(function (a, b) { return a + b; }, 0) / hits.length : null;
   var c = [
     { k: 'count', label: Math.min(recs.length, need) + ' of ' + need + ' workouts done at this level', p: Math.min(1, recs.length / need) },
-    { k: 'cons', label: sched >= 4 ? Math.round(cons * 100) + '% of planned days done (aim for 75%)' : 'Turn up on at least 3 of every 4 planned days', p: sched >= 4 ? Math.min(1, cons / .75) : Math.min(.75, did / 4) },
+    { k: 'cons', label: sched >= 4 ? Math.round(cons * 100) + '% of planned days done (aim for 75%)' : 'Show up on 3 of every 4 planned days', p: sched >= 4 ? Math.min(1, cons / .75) : Math.min(.75, did / 4) },
     { k: 'hit', label: hitAvg == null ? 'Hit your target reps in at least 9 of 10 sets' : Math.round(hitAvg * 100) + '% of sets hit the target (aim for 90%)', p: hitAvg == null ? 0 : Math.min(1, hitAvg / .9) }
   ];
   // after one or two workouts the other two can look perfect, so they only count fully from the 4th workout
@@ -3260,7 +3260,7 @@ function coachCard(compact) {
     row2.appendChild(dn); row2.appendChild(stay); box.appendChild(row2); return box;
   }
   if (lc.lv === 4) { box.innerHTML = '<div class="co-top"><span class="co-ring" style="--p:100"><b>' + ICON.trophy + '</b></span><div><p class="co-eyebrow">Top level</p><h3>You\'re training at Expert</h3></div></div>' + (compact ? '' : '<p class="co-txt">Keep logging your sets and the app keeps raising weights and reps for you.</p>'); return box; }
-  box.innerHTML = '<button class="co-top co-open"><span class="co-ring" style="--p:' + lc.score + '"><b>' + lc.score + '%</b></span><div><p class="co-eyebrow">Progress to ' + lc.next + '</p><h3>' + (lc.score >= 75 ? 'Almost there' : lc.score >= 40 ? 'Getting stronger' : 'Building your base') + '</h3></div><span class="co-chev">' + ICON.chev + '</span></button>';
+  box.innerHTML = '<button class="co-top co-open"><span class="co-ring" style="--p:' + lc.score + '"><b>' + lc.score + '%</b></span><div><p class="co-eyebrow">Progress to ' + lc.next + '</p><h3>' + (lc.score >= 75 ? 'Almost there' : lc.score >= 40 ? 'Getting stronger' : 'Getting there') + '</h3></div><span class="co-chev">' + ICON.chev + '</span></button>';
   var list = h('ul', 'co-list');
   lc.crit.forEach(function (x) { list.appendChild(h('li', x.p >= 1 ? 'ok' : '', '<i>' + (x.p >= 1 ? ICON.check : '') + '</i><span>' + esc(x.label) + '</span>')); });
   list.appendChild(h('li', 'co-foot', '<span>When all three are ticked, we\'ll suggest moving up.</span>'));
@@ -3859,7 +3859,7 @@ function scrToday() {
   if (!st.onb) {
     var ob = h('section', 'c-card c-onb', '<p class="c-eyebrow">One minute</p><h3>Quick fitness check</h3><p class="c-sum">A few quick questions so your plan starts at the right level.</p>');
     var obb = h('button', 'btn btn-primary btn-wide', 'Start the check'); obb.onclick = openFitnessCheck; ob.appendChild(obb); sc.appendChild(ob);
-    if (!tp.pre) { sc.appendChild(h('p', 'c-fine', 'Your first workout appears here once the check is done.')); return s; }
+    if (!tp.pre) { sc.appendChild(h('p', 'c-fine', 'Your first workout shows up here after the check.')); return s; }
   }
 
   // fig: day focus for the moving cartoon at the top (none on sick days)
@@ -3901,7 +3901,7 @@ function scrToday() {
     if (tp.sunday) {
       var wt = weekTargets(mon), mins = 0;
       for (var wi = 0; wi < 7; wi++) { var wr = st.done[iso(addDays(mon, wi))]; if (wr && wr.min) mins += wr.min; }
-      hb = restHero('Sunday · Rest day', 'Recover and recharge', 'Muscles grow on rest days. Rest fully, or pick something light.', null, null, 'rest');
+      hb = restHero('Sunday · Rest day', 'Put your feet up', 'Your muscles grow on rest days. Rest, or do something light.', null, null, 'rest');
       hb.appendChild(h('p', 'c-hlabel', 'Your week'));
       var ws = h('div', 'c-wstats');
       [[cnt + '<small>/' + goal + '</small>', 'workouts', cnt >= goal], wt.n ? [wt.hit + '<small>/' + wt.n + '</small>', 'targets', wt.hit >= wt.n] : null, [mins >= 60 ? Math.floor(mins / 60) + '<small>h</small> ' + (mins % 60) + '<small>m</small>' : mins + '<small>m</small>', 'trained']].forEach(function (x) {
@@ -3917,10 +3917,10 @@ function scrToday() {
       hb = restHero(DAYS[di] + ' · Sick day', 'Full rest today', 'Take it easy. It won\'t count against your week.', CI.drop, 'sick');
       var us = h('button', 'link-btn', 'I feel better, undo'); us.onclick = function () { delete st.sick[tk]; save(); render('swap'); }; hb.appendChild(us);
     } else if (tp.rest) {
-      hb = restHero(DAYS[di] + ' · Rest day', 'Taking it easy', 'You chose to rest. The rest of the week adjusts on its own.', null, null, 'rest');
+      hb = restHero(DAYS[di] + ' · Rest day', 'Rest day it is', 'No problem. The rest of the week moves around to fit.', null, null, 'rest');
       var un = h('button', 'link-btn', 'Undo rest day'); un.onclick = function () { delete st.rest[tk]; save(); render('swap'); }; hb.appendChild(un);
     } else if (tp.weekDone) {
-      hb = restHero(DAYS[di] + ' · Week complete', 'All done this week', 'Every workout this week is finished. Enjoy a walk or rest.', CI.trophy, 'win', 'rest');
+      hb = restHero(DAYS[di] + ' · Week complete', 'All done this week', 'You did every workout this week. Go for a walk or just rest.', CI.trophy, 'win', 'rest');
       hb.appendChild(chips([[CI.check2, '<b>' + cnt + '</b> of ' + goal + ' workouts', 'ok']]));
     } else {
       restHero(DAYS[di] + ' · Done', 'Done for today', 'Workout saved. See you tomorrow.', CI.check2, 'win', 'rest');
@@ -3966,7 +3966,7 @@ function scrToday() {
   var tmr = addDays(t, 1), tmk = iso(tmr), nx = wd(tmr) === 6 ? null : (wd(tmr) === 0 ? wkInfo(tmr).sched : w.sched).filter(function (x) { return x.date === tmk; })[0];
   sc.appendChild(secLabel('Tomorrow'));
   sc.appendChild(listGroup([nx ? listRow({ title: esc(PROG[nx.day].f), sub: esc(PROG[nx.day].sub), value: DAYS[wd(tmr)].slice(0, 3), onClick: function () { push({ name: 'day', mode: 'gym', day: nx.day, wd: wd(tmr) }); } })
-    : listRow({ title: 'Rest day', sub: wd(tmr) === 6 ? 'Sunday · recover and recharge' : 'Nothing planned · enjoy the break', chev: false })]));
+    : listRow({ title: 'Rest day', sub: wd(tmr) === 6 ? 'Sunday · rest up' : 'Nothing planned', chev: false })]));
 
   // backup nudge: after 5 workouts, and again a month after the last backup
   var nDone = Object.keys(st.done).length, bkOld = !st.lastBackup || (t - fromIso(st.lastBackup)) / 864e5 > 30;
@@ -4097,7 +4097,7 @@ function openChangeToday(d) {
     card.appendChild(listGroup([
       listRow({ icon: CI.timer, title: d.short || d.mini ? 'Back to the full workout' : 'Short on time', sub: d.short || d.mini ? 'Go back to the full plan' : 'Same workout, fewer sets · about ' + sMin + ' min', onClick: function () { if (st.short[tk] || st.mini[tk]) { delete st.short[tk]; delete st.mini[tk]; } else st.short[tk] = 1; save(); close(); render('swap'); } }),
       d.short || d.mini ? null : listRow({ icon: CI.flame, title: 'Bare minimum', sub: 'Warm-up, the two main lifts, a stretch · about ' + mMin + ' min', onClick: function () { st.mini[tk] = 1; save(); close(); render('swap'); } }),
-      listRow({ icon: ICON.moon, title: 'Rest today', sub: 'Skip today, the week adjusts', onClick: function () { st.rest[tk] = 1; save(); close(); render('swap'); toast('Rest day saved', 'The rest of your week adjusts on its own.'); } }),
+      listRow({ icon: ICON.moon, title: 'Rest today', sub: 'Skip today, the week adjusts', onClick: function () { st.rest[tk] = 1; save(); close(); render('swap'); toast('Rest day saved', 'We\'ll move the rest of the week around.'); } }),
       listRow({ icon: '<span class="c-plus">+</span>', title: 'Sick today', sub: 'Easy recovery or full rest', onClick: function () { close(); setTimeout(openSickSheet, 260); } })
     ]));
   });
@@ -4177,7 +4177,7 @@ function openRoadmap() {
     card.appendChild(h('h3', '', 'Three steps of 4 weeks'));
     card.appendChild(roadmapCard(false));
     card.appendChild(listGroup(ROAD.map(function (x, i) { return listRow({ title: 'Weeks ' + (i * 4 + 1) + '–' + (i * 4 + 4) + ' · ' + x.n, sub: x.s, cls: i === roadmap().blk ? 'cur' : '' }); })));
-    card.appendChild(h('p', 'c-fine', 'After week 12 a new round starts, from your stronger numbers.'));
+    card.appendChild(h('p', 'c-fine', 'After week 12 you start again, from your new numbers.'));
   });
 }
 /* ----- muscle balance: hard sets per muscle group (main muscle 1, helpers ½), about 10 a week each ----- */
@@ -4217,7 +4217,7 @@ function balanceBoost(d) {
     var it = d.items.filter(function (x) { return x.sec === 'm' && !x.lad && x.type !== 's' && exGroups(x.ex)[0] === g; })[0];
     if (!it) return;
     it.sets += 1; it.boost = g;
-    it.note = (it.note ? it.note + ' · ' : '') + '+1 set: your ' + MGROUPS.filter(function (x) { return x[0] === g; })[0][1].toLowerCase() + ' got too little work the last 2 weeks';
+    it.note = (it.note ? it.note + ' · ' : '') + '+1 set: your ' + MGROUPS.filter(function (x) { return x[0] === g; })[0][1].toLowerCase() + ' has had less work lately';
   });
 }
 /* ----- cricket: a warm-up before a match, and a lighter day after one ----- */
@@ -4285,10 +4285,10 @@ var WHY = {
   4: 'Your whole upper body gets a turn, so nothing falls behind.',
   5: 'Jumps keep your legs quick, and the easy cardio builds stamina.',
   6: 'A little extra skill work at home, only if you feel like it.',
-  7: 'A combined day, so you still hit everything this week even with fewer days.',
-  8: 'An easy day helps you bounce back. Rest is part of training.',
-  9: 'Warm muscles sprint faster and pull less. Five minutes now saves weeks out later.',
-  10: 'Moving gently on a rest day speeds up recovery and keeps you loose for Monday.'
+  7: 'Two days in one, so you still cover everything this week.',
+  8: 'An easy day to help you get back on your feet.',
+  9: 'Warm muscles are quicker and less likely to get hurt.',
+  10: 'Moving a little on a rest day helps you feel fresh for Monday.'
 };
 function whyToday(di) { return WHY[di] || ''; }
 
@@ -4352,7 +4352,7 @@ function openSickSheet() {
   var st = load(), tk = iso(today());
   openSheet(function (card, close) {
     card.appendChild(h('h3', '', 'Sick today?'));
-    card.appendChild(h('p', '', 'Pick what fits. Sick days never count against your week.'));
+    card.appendChild(h('p', '', 'Sick days never count against your week.'));
     card.appendChild(listGroup([
       listRow({ title: 'Stuffy nose or sore throat', sub: 'Easy recovery: 20-min walk and breathing', onClick: function () { st.sick[tk] = 'light'; delete st.short[tk]; save(); close(); render('swap'); } }),
       listRow({ title: 'Fever, chest, body aches or stomach', sub: 'Full rest today', onClick: function () { st.sick[tk] = 'rest'; save(); close(); render('swap'); } })
@@ -4461,7 +4461,7 @@ function openFreshStart() {
   var t = today(), nextMon = addDays(monday(t), 7), opts = wd(t) === 0 ? [[t, 'Today']] : [[t, 'Today'], [nextMon, 'Next Monday']], pick = opts[opts.length - 1][0];
   openSheet(function (card, close) {
     card.appendChild(h('h3', '', 'Start fresh'));
-    card.appendChild(h('p', '', 'Erases every workout, weight, test and skill step. Then a quick fitness check sets up your plan again from the beginning.'));
+    card.appendChild(h('p', '', 'This deletes all your workouts, weights and tests. You\'ll do the fitness check again after.'));
     card.appendChild(h('p', 'sh-label', 'Day one'));
     var g = h('div', 'pick-grid pick2');
     opts.forEach(function (o) {
@@ -4484,7 +4484,7 @@ function hm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart
 function p2(n) { return String(n).padStart(2, '0'); }
 // iPhone hands webcal:// links straight to the Calendar app, even from a Home Screen web app
 // (an https link to the file would open inside Ascend, where Calendar can't see it)
-function calOffline() { if (navigator.onLine) return false; toast('You\'re offline', 'Adding Calendar reminders needs internet once. Try again when you\'re connected.'); return true; }
+function calOffline() { if (navigator.onLine) return false; toast('You\'re offline', 'You need internet once to add reminders. Try again when you\'re online.'); return true; }
 function openCalFile(path, flag) {
   var url = new URL(path, location.href).href;
   var a = document.createElement('a'); a.href = url.replace(/^https?:/, 'webcal:'); document.body.appendChild(a); a.click(); a.remove();
@@ -4562,7 +4562,7 @@ function openWaterCal() {
 function openWidgetHelp() {
   openSheet(function (card) {
     card.appendChild(h('h3', '', 'Widget on Home or Lock Screen'));
-    card.appendChild(h('p', '', 'iPhone only lets App Store apps make their own widgets. Once your gym sessions are in Calendar, the built-in Calendar widget shows your next session.'));
+    card.appendChild(h('p', '', 'Ascend can\'t have its own widget, but once your gym times are in Calendar, the iPhone Calendar widget shows your next session.'));
     var ol = h('ol', 'c-steps');
     ['First add your gym sessions to Calendar (Me → Gym sessions).',
      '<b>Home Screen:</b> touch and hold an empty spot → Edit → Add Widget → Calendar → choose a size → Add Widget.',
@@ -4596,7 +4596,7 @@ function openLevelSheet() {
     var note = h('p', '', LEVELS[curLevel() - 1].note);
     card.appendChild(levelSwitch(function () { _wk = {}; close(); render('swap'); toast('Level changed', LEVELS[curLevel() - 1].name); }));
     card.appendChild(note);
-    card.appendChild(h('p', 'c-fine', 'The app suggests moving up when you\'re ready, so you rarely need to change this yourself.'));
+    card.appendChild(h('p', 'c-fine', 'We\'ll tell you when you\'re ready to move up, so you rarely need to change this.'));
   });
 }
 
@@ -4688,9 +4688,9 @@ function scrEx(e) {
     swBtn.onclick = function () {
       openSheet(function (card, close) {
         card.appendChild(h('h3', '', 'Swap ' + esc(ex.n)));
-        card.appendChild(h('p', '', 'Pick a similar exercise. We\'ll keep using it for this day until you change it back.'));
+        card.appendChild(h('p', '', 'Pick a similar exercise. We\'ll keep it for this day until you change it back.'));
         if (it.swapped) card.appendChild(listGroup([listRow({ title: 'Go back to ' + esc(EX[it.base].n), cls: 'accent', onClick: function () { delete load().swap[e.mode + '|' + e.day + '|' + it.key]; save(); close(); replaceTop(nav.stack[nav.stack.length - 1]); toast('Swap undone', ''); } })]));
-        if (!alts.length) card.appendChild(h('p', 'fine', 'No similar exercises available here.'));
+        if (!alts.length) card.appendChild(h('p', 'fine', 'Nothing similar to swap in here.'));
         var list = h('div', 'alt-list');
         alts.forEach(function (c) {
           var b = h('button', 'alt');
@@ -4730,7 +4730,7 @@ function scrEx(e) {
     ring.style.strokeDashoffset = 0;
     if (timed && n < it.sets) {
       tTitle.textContent = single ? 'Go for ' + fmtSec(setLen) : 'Set ' + (n + 1) + ' of ' + it.sets + ' · ' + fmtSec(setLen);
-      tSub.textContent = adjT ? (setLen > it.amt ? 'Longer than the plan (' + fmtSec(it.amt) + '). Nice! ' : 'Want more? Tap +10s. ') + 'We\'ll tick the set when the timer ends.' : 'Tap Start and keep going until the timer ends. We\'ll mark it done for you.';
+      tSub.textContent = adjT ? (setLen > it.amt ? 'Longer than the plan (' + fmtSec(it.amt) + '). Nice! ' : 'Want more? Tap +10s. ') + 'We\'ll tick the set when the timer ends.' : 'Tap Start and keep going till the timer ends. We\'ll tick it for you.';
       tAct.innerHTML = '';
       if (adjT) {
         var mi = h('button', 'btn btn-ghost btn-sm t-adj', '−10s'), pl = h('button', 'btn btn-ghost btn-sm t-adj', '+10s');
@@ -4859,12 +4859,12 @@ function scrEx(e) {
         var f = inp.files && inp.files[0]; if (!f) return;
         if (f.size > 60 * 1024 * 1024) { msg.textContent = 'That file is over 60 MB. Trim it or pick a shorter clip.'; return; }
         msg.textContent = 'Saving…';
-        vidPut(ex.id, f).then(function () { replaceTop(nav.stack[nav.stack.length - 1]); }).catch(function () { msg.textContent = 'Could not save the video. Your phone may be low on storage.'; });
+        vidPut(ex.id, f).then(function () { replaceTop(nav.stack[nav.stack.length - 1]); }).catch(function () { msg.textContent = 'Couldn\'t save the video. Your phone might be low on space.'; });
       };
       row.appendChild(inp); row.appendChild(lab);
       if (url) { var rm = h('button', 'btn btn-ghost mv-btn mv-rm', 'Remove'); rm.onclick = function () { vidDel(ex.id).then(function () { replaceTop(nav.stack[nav.stack.length - 1]); }); }; row.appendChild(rm); }
       mine.appendChild(row);
-      var msg = h('p', 'fine mv-msg', url ? 'Saved on this phone only and plays offline, here and in the guided workout.' : 'Pick a clip from your Photos or Files. It stays on this phone, plays offline and replaces the animation for this exercise.');
+      var msg = h('p', 'fine mv-msg', url ? 'Saved on this phone. It plays here and during the workout.' : 'Pick a clip from Photos or Files. It plays here instead of the cartoon and stays on this phone.');
       mine.appendChild(msg);
     });
   }
@@ -4899,9 +4899,9 @@ function scrProgress() {
   // this week's targets, then next week's once this week is over
   var wt = weekTargets(mon0), over = wd(t) === 6 || !wt.left;
   sc.appendChild(secLabel('This week\'s targets', wt.n ? wt.hit + ' of ' + wt.n + ' reached' : ''));
-  if (!wt.days.length) sc.appendChild(h('p', 'c-empty', 'Each workout day has targets for your main lifts. They show up here.'));
+  if (!wt.days.length) sc.appendChild(h('p', 'c-empty', 'Targets for your main lifts show up here.'));
   else sc.appendChild(listGroup(wt.days.map(targetDayRow)));
-  if (over && wt.n) sc.appendChild(h('p', 'c-fine', wt.hit === wt.n ? 'Every target reached this week. Next week goes up a step.' : 'You reached ' + wt.hit + ' of ' + wt.n + ' targets this week. The missed ones stay the same next week, so you get another go.'));
+  if (over && wt.n) sc.appendChild(h('p', 'c-fine', wt.hit === wt.n ? 'You hit every target this week. Next week goes up a little.' : 'You reached ' + wt.hit + ' of ' + wt.n + ' targets this week. The missed ones stay the same next week, so you get another go.'));
   if (over) {
     var nm = addDays(mon0, 7), nt = asOf(nm, function () { return weekTargets(nm); });
     if (nt.days.length) { sc.appendChild(secLabel('Next week\'s targets', 'From ' + fmtDate(nm, { day: 'numeric', month: 'short' }))); sc.appendChild(listGroup(nt.days.map(targetDayRow))); }
@@ -4923,7 +4923,7 @@ function scrProgress() {
   });
   rows.sort(function (x, y) { return x.last < y.last ? 1 : -1; });
   sc.appendChild(secLabel('Your lifts', rows.length ? 'Start → now' : ''));
-  if (!rows.length) sc.appendChild(h('p', 'c-empty', 'After your first workout, every exercise shows where you started and where you are now.'));
+  if (!rows.length) sc.appendChild(h('p', 'c-empty', 'After your first workout you\'ll see where you started and where you are now.'));
   else sc.appendChild(listGroup(rows.slice(0, 15).map(function (x) {
     var nowV = x.hold ? fmtSec(x.b) : fmtKg(x.b.kg) + ' <small>× ' + x.b.reps + '</small>', d = x.hold ? x.b - x.a : Math.round((x.b.kg - x.a.kg) * 10) / 10;
     return listRow({ title: esc(EX[x.id].n), sub: 'Started at ' + (x.hold ? fmtSec(x.a) : fmtKg(x.a.kg) + ' × ' + x.a.reps) + ' · ' + fmtDate(fromIso(x.first), { day: 'numeric', month: 'short' }),
@@ -5017,11 +5017,11 @@ function openLadderSheet(name) {
     card.appendChild(h('p', 'sh-eyebrow', 'Skill · ' + L.name + ' · step ' + (s2.i + 1) + ' of ' + L.steps.length));
     card.appendChild(h('h3', '', esc(EX[step.id].n)));
     card.appendChild(h('div', 'c-stats c-stats2', '<div><b>' + unit(s2.n) + '</b><span>Now</span></div><div><b>' + unit(step.goal) + '</b><span>Goal</span></div>'));
-    card.appendChild(h('p', '', 'When you finish all sets at the target, the target goes up. Reach the goal and the next step unlocks.'));
+    card.appendChild(h('p', '', 'Hit the target on every set and it goes up. Reach the goal to unlock the next step.'));
     card.appendChild(listGroup(L.steps.map(function (x, i) {
       return listRow({ title: esc(EX[x.id].n), cls: i < s2.i ? 'past' : i === s2.i ? 'cur' : 'fut', value: i < s2.i ? '<span class="c-done">' + CI.check2 + '</span>' : i === s2.i ? 'Now' : '' });
     })));
-    if (!nx) card.appendChild(h('p', 'c-fine', 'Top step reached. Keep building reps here.'));
+    if (!nx) card.appendChild(h('p', 'c-fine', 'This is the top step. Keep adding reps.'));
   });
 }
 function backupCard() {
@@ -5059,7 +5059,7 @@ function saveBackup() {
   try {
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); done();
-  } catch (e) { toast('Could not save backup', 'Please try again.'); }
+  } catch (e) { toast('Couldn\'t save the backup', 'Give it another go.'); }
 }
 function restoreBackup(f) {
   var r = new FileReader();
@@ -5069,7 +5069,7 @@ function restoreBackup(f) {
     if (!d || !d.start || !d.done) { toast('That file isn\'t an Ascend backup', 'Pick the .json file you saved before.'); return; }
     openSheet(function (card, close) {
       card.appendChild(h('h3', '', 'Restore backup?'));
-      card.appendChild(h('p', '', 'This replaces what\'s on this phone with your backup' + (j.saved ? ' from ' + fmtDate(new Date(j.saved), { day: 'numeric', month: 'short', year: 'numeric' }) : '') + ' (' + Object.keys(d.done).length + ' workouts).'));
+      card.appendChild(h('p', '', 'This swaps what\'s on this phone for your backup' + (j.saved ? ' from ' + fmtDate(new Date(j.saved), { day: 'numeric', month: 'short', year: 'numeric' }) : '') + ' (' + Object.keys(d.done).length + ' workouts).'));
       var y = h('button', 'btn btn-primary btn-wide', 'Restore'), n = h('button', 'btn btn-ghost btn-wide', 'Cancel');
       y.onclick = function () { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} mem = null; load(); nav.stack = []; close(); render('swap'); toast('Backup restored', 'Welcome back!'); };
       n.onclick = close;
@@ -5151,7 +5151,7 @@ function toast(title, sub) {
 function weightReview(items, e) {
   var box = h('section', 'fb-card wr-card'), vals = {};
   box.appendChild(h('h3', '', 'Add your weights · 20 sec'));
-  box.appendChild(h('p', '', 'So next time the app can tell you when to go heavier.'));
+  box.appendChild(h('p', '', 'So next time we know when you can go heavier.'));
   items.forEach(function (it) {
     vals[it.ex.id] = 0;
     var row = h('div', 'wr-row', '<span>' + esc(it.ex.n) + '</span>');
@@ -5500,7 +5500,7 @@ function scrPlay(e) {
     ctr.innerHTML = ''; bExtra.hidden = true; bar.firstChild.style.width = '100%';
     where.innerHTML = '<b>Workout done</b>'; close.style.visibility = 'hidden'; snd.style.visibility = 'hidden';
     var fin = h('button', 'btn btn-primary btn-wide', 'Back to Today'); fin.onclick = function () { back(); }; ctr.appendChild(fin);
-    tone(784, .2, .3); setTimeout(function () { tone(1046, .4, .3); }, 180); say('Workout done. Great job.');
+    tone(784, .2, .3); setTimeout(function () { tone(1046, .4, .3); }, 180); say('That\'s the workout done. Nice work.');
   }
   function stop() { if (iv) { clearInterval(iv); iv = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (er) {} }
   player = { stop: stop };
@@ -5524,7 +5524,7 @@ function beep() {
     o.start(n); o.stop(n + 0.4);
   } catch (e) {}
 }
-function celebrate() { toast('Workout complete', 'Saved to your calendar'); }
+function celebrate() { toast('Workout saved', 'Nice work today.'); }
 
 var LOGO_SVG = '<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.5" fill="#0B0F16"/><g transform="translate(50 50) scale(0.86) translate(-50 -50)"><path d="M14 80 L40 42 L52 58 L63 42 L86 80" fill="none" stroke="#F2F4F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="26" r="7" fill="#2FC18B"/></g></svg>';
 /* ================= Boot ================= */
