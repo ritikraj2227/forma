@@ -2643,7 +2643,7 @@ function curLevel() { var l = load().level; return l >= 1 && l <= 4 ? l : 1; }
 function F(id, sets, amt, rest, type) { return { p: [id], rx: [sets, amt, rest], t: type || 'r', fixed: 1 }; }
 var RX = {
   main: { 1: [3, 10, 120], 2: [4, 8, 150], 3: [4, 6, 180], 4: [5, 5, 180] },
-  acc: { 1: [3, 12, 75], 2: [3, 10, 90], 3: [3, 10, 90], 4: [4, 10, 90] },
+  acc: { 1: [3, 12, 90], 2: [3, 10, 120], 3: [3, 10, 120], 4: [4, 10, 120] },
   iso: { 1: [2, 12, 60], 2: [3, 12, 60], 3: [3, 12, 60], 4: [4, 12, 60] }
 };
 function L4(a, b, c, d) { return { 1: a, 2: b, 3: c, 4: d }; }
@@ -2671,7 +2671,7 @@ var PROG = [
     x: [{ p: ['hkr', 'lr'], rx: L4([2, 8, 45], [3, 10, 45], [3, 12, 45], [3, 15, 45]) }],
     c: [F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Legs', sub: 'Quads · hamstrings · glutes · core', k: ['squat'],
-    t: [F('twalk', 1, 600, 0, 's')],
+    t: [F('walk', 1, 300, 0, 's')],
     w: [BREATH_IN, F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
     m: [{ p: ['bbsq', 'pbsq'], l1: ['gsq'], rx: 'main', rot: 'b' },
         { p: ['rdl', 'dbrdl'], l1: ['dbrdl'], rx: 'acc', rot: 'b' },
@@ -2681,7 +2681,7 @@ var PROG = [
         { p: ['craise', 'calf'], rx: L4([2, 15, 45], [3, 15, 45], [4, 15, 45], [4, 20, 45]) }],
     x: [{ p: ['splank'], rx: L4([2, 20, 30], [2, 30, 30], [3, 40, 30], [3, 45, 30]), t: 's' },
         { p: ['bdog'], rx: L4([2, 8, 30], [2, 10, 30], [3, 10, 30], [3, 12, 30]), t: 'e' }],
-    c: [F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
+    c: [F('walk', 1, 300, 0, 's'), F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Engine', sub: 'Stamina · heart & lungs · full body', k: ['core'],
     t: [{ p: ['stairint'], rx: [4, 60, 60], t: 's', fixed: 1, note: '1 min steep (12–15% incline), then 1 min easy at 5%' }],
     w: [BREATH_IN, F('jj', 1, 45, 0, 's'), F('hk', 1, 30, 0, 's'), F('inch', 1, 5, 0)],
@@ -2690,7 +2690,7 @@ var PROG = [
         { p: ['pu'], rx: L4([3, 8, 15], [3, 10, 15], [4, 12, 15], [4, 15, 15]), circ: 'A' },
         { p: ['irow'], rx: L4([3, 8, 15], [3, 10, 15], [4, 12, 15], [4, 12, 15]), circ: 'A' },
         { p: ['mc'], rx: L4([3, 30, 15], [3, 30, 15], [4, 40, 15], [4, 40, 15]), t: 's', circ: 'A' },
-        { p: ['sqj'], rx: L4([3, 8, 75], [3, 10, 75], [4, 12, 75], [4, 12, 60]), circ: 'A' }],
+        { p: ['gsq'], rx: L4([3, 8, 75], [3, 10, 75], [4, 12, 75], [4, 12, 60]), circ: 'A' }],
     c: [F('cat', 1, 8, 0), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
   { f: 'Upper body', sub: 'Chest · back · all 3 shoulder parts · arms', k: ['hand'],
     t: [F('twalk', 1, 600, 0, 's')],
@@ -2698,7 +2698,7 @@ var PROG = [
     m: [{ p: ['clpd', 'lpd'], rx: 'acc', rot: 'b' },
         { p: ['idbp', 'ilbench', 'dbbench'], rx: 'acc', rot: 'b' },
         { p: ['dbrow', 'scrow', 'bbrow'], rx: 'acc' },
-        { p: ['pdip'], l1: ['bdip'], rx: L4([2, 8, 90], [3, 8, 90], [3, 10, 90], [4, 10, 90]) },
+        { p: ['pdip'], l1: ['tpu'], rx: L4([2, 8, 90], [3, 8, 90], [3, 10, 90], [4, 10, 90]) },
         { p: ['sdbp', 'ohp'], rx: 'iso' },
         { p: ['rdfly', 'fpull'], rx: 'iso' },
         { p: ['hcurl', 'icurl', 'cbcurl'], rx: 'iso', circ: 'B', note: 'Back to back with the next exercise' },
@@ -2706,7 +2706,7 @@ var PROG = [
     x: [{ p: ['dbug', 'bdog'], rx: L4([2, 8, 30], [3, 10, 30], [3, 12, 30], [3, 12, 30]), t: 'e' }],
     c: [F('child', 1, 45, 0, 's'), F('cobra', 1, 30, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Power + lower', sub: 'Jumps · deadlift · glutes · easy cardio', k: [], xName: 'Easy cardio',
-    t: [F('jog', 1, 600, 0, 's')],
+    t: [F('walk', 1, 300, 0, 's')],
     w: [BREATH_IN, F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('sqj', 1, 5, 0)],
     m: [{ p: ['sqj'], rx: L4([3, 3, 90], [4, 3, 90], [4, 4, 90], [5, 4, 90]), note: 'Full power, full rest' },
         { p: ['kbs'], rx: L4([3, 12, 75], [3, 15, 75], [4, 15, 75], [4, 15, 60]) },
@@ -2714,7 +2714,7 @@ var PROG = [
         { p: ['hipt'], rx: 'acc' },
         { p: ['stepup'], rx: 'acc', t: 'e', note: 'Every Saturday: the closest move to climbing stairs' },
         { p: ['hang'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
-    x: [{ p: ['zone2'], rx: L4([1, 1200, 0], [1, 1200, 0], [1, 1200, 0], [1, 1200, 0]), t: 's' }],
+    x: [{ p: ['zone2'], rx: L4([1, 1500, 0], [1, 1500, 0], [1, 1500, 0], [1, 1500, 0]), t: 's' }],
     c: [F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Home session', sub: 'Optional · push-ups · pull-ups · stretch', k: ['push', 'pull'], home: 1,
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('cat', 1, 8, 0)],
@@ -2927,7 +2927,8 @@ function syncDone(d) {
 }
 
 /* ----- the week: a ranked list of workouts, not fixed dates ----- */
-var CANON = [0, 1, 2, 3, 4, 5], DROP_ORDER = [3, 5, 4, 7, 0, 1, 2];
+// week order Push, Legs, Pull, Engine, Upper, Power: about 48 h between hard leg days (ACSM, NSCA)
+var CANON = [0, 2, 1, 3, 4, 5], DROP_ORDER = [3, 5, 4, 7, 0, 1, 2];
 function recDay(rec, date) { return rec.v === 2 ? rec.day : (wd(date) <= 5 ? wd(date) : -1); }
 function wkInfo(t) {
   t = t || today();
@@ -4218,6 +4219,13 @@ function warmupSets(kg) {
   pc.forEach(function (p) { var w = r(kg * p[0]); if (w > out[out.length - 1][0] && w < kg) out.push([w, p[1]]); });
   return out;
 }
+// first weighted main exercise of the day (dumbbells and machines too): 1-2 light sets, a few reps
+function lightWarm(kg) {
+  var r = function (x) { return Math.max(2.5, Math.round(x / 2.5) * 2.5); };
+  if (!kg) return 'Warm up first: 1–2 easy sets of 6–8 reps with a light weight.';
+  var a = r(kg * .5), b = r(kg * .75);
+  return 'Warm-up sets first: ' + a + ' kg × 8' + (b > a && b < kg ? ' · ' + b + ' kg × 4' : '');
+}
 function warmupText(kg) { var w = warmupSets(kg); return w.length ? 'Warm-up sets: ' + w.map(function (x) { return (x[0] === 20 ? 'bar' : x[0] + ' kg') + ' × ' + x[1]; }).join(' · ') : ''; }
 /* ----- why today: every workout says why it matters ----- */
 var WHY = {
@@ -5183,6 +5191,7 @@ function scrPlay(e) {
   var curCardio = null, curTalk = null;
   var s = h('section', 'screen player'), idx = 0, endAt = 0, startAt = 0, left = 0, paused = false, pausedLeft = 0, iv = null, lastSec = -1, curEx = null;
   var totalSets = d.items.reduce(function (a, it) { return a + it.sets; }, 0);
+  var firstWeighted = d.items.filter(function (it) { return it.sec === 'm' && WEIGHTED[it.ex.id] && loggable(it); })[0];
   var t0 = Date.now(), pausedTotal = 0, pbsHit = [], curLog = null, prevSame = lastSame(e.mode, e.day);
 
   // top bar
@@ -5308,7 +5317,9 @@ function scrPlay(e) {
       }
       if (W) stp.appendChild(stepper(curLog.kg ? 'kg' : 'weight (kg)', 'kg', 2.5, function (x) { return x ? String(x) : '<span class="stp-add">Add</span>'; }));
       stp.appendChild(stepper(it.type === 'e' ? 'reps each side' : 'reps', 'reps', 1, String));
-      if (BARBELL[ex.id]) { if (st.s === 0 && WARM_LIFTS[ex.id] && warmupText(curLog.kg)) stp.appendChild(h('p', 'pl-last', esc(warmupText(curLog.kg)))); plateEl = h('p', 'pl-last pl-plates', esc(plateText(curLog.kg))); stp.appendChild(plateEl); }
+      var barWarm = BARBELL[ex.id] && WARM_LIFTS[ex.id] && warmupText(curLog.kg);
+      if (st.s === 0 && !barWarm && W && firstWeighted === it) stp.appendChild(h('p', 'pl-last', esc(lightWarm(curLog.kg))));
+      if (BARBELL[ex.id]) { if (st.s === 0 && barWarm) stp.appendChild(h('p', 'pl-last', esc(barWarm))); plateEl = h('p', 'pl-last pl-plates', esc(plateText(curLog.kg))); stp.appendChild(plateEl); }
       var pn = st.s === 0 ? progressNote(it) : '', ll = lastLog(ex.id), lls = ll && (ll.sets[st.s] || ll.sets[ll.sets.length - 1]);
       if (pn) stp.appendChild(h('p', 'pl-last pl-prog', esc(pn)));
       else if (lls) stp.appendChild(h('p', 'pl-last', 'Last time: ' + fmtSet(lls, W)));
