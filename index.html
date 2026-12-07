@@ -674,9 +674,11 @@ html[data-theme="light"] .pl-phase, html[data-theme="light"] .pl-where b { color
 .pick.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--bg2)); }
 .pick.on span { color: var(--text); }
 .sh-label { color: var(--text) !important; font-weight: 700; margin: 6px 0 0 !important; }
+.pick-grid.pick6 { grid-template-columns: repeat(6, 1fr); gap: 6px; } .pick-grid.pick6 .pick { min-height: 48px; padding: 4px; }
 .pick-list { display: grid; gap: 8px; margin-bottom: 6px; }
 .pick-list .pick { min-height: 50px; place-content: center start; text-align: left; padding: 8px 16px; }
 .pick-list .pick span { font-size: 15px; color: var(--text); }
+.pl-hurt { justify-self: center; margin-top: 6px; padding: 6px 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .c-later { display: block; margin: 6px auto 0; font-size: 14px; }
 .sh-hint { text-align: center; font-size: 13.5px; color: var(--muted); margin: 2px 0 0 !important; }
 .stp-row { padding: 8px; }
@@ -2650,7 +2652,7 @@ function curLevel() { var l = load().level; return l >= 1 && l <= 4 ? l : 1; }
 function F(id, sets, amt, rest, type) { return { p: [id], rx: [sets, amt, rest], t: type || 'r', fixed: 1 }; }
 var RX = {
   main: { 1: [3, 10, 120], 2: [4, 8, 150], 3: [4, 6, 180], 4: [5, 5, 180] },
-  acc: { 1: [3, 12, 90], 2: [3, 10, 120], 3: [3, 10, 120], 4: [4, 10, 120] },
+  acc: { 1: [2, 12, 90], 2: [3, 10, 120], 3: [3, 10, 120], 4: [4, 10, 120] },
   iso: { 1: [2, 12, 60], 2: [3, 12, 60], 3: [3, 12, 60], 4: [4, 12, 60] }
 };
 function L4(a, b, c, d) { return { 1: a, 2: b, 3: c, 4: d }; }
@@ -2678,7 +2680,7 @@ var PROG = [
         { p: ['ezcurl', 'bbcurl', 'cbcurl'], rx: 'iso' },
         { p: ['hang'], rx: L4([2, 30, 60], [3, 40, 75], [3, 45, 75], [4, 45, 75]), t: 's' }],
     x: [{ p: ['hkr', 'lr'], rx: L4([2, 8, 45], [3, 10, 45], [3, 12, 45], [3, 15, 45]) }],
-    c: [F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
+    c: [F('zone2', 1, 1200, 0, 's'), F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Legs', sub: 'Quads · hamstrings · glutes · core', k: ['squat'],
     t: [F('walk', 1, 300, 0, 's')],
     w: [BREATH_IN, F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
@@ -2787,6 +2789,10 @@ var _wk = {};
 var L1_ALT = { dl: 'dbrdl', rdl: 'dbrdl', hipt: 'slgb', bbsq: 'gsq', pbsq: 'gsq', bench: 'dbbench', ilbench: 'idbp', ohp: 'sdbp', bbrow: 'dbrow', bbcurl: 'ezcurl' };
 // one-leg or one-arm moves counted per side
 var ONE_SIDE = { slgb: 1 };
+// never trained: the first 2 weeks skip jumps and tricky moves while the basics settle in
+var NEW_ALT = { sqj: 'gsq', kbs: 'gb', skull: 'pd', jlunge: 'rlunge', burpee: 'sq' };
+// rep targets above 10 snap to numbers people expect (14 -> 15, 17 -> 15, 11 -> 12)
+function niceReps(n) { if (n <= 10) return n; var N = [12, 15, 20, 25, 30], b = N[0]; N.forEach(function (x) { if (Math.abs(x - n) <= Math.abs(b - n)) b = x; }); return b; }
 // small one-joint moves: 60 s rest is plenty (longer rests matter for big moves)
 var ISO_MOVE = { cfly: 1, lowfly: 1, lat: 1, cablat: 1, frr: 1, rdfly: 1, fpull: 1, icurl: 1, cbcurl: 1, hcurl: 1, ezcurl: 1, bbcurl: 1, pd: 1, ohe: 1, ocext: 1, skull: 1, lcurl: 1, craise: 1, calf: 1 };
 // what the latest fitness check says you can do
@@ -2860,6 +2866,12 @@ function buildDay(mode, di, opts) {
         if (ladState('push').i === 0 && (id === 'pu' || id === 'tpu' || id === 'cpu')) id = 'inpu';
         if (!canJog() && id === 'jog') id = 'walk';
         if (!canJog() && id === 'run') id = 'bike';
+        if (cb && cb.kind === 'new' && NEW_ALT[id]) { id = sec === 'w' && id === 'sqj' ? 'lswing' : NEW_ALT[id]; if (type === 'r' && sec !== 'w') amt = Math.max(amt, 10); }
+        // Beginner weights stay in the 8+ rep range, even on days built around heavy fives
+        if (lv === 1 && WEIGHTED[id] && type === 'r' && amt < 8) amt = 8;
+        // planks no longer than the fitness check showed
+        var lt0 = lastTest();
+        if (lt0 && lt0.plank && type === 's') { if (id === 'plank') amt = Math.min(amt, Math.max(10, round5(lt0.plank))); if (id === 'splank') amt = Math.min(amt, Math.max(10, round5(lt0.plank * .6))); }
         if (!sl.fixed && (sec === 'm' || sec === 'x') && sets > 1) {
           sets = Math.max(2, sets + ph.sets);
           if (type === 's') { if (amt < 120) amt += ph.secs; }
@@ -2868,12 +2880,14 @@ function buildDay(mode, di, opts) {
           if (adj && sl.rx !== 'main') { if (type === 's' && amt < 120) amt = round5(amt * (1 + .1 * adj)); else if (type === 'r' || type === 'e') amt = Math.max(3, Math.round(amt * (1 + .1 * adj))); }
         }
       }
+      if (!lad && (type === 'r' || type === 'e')) amt = niceReps(amt);
       if ((short || mini) && sec === 't') amt = Math.min(amt, 300);
       if (mini && sec === 'm') sets = Math.min(sets, 2);
       // Engine intervals: rest shrinks 15 s every 4-week block (to 60 s), then one more interval per block (to 10)
       if (di === 3 && sec === 'm' && type === 's' && /^(row|bike|run)$/.test(id)) { var bl = cy.block; rest = Math.max(60, rest - 15 * bl); sets = Math.min(10, sets + Math.max(0, bl - 4)); }
       // easy cardio: +2 min for every session you could still talk through, up to 25 min
-      if (id === 'zone2') amt = Math.min(1500, amt + 120 * cardioLog('zone2').filter(function (x) { return x.talk !== 3; }).length);
+      if (id === 'zone2' && di === 1) amt = lv <= 2 ? 1200 : 900;
+      else if (id === 'zone2') amt = Math.min(1500, amt + 120 * cardioLog('zone2').filter(function (x) { return x.talk !== 3; }).length);
       // stair intervals grow with the 12-week roadmap: 4 in Base, 5 in Build, 6 in Peak
       if (id === 'stairint') sets = short || mini ? 3 : [4, 5, 6][roadmap().blk];
       if (cb && (sec === 'm' || sec === 'k') && sets > 2) sets -= 1;
@@ -2882,6 +2896,12 @@ function buildDay(mode, di, opts) {
       items.push({ key: key, sec: sec, ex: EX[id], sets: sets, amt: amt, rest: rest, type: type, base: base, swapped: id !== base, lad: lad, circ: sl.circ || null, note: sl.note || '' });
     });
   });
+  // the same move twice in one workout: the skill step wins (it tracks your progress), otherwise keep the first
+  var seen = {};
+  items.forEach(function (it) { if (it.sec === 'k') seen[it.ex.id] = 1; });
+  var skipT = st.skipT && st.skipT.d === tk ? st.skipT.k : {};
+  items = items.filter(function (it) { return !skipT[di + '|' + it.key]; });
+  items = items.filter(function (it) { if (it.sec !== 'm' && it.sec !== 'x') return true; if (seen[it.ex.id]) return false; seen[it.ex.id] = 1; return true; });
   var out = { mode: 'gym', day: di, focus: def.f, sub: def.sub, items: items, level: lv, short: short, mini: mini, names: def.xName ? { x: def.xName } : {}, home: !!def.home };
   if (di <= 5 || di === 7) balanceBoost(out);
   if (afterCricket() && (di <= 5 || di === 7)) {
@@ -2959,6 +2979,9 @@ function syncDone(d) {
 // week order Push, Legs, Pull, Engine, Upper, Power: about 48 h between hard leg days (ACSM, NSCA)
 var CANON = [0, 2, 1, 3, 4, 5], DROP_ORDER = [3, 5, 4, 7, 0, 1, 2];
 function recDay(rec, date) { return rec.v === 2 ? rec.day : (wd(date) <= 5 ? wd(date) : -1); }
+// gym days the person picked (Mon=0 … Sat=5); Sunday is always off. A day off can be turned into a gym day just for that date.
+function gymDays() { var g = load().gymDays; return g && g.length ? g : [0, 1, 2, 3, 4, 5]; }
+function offDay(date) { var w = wd(date), st = load(); if (w === 6) return true; return gymDays().indexOf(w) < 0 && !(st.extra && st.extra[iso(date)]); }
 function wkInfo(t) {
   t = t || today();
   var st = load(), mon = monday(t), tw = wd(t), done = {}, slots = 0, doneN = 0;
@@ -2970,7 +2993,7 @@ function wkInfo(t) {
   }
   for (var j = tw; j <= 5; j++) {
     var k = iso(addDays(mon, j));
-    if (st.rest[k] || st.sick[k] || st.recover[k] || st.done[k]) continue;
+    if (st.rest[k] || st.sick[k] || st.recover[k] || st.done[k] || offDay(addDays(mon, j))) continue;
     slots++;
   }
   var rem = CANON.filter(function (x) { return !done[x]; }), need = rem.length - slots, dropped = [], engineDrop = false, merged = false;
@@ -2982,7 +3005,7 @@ function wkInfo(t) {
   var sched = [], qi = 0;
   for (var m = tw; m <= 5 && qi < rem.length; m++) {
     var dk = iso(addDays(mon, m));
-    if (st.rest[dk] || st.sick[dk] || st.recover[dk] || st.done[dk]) continue;
+    if (st.rest[dk] || st.sick[dk] || st.recover[dk] || st.done[dk] || offDay(addDays(mon, m))) continue;
     sched.push({ date: dk, day: rem[qi++] });
   }
   return { rem: rem, sched: sched, dropped: dropped, engineDrop: engineDrop && !done[3], merged: merged, doneN: doneN, slots: slots };
@@ -2993,7 +3016,7 @@ function dayStatus(date) {
   if (st.done[k]) return 'done';
   if (st.sick[k]) return 'sick';
   if (st.rest[k]) return 'rest';
-  if (wd(date) === 6) return 'off';
+  if (offDay(date)) return 'off';
   if (date < fromIso(st.start) || st.v2from && iso(date) < st.v2from) return 'before';
   if (date < t) return 'missed';
   if (+date === +t) return 'today';
@@ -3008,6 +3031,7 @@ function todayPlan() {
   if (st.sick[k] === 'light') return { day: 8, sick: 'light' };
   if (st.rest[k]) return { day: -1, rest: 1 };
   if (wd(t) === 6) return { day: -1, sunday: 1 };
+  if (offDay(t)) return { day: -1, off: 1 };
   var w = wkInfo(t);
   if (!w.rem.length) return { day: -1, weekDone: 1 };
   return { day: w.rem[0], wk: w };
@@ -3020,7 +3044,7 @@ function weekCount(mon) {
 function weekGoal(mon) {
   var st = load(), sick = 0;
   for (var i = 0; i < 6; i++) { var kk = iso(addDays(mon, i)); if (st.sick[kk] || st.recover[kk]) sick++; }
-  return Math.max(1, 5 - sick);
+  return Math.max(1, Math.min(gymDays().length, 5) - sick);
 }
 function streak() {
   var st = load(), first = monday(fromIso(st.start)), w = monday(today()), n = 0;
@@ -3042,7 +3066,7 @@ function comeback() {
   var keys = Object.keys(st.done).filter(function (k) { return k < tk; }).sort(), last = keys[keys.length - 1];
   if (!last) return null;
   var n = 0;
-  for (var d = addDays(fromIso(last), 1); d < t; d = addDays(d, 1)) { var k = iso(d); if (wd(d) === 6 || st.rest[k] || st.sick[k]) continue; n++; }
+  for (var d = addDays(fromIso(last), 1); d < t; d = addDays(d, 1)) { var k = iso(d); if (offDay(d) || st.rest[k] || st.sick[k]) continue; n++; }
   if (n >= 15) return { kind: 'welcome', f: .8, easy: true, weeks: 2, note: 'Welcome back. Two easy weeks with lighter weights first.' };
   if (n >= 6) return { kind: 'restart', f: .8, easy: true, weeks: 1, note: 'Good to see you. An easy week first, weights a bit lighter.' };
   if (n >= 3) return { kind: 'comeback', f: .9, easy: false, weeks: 0, note: 'Good to see you. Weights a little lighter today.' };
@@ -3916,6 +3940,10 @@ function scrToday() {
     } else if (tp.sick) {
       hb = restHero(DAYS[di] + ' · Sick day', 'Full rest today', 'Take it easy. It won\'t count against your week.', CI.drop, 'sick');
       var us = h('button', 'link-btn', 'I feel better, undo'); us.onclick = function () { delete st.sick[tk]; save(); render('swap'); }; hb.appendChild(us);
+    } else if (tp.off) {
+      var nx0 = w.sched[0];
+      hb = restHero(DAYS[di] + ' · Day off', 'Not a gym day', nx0 ? 'Next up: ' + esc(PROG[nx0.day].f) + ' on ' + DAYS[wd(fromIso(nx0.date))] + '.' : 'Enjoy the day.', null, null, 'rest');
+      var tr = h('button', 'link-btn', 'Train today anyway'); tr.onclick = function () { st.extra = st.extra || {}; st.extra[tk] = 1; save(); _wk = {}; render('swap'); }; hb.appendChild(tr);
     } else if (tp.rest) {
       hb = restHero(DAYS[di] + ' · Rest day', 'Rest day it is', 'No problem. The rest of the week moves around to fit.', null, null, 'rest');
       var un = h('button', 'link-btn', 'Undo rest day'); un.onclick = function () { delete st.rest[tk]; save(); render('swap'); }; hb.appendChild(un);
@@ -4388,6 +4416,7 @@ function openFitnessCheck() {
       g.appendChild(b);
     });
     if (!retest) card.appendChild(g);
+    if (!retest) { v.days = gymDays().slice(); card.appendChild(h('p', 'sh-label', 'Which days can you usually go?')); card.appendChild(dayPicker(v.days, function () {})); }
     okB = h('button', 'btn btn-primary btn-wide', retest ? 'Save my numbers' : 'Set up my plan'); okB.disabled = !retest;
     okB.onclick = function () { applyFitnessCheck(v); close(); render('swap'); };
     card.appendChild(okB);
@@ -4405,7 +4434,7 @@ function applyFitnessCheck(v) {
       push: v.pu >= 20 ? { i: 2, n: 8 } : v.pu >= 8 ? { i: 1, n: Math.max(6, v.pu - 2) } : { i: 0, n: 8 },
       pull: v.pull >= 3 ? { i: 3, n: Math.max(2, v.pull - 1) } : v.pull >= 1 ? { i: 2, n: 3 } : { i: 1, n: 8 },
       squat: v.pu >= 15 ? { i: 2, n: 8 } : { i: 1, n: 8 },
-      core: v.pu >= 15 ? { i: 0, n: 40 } : { i: 0, n: 30 },
+      core: { i: 0, n: Math.min(40, Math.max(10, round5(v.plank || 30))) },
       hand: { i: 0, n: 6 }
     };
     var base = fromIso(st.start) > today() ? fromIso(st.start) : today();
@@ -4413,6 +4442,7 @@ function applyFitnessCheck(v) {
     else if (v.isNew) st.cb = { kind: 'new', f: 1, easy: true, note: 'Easy first 2 weeks while you learn the moves.', until: iso(addDays(monday(base), 13)) };
     st.stairs = st.stairs || [];
   }
+  if (first && v.days) st.gymDays = v.days.length === 6 ? null : v.days.slice();
   st.onb = 1; save(); _wk = {};
   toast(first ? 'Your plan is ready' : 'Check saved', 'Starting level: ' + LEVELS[curLevel() - 1].name);
 }
@@ -4424,6 +4454,7 @@ function scrMe() {
   sc.appendChild(secLabel('Training'));
   sc.appendChild(listGroup([
     listRow({ icon: CI.level, title: 'Level', value: LEVELS[curLevel() - 1].name, onClick: openLevelSheet }),
+    listRow({ icon: ICON.plan, title: 'Gym days', value: daysLabel(gymDays()), onClick: openGymDays }),
     listRow({ icon: CI.redo, title: 'Redo fitness check', sub: 'Push-ups, pull-ups, plank, jogging', onClick: openFitnessCheck })
   ]));
   var rm = remindCfg();
@@ -4502,11 +4533,46 @@ function calSteps(card, url) {
   cp.onclick = function () { try { navigator.clipboard.writeText(url).then(function () { toast('Link copied', 'Paste it into Safari'); }); } catch (e) { toast('Copy failed', url); } };
   card.appendChild(cp);
 }
+// "it hurts": skip a move for today only
+function skipToday(di, key) { var st = load(), tk = iso(today()); if (!st.skipT || st.skipT.d !== tk) st.skipT = { d: tk, k: {} }; st.skipT.k[di + '|' + key] = 1; save(); }
+var HURT_TXT = 'A burn in the muscle is normal. Sharp pain, or pain in a joint, means stop.';
+function dayPicker(sel, onChange) {
+  var g = h('div', 'pick-grid pick6');
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (n, i) {
+    var b = h('button', 'pick' + (sel.indexOf(i) >= 0 ? ' on' : ''), '<span>' + n + '</span>');
+    b.setAttribute('aria-pressed', String(sel.indexOf(i) >= 0));
+    b.onclick = function () {
+      var at = sel.indexOf(i);
+      if (at >= 0) { if (sel.length <= 3) { toast('Pick at least 3 days', ''); return; } sel.splice(at, 1); } else { sel.push(i); sel.sort(); }
+      b.classList.toggle('on', at < 0); b.setAttribute('aria-pressed', String(at < 0)); onChange(sel);
+    };
+    g.appendChild(b);
+  });
+  return g;
+}
+function daysLabel(sel) {
+  if (sel.length === 6) return 'Mon–Sat';
+  if (sel.length === 5 && sel.indexOf(5) < 0) return 'Mon–Fri';
+  return sel.map(function (i) { return DAYS[i].slice(0, 3); }).join(', ');
+}
+function openGymDays() {
+  var sel = gymDays().slice();
+  openSheet(function (card, close) {
+    card.appendChild(h('h3', '', 'Your gym days'));
+    card.appendChild(h('p', '', 'Pick the days you can usually go. Other days are days off, never missed.'));
+    var info = h('p', 'c-fine', '');
+    function paint() { info.textContent = sel.length >= 6 ? 'All 6 workouts each week.' : sel.length === 5 ? 'Engine day folds into the others.' : sel.length === 4 ? 'Push, Legs, Pull, and Upper body with Power in one.' : 'Push, Legs and Pull each week.'; }
+    card.appendChild(dayPicker(sel, paint)); paint(); card.appendChild(info);
+    var ok = h('button', 'btn btn-primary btn-wide', 'Save');
+    ok.onclick = function () { var st = load(); st.gymDays = sel.length === 6 ? null : sel.slice(); save(); _wk = {}; close(); render('swap'); toast('Gym days saved', daysLabel(sel)); };
+    card.appendChild(ok);
+  });
+}
 function openGymCal() {
   var rm = remindCfg(), gs = rm.gs, ga = rm.ga;
   openSheet(function (card, close) {
     card.appendChild(h('h3', '', 'Gym sessions in Calendar'));
-    card.appendChild(h('p', '', 'Puts your Mon–Sat gym times in your Calendar, with an alert.'));
+    card.appendChild(h('p', '', 'Puts your Mon–Sat gym times in your Calendar, with an alert.' + (gymDays().length < 6 ? ' It can\'t skip your days off yet, so just ignore those.' : '')));
     var tm = h('div', 'pick-grid pick2');
     tm.appendChild(stepper2('start', gs, 30, 300, hm, function (x) { gs = x; }, 540));
     card.appendChild(tm);
@@ -4610,7 +4676,7 @@ function scrDay(e) {
     '<p class="c-meta">' + (mainCount(d) ? mainCount(d) + ' exercises · ' : '') + 'about ' + estMin(d) + ' min</p>'));
   sc.appendChild(hero);
   if (whyToday(e.day)) sc.appendChild(h('p', 'c-why', '<b>Why today</b>' + esc(whyToday(e.day))));
-  if (e.day <= 5 || e.day === 7) sc.appendChild(h('p', 'c-sum c-daynote', (ph.note ? esc(ph.note) + ' ' : '') + 'Stop each set with 1–3 good reps left in you.'));
+  if (e.day <= 5 || e.day === 7) sc.appendChild(h('p', 'c-sum c-daynote', (ph.note ? esc(ph.note) + ' ' : '') + 'Stop each set with 1–3 good reps left in you. Sharp pain means stop, then tap “Hurts?”.'));
 
   SEC_ORDER.forEach(function (sec) {
     var its = d.items.filter(function (it) { return it.sec === sec; });
@@ -4659,7 +4725,7 @@ function scrEx(e) {
   var m = media(ex, 'big'); sc.appendChild(m);
 
   var head = h('div', 'ex-head');
-  head.innerHTML = '<p class="ex-sec">' + (d.names[it.sec] || SEC_NAMES[it.sec]) + (isNew(it) ? ' · <span class="ex-new">New for you · learn mode</span>' : '') + '</p><h1>' + esc(ex.n) + '</h1>' + (ex.kind === 'breath' ? '<p class="ex-tg">' + esc(ex.tg) + '</p>' : '');
+  head.innerHTML = '<p class="ex-sec">' + (d.names[it.sec] || SEC_NAMES[it.sec]) + (isNew(it) ? ' · <span class="ex-new">New for you</span>' : '') + '</p><h1>' + esc(ex.n) + '</h1>' + (ex.kind === 'breath' ? '<p class="ex-tg">' + esc(ex.tg) + '</p>' : '');
   sc.appendChild(head);
 
   var tiles = h('div', 'tiles');
@@ -4703,6 +4769,21 @@ function scrEx(e) {
       });
     };
     xl.appendChild(swBtn);
+  }
+  if (workSec(it) && e.mode === 'gym') {
+    var hurtB = h('button', 'ex-link', '<span>Hurts?</span>');
+    hurtB.onclick = function () {
+      openSheet(function (card, close) {
+        card.appendChild(h('h3', '', 'Does it hurt?'));
+        card.appendChild(h('p', '', HURT_TXT));
+        card.appendChild(listGroup([
+          swBtn && !it.lad ? listRow({ title: 'Swap it for something else', onClick: function () { close(); setTimeout(swBtn.onclick, 260); } }) : null,
+          listRow({ title: 'Skip it today', onClick: function () { skipToday(e.day, it.key); close(); back(); toast('Skipped for today', ex.n); } })
+        ].filter(Boolean)));
+        card.appendChild(h('p', 'c-fine', 'Still sore after a few days? See a doctor or physio.'));
+      });
+    };
+    xl.appendChild(hurtB);
   }
   var yt = h('a', 'ex-link', ICON.play + '<span>Watch on YouTube</span>');
   yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.n + ' exercise proper form'); yt.target = '_blank'; yt.rel = 'noopener';
@@ -5280,13 +5361,25 @@ function scrPlay(e) {
 
   // end-workout sheet
   var sheet = h('div', 'pl-sheet'); sheet.hidden = true;
-  sheet.innerHTML = '<div class="sheet-card"><h3>Stop workout?</h3><p>Don\'t worry, everything you\'ve done so far is saved. Tap Start workout later to pick up where you left off.</p></div>';
+  sheet.innerHTML = '<div class="sheet-card"><h3>Stop workout?</h3><p>It\'s all saved. You can pick up where you left off later.</p></div>';
   var endB = h('button', 'btn btn-danger btn-wide', 'Stop for now'), keepB = h('button', 'btn btn-ghost btn-wide', 'Keep going');
   sheet.firstChild.appendChild(endB); sheet.firstChild.appendChild(keepB); s.appendChild(sheet);
   var wasPaused = false;
   close.onclick = function () { wasPaused = paused; if (!paused) pause(); sheet.hidden = false; };
   keepB.onclick = function () { sheet.hidden = true; if (!wasPaused) resume(); };
   endB.onclick = function () { stop(); back(); };
+  var hurt = h('div', 'pl-sheet'); hurt.hidden = true;
+  hurt.innerHTML = '<div class="sheet-card"><h3>Does it hurt?</h3><p>' + HURT_TXT + '</p></div>';
+  var hSkip = h('button', 'btn btn-primary btn-wide', 'Skip this exercise'), hKeep = h('button', 'btn btn-ghost btn-wide', 'It\'s fine, keep going');
+  hurt.firstChild.appendChild(hSkip); hurt.firstChild.appendChild(hKeep); hurt.firstChild.appendChild(h('p', 'c-fine', 'You can swap it for something else from the exercise list.')); s.appendChild(hurt);
+  function openHurt() { wasPaused = paused; if (!paused) pause(); hurt.hidden = false; }
+  hKeep.onclick = function () { hurt.hidden = true; if (!wasPaused) resume(); };
+  hSkip.onclick = function () {
+    var cur = steps[idx], it0 = stepEx(cur); skipToday(e.day, it0.key);
+    var q = idx + 1; while (q < steps.length && steps[q].i === cur.i) q++;
+    while (q < steps.length && steps[q].kind === 'rest' && steps[q].i === cur.i) q++;
+    hurt.hidden = true; if (!wasPaused) resume(); idx = q; show(); toast('Skipped for today', it0.ex.n);
+  };
 
   function stepEx(st) { return d.items[st.i]; }
   function setStage(ex) {
@@ -5333,6 +5426,7 @@ function scrPlay(e) {
     // running only a small sip, since a full stomach brings on side stitches.
     var wt = waterTip(st, it);
     if (wt) { lastWater = Date.now(); info.appendChild(h('p', 'pl-water', CI.drop + '<span>' + wt + '</span>')); }
+    if ((k === 'work' || k === 'ready') && /^[mkx]$/.test(it.sec)) { var hb0 = h('button', 'pl-hurt', 'Hurts?'); hb0.onclick = openHurt; info.appendChild(hb0); }
     if (learn) info.appendChild(h('div', 'pl-learn', '<b>New for you · ' + (it.type === 's' ? 'focus on good form' : WEIGHTED[it.ex.id] ? 'go slow, 3 s down, keep it light' : 'go slow and focus on good form') + '</b>' + (ex.how || []).slice(0, curLogNeeded(it) || timedAdj(it) ? 1 : 2).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')));
     curLog = null; curCardio = null; curTalk = null;
     // treadmill: speed and incline targets, then a talk test
