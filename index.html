@@ -5121,6 +5121,8 @@ function talkPills(on) {
 var player = null;
 var PH = { ready: { t: 'Get ready', c: 'ready' }, work: { t: 'Work', c: 'work' }, rest: { t: 'Rest', c: 'rest' } };
 function cycleSec(ex) { return ex.pat.reduce(function (a, b) { return a + b; }, 0); }
+// jumping, running and fast moves: a full stomach before these can cause a side stitch
+var BOUNCY = { jj: 1, hk: 1, sqj: 1, mc: 1, burpee: 1, sb: 1, kbs: 1, run: 1, cpu: 1, jlunge: 1, bjump: 1, jog: 1, stairint: 1, zone2: 1 };
 // a proper break when moving to a new part of the workout: 90 s after the treadmill (step off, drink water), 60 s otherwise
 function secBreak(it, nx) { return !nx || nx.sec === it.sec ? 0 : it.sec === 't' ? 90 : 60; }
 function buildSteps(d) {
@@ -5238,6 +5240,14 @@ function scrPlay(e) {
     if (window.speechSynthesis) speechSynthesis.cancel();
     show(); syncStage(); tick(); haptic();
   }
+  // the clock starts at the workout start (most people drink just before); after the treadmill it is always offered
+  var lastWater = Date.now();
+  function waterTip(st, it) {
+    var since = (Date.now() - lastWater) / 60000;
+    if (st.kind !== 'rest' || st.dur < 45 || !(st.brk === 't' || since >= (st.brk ? 8 : 15))) return '';
+    if (BOUNCY[it.ex.id] || it.sec === 't') return 'Fast moves next: just a small sip if you\'re thirsty.';
+    return st.brk === 't' ? 'Step off. Sip some water if you\'re thirsty.' : st.brk ? 'Sip some water if you\'re thirsty.' : 'Thirsty? Take a few small sips.';
+  }
   function setsDone() { return d.items.reduce(function (a, it) { return a + Math.min(it.sets, prog[it.key] || 0); }, 0); }
   function show() {
     var st = steps[idx]; if (!st) return finish();
@@ -5257,8 +5267,11 @@ function scrPlay(e) {
     var nxt = null; for (var q = idx + 1; q < steps.length; q++) if (steps[q].i !== st.i) { nxt = stepEx(steps[q]).ex; break; }
     info.innerHTML = '<p class="pl-phase">' + phase + '</p><h1>' + esc(ex.n) + '</h1><p class="pl-rx">' + esc(rx) + '</p>' + (it.note && k !== 'rest' ? '<p class="pl-note">' + esc(it.note) + '</p>' : '') + (cue ? '<p class="pl-cue">' + esc(cue) + '</p>' : '') + (repsStep && nxt && !learn ? '<p class="pl-next">Up next: ' + esc(nxt.n) + '</p>' : '');
     s.classList.toggle('reps-step', repsStep);
-    // rests of 30 s or more: a reminder to drink
-    if (k === 'rest' && st.dur >= 30) info.appendChild(h('p', 'pl-water', CI.drop + '<span>' + (st.brk === 't' ? 'Step off and have a few sips of water.' : st.brk ? 'Have a few sips of water.' : 'Take a sip of water.') + '</span>'));
+    // water (ACSM 2007, NATA 2017, hyponatremia consensus 2015): drink to thirst in small sips, never force it.
+    // Offered on breaks between workout parts and at most every 15 min on longer rests; before jumping or
+    // running only a small sip, since a full stomach brings on side stitches.
+    var wt = waterTip(st, it);
+    if (wt) { lastWater = Date.now(); info.appendChild(h('p', 'pl-water', CI.drop + '<span>' + wt + '</span>')); }
     if (learn) info.appendChild(h('div', 'pl-learn', '<b>New for you · ' + (it.type === 's' ? 'focus on good form' : 'go slow, 3 s down, keep it light') + '</b>' + (ex.how || []).slice(0, curLogNeeded(it) || timedAdj(it) ? 1 : 2).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')));
     curLog = null; curCardio = null; curTalk = null;
     // treadmill: speed and incline targets, then a talk test
@@ -5328,7 +5341,7 @@ function scrPlay(e) {
     // voice
     if (k === 'ready') say((st.s === 0 ? ex.n + '. ' : 'Set ' + (st.s + 1) + '. ') + spokenPresc(it) + '. Get ready.');
     else if (k === 'work') { if (it.type === 's' || it.type === 'b') { tone(1040, .45, .35); if (it.type === 's') say('Go'); } }
-    else if (st.brk) say('Good work. Take a break and have some water. Next up, ' + ex.n + '.');
+    else if (st.brk) say('Good work. Take a break' + (wt && !BOUNCY[ex.id] && it.sec !== 't' ? ', and sip some water if you\'re thirsty' : '') + '. Next up, ' + ex.n + '.');
     else if (it.type === 's' || it.type === 'b') say('Rest. ' + (st.same ? 'Next, set ' + (st.s + 1) : 'Next up, ' + ex.n));
     tick();
   }
