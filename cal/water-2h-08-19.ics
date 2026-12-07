@@ -13,12 +13,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T080000
 DTEND:20261204T080500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -28,12 +28,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T100000
 DTEND:20261204T100500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -43,12 +43,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T120000
 DTEND:20261204T120500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -58,12 +58,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T140000
 DTEND:20261204T140500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -73,12 +73,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T160000
 DTEND:20261204T160500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -88,12 +88,12 @@ DTSTAMP:20261204T000000Z
 DTSTART:20261204T180000
 DTEND:20261204T180500
 RRULE:FREQ=DAILY
-SUMMARY:💧 Drink a glass of water
-DESCRIPTION:Small sips through the day keep your energy up.
+SUMMARY:💧 Water check
+DESCRIPTION:Thirsty? Have a few sips. No need to force it.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:💧 Drink a glass of water
+DESCRIPTION:💧 Thirsty? Have a few sips.
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
