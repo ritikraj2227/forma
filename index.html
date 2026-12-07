@@ -2135,7 +2135,7 @@ like('twalk', 'walk', { n: 'Steep treadmill walk', tg: 'Stamina · stair fitness
 like('stairint', 'walk', { n: 'Treadmill stair intervals', tg: 'Stamina · stair fitness',
   how: ['Walk briskly and stand tall. Set the incline before each minute starts.', 'On the easy minute, slow down and let your breathing settle.', 'Same as climbing a few floors, then walking along a landing. Don\'t hold the rails.'] });
 like('zone2', 'run', { n: 'Easy cardio', tg: 'Long-lasting stamina', T: 0.75,
-  how: ['Treadmill, bike or rower at an easy, steady pace.', 'Talk test: you can still speak in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
+  how: ['Treadmill or bike at an easy, steady pace.', 'Talk test: you can still speak in full sentences.', 'Jog-walk mix is fine. Steady beats fast.'] });
 /* skill ladders: pull */
 like('hang', 'hkr', { n: 'Dead hang', tg: 'Grip · shoulders · lats', B: { a: 180, f: 180 },
   how: ['Grip the bar just wider than your shoulders.', 'Hang with straight arms, shoulders pulled slightly down.', 'Breathe and hold.'] });
@@ -2648,7 +2648,9 @@ var RX = {
 };
 function L4(a, b, c, d) { return { 1: a, 2: b, 3: c, 4: d }; }
 var BREATH_IN = F('dia', 1, 6, 0, 'b'), BREATH_OUT = F('slow', 1, 10, 0, 'b');
-var INTERVAL_FIN = { p: ['row', 'bike'], rx: [5, 60, 60], t: 's', note: 'From Engine day: 1 min hard, 1 min easy', fin: 1 };
+// machines this gym doesn't have
+var NOT_IN_GYM = { row: 1 };
+var INTERVAL_FIN = { p: ['bike'], rx: [5, 60, 60], t: 's', note: 'From Engine day: 1 min hard, 1 min easy', fin: 1 };
 var PROG = [
   { f: 'Push', sub: 'Chest · shoulders · triceps', k: ['push'],
     t: [F('twalk', 1, 600, 0, 's')],
@@ -2685,7 +2687,7 @@ var PROG = [
   { f: 'Engine', sub: 'Stamina · heart & lungs · full body', k: ['core'],
     t: [{ p: ['stairint'], rx: [4, 60, 60], t: 's', fixed: 1, note: '1 min steep (12–15% incline), then 1 min easy at 5%' }],
     w: [BREATH_IN, F('jj', 1, 45, 0, 's'), F('hk', 1, 30, 0, 's'), F('inch', 1, 5, 0)],
-    m: [{ p: ['row', 'bike', 'run'], rx: L4([6, 60, 120], [6, 60, 120], [7, 60, 120], [8, 60, 90]), t: 's', note: '1 min hard, then 2 min easy' },
+    m: [{ p: ['bike', 'run'], rx: L4([6, 60, 120], [6, 60, 120], [7, 60, 120], [8, 60, 90]), t: 's', note: '1 min hard, then 2 min easy' },
         { p: ['kbs'], rx: L4([3, 12, 15], [3, 15, 15], [4, 15, 15], [4, 15, 15]), circ: 'A', note: 'Circuit: go straight to the next move' },
         { p: ['pu'], rx: L4([3, 8, 15], [3, 10, 15], [4, 12, 15], [4, 15, 15]), circ: 'A' },
         { p: ['irow'], rx: L4([3, 8, 15], [3, 10, 15], [4, 12, 15], [4, 12, 15]), circ: 'A' },
@@ -2852,7 +2854,7 @@ function buildDay(mode, di, opts) {
       if (id === 'stairint') sets = short || mini ? 3 : [4, 5, 6][roadmap().blk];
       if (cb && (sec === 'm' || sec === 'k') && sets > 2) sets -= 1;
       var userSw = st.swap['gym|' + di + '|' + key];
-      var base = id; if (userSw && EX[userSw]) id = userSw;
+      var base = id; if (userSw && EX[userSw] && !NOT_IN_GYM[userSw]) id = userSw;
       items.push({ key: key, sec: sec, ex: EX[id], sets: sets, amt: amt, rest: rest, type: type, base: base, swapped: id !== base, lad: lad, circ: sl.circ || null, note: sl.note || '' });
     });
   });
@@ -3246,7 +3248,7 @@ var GROUPS = [
   'dip bdip pd ohe skull dpu ocext pdip',
   'bbcurl ezcurl hcurl trow icurl cbcurl',
   'plank hollow splank sht crunch vup lr bc rt fk mc ccrunch hkr bdog dbug pallof',
-  'burpee hk mc jj sb sqj jlunge run row bike bwalk walk jog twalk stairint zone2 bjump',
+  'burpee hk mc jj sb sqj jlunge run bike bwalk walk jog twalk stairint zone2 bjump',
   'calf craise'
 ].map(function (g) { return g.split(' '); });
 var GYMONLY = {}; 'bench idbp cfly pd ohe skull bdip pullup latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr run walk row bike ccrunch hkr'.split(' ').forEach(function (k) { GYMONLY[k] = 1; });
