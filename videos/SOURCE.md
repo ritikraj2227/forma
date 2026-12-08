@@ -35,6 +35,14 @@ Each clip was checked frame by frame, trimmed to the part that shows the exercis
 | Overhead press | `barbell-overhead-press.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Front raise | `dumbbell-front-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
 | Lateral raise | `dumbbell-lateral-raise.mp4` | https://wger.de (exercise video) | Goulart | CC BY-SA 4.0 |
+| Shuttle runs | `shuttle-run.mp4` | https://www.pexels.com/video/7187058/ | Pexels contributor | Pexels License |
 
 The three wger clips are adaptations of CC BY-SA 4.0 works and are shared under the same licence
 (https://creativecommons.org/licenses/by-sa/4.0/). The app shows their credit on the video.
+
+## More clips from the VectorFitExercises pack (added 2026-12-08)
+
+Same pack and handling as above (checked frame by frame, 432x540, H.264, no sound, watermark kept):
+`doorway-chest-stretch.mp4` (Doorway Chest Stretch), `overhead-tricep-stretch.mp4` (Overhead Tricep Stretch),
+`cross-body-shoulder-stretch.mp4` (Rear Deltoid Stretch), `lunging-calf-stretch.mp4` (Lunging Calf Stretch),
+`lying-glute-stretch.mp4` (Lying Glute Stretch).
