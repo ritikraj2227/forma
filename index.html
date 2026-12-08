@@ -3169,7 +3169,7 @@ function setGuess(it, mode, di, s) {
   else if (last) { var ls = last.sets[s] || last.sets[last.sets.length - 1]; if (ls) { if (!prev) g.kg = ls.kg || 0; } }
   if (pr && pr.reps) g.reps = pr.reps;
   var f = easeFactor(di);
-  if (f < 1 && last && !prev && !cur[s] && g.kg) g.kg = Math.round(g.kg * f / 2.5) * 2.5;
+  if (f < 1 && last && !prev && !cur[s] && g.kg) g.kg = lighterKg(it.ex.id, g.kg * f, g.kg);
   if (cur[s]) { g.kg = cur[s].kg || 0; g.reps = cur[s].reps || g.reps; }
   return g;
 }
@@ -3198,16 +3198,29 @@ function exSessions(exId) {
 var BIG_LOWER = { bbsq: 1, pbsq: 1, dl: 1, rdl: 1, hipt: 1, lpress: 1 };
 function isDumbbell(id) { var e = EX[id], pr = (e.props || []).join(' '); return /\bdb\b|kb/.test(pr) || /dumbbell|goblet|farmer|kettlebell/i.test(e.n); }
 function stepKg(id) { return BIG_LOWER[id] ? 5 : 2.5; }
-// the next weight you can actually pick up: dumbbells come in 2 or 2.5 kg steps (up to 30 kg here), kettlebells in 4 kg steps
-var DB_MAX = 30, KB_MAX = 32;
+// the dumbbells in this gym; kettlebells come in 4 kg steps
+var DB_SET = [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 25, 30], KB_MAX = 32;
 function isKettlebell(id) { var e = EX[id]; return /\bkb\b/.test((e.props || []).join(' ')) || /kettlebell/i.test(e.n); }
+function isDbSet(id) { return isDumbbell(id) && !isKettlebell(id); }
+// the next weight you can actually pick up (null: already the heaviest)
 function nextKg(id, kg) {
-  if (!isDumbbell(id)) return kg + stepKg(id);
-  var kb = isKettlebell(id), max = kb ? KB_MAX : DB_MAX, n;
-  if (kg >= max) return null;
-  if (kb) n = kg % 4 === 0 ? kg + 4 : Math.ceil((kg + 1) / 2) * 2;
-  else n = kg % 2.5 === 0 ? kg + 2.5 : kg % 2 === 0 ? kg + 2 : Math.ceil(kg / 2.5) * 2.5;
-  return Math.min(n, max);
+  if (isDbSet(id)) { var up = DB_SET.filter(function (w) { return w > kg; }); return up.length ? up[0] : null; }
+  if (isKettlebell(id)) { if (kg >= KB_MAX) return null; return Math.min(KB_MAX, kg % 4 === 0 ? kg + 4 : Math.ceil((kg + 1) / 2) * 2); }
+  return kg + stepKg(id);
+}
+// a lighter weight that exists: for dumbbells the one in the rack closest to kg but below 'below'; otherwise 2.5 kg steps
+function lighterKg(id, kg, below) {
+  if (isDbSet(id)) {
+    var c = DB_SET.filter(function (w) { return below == null || w < below; }), b = c.length ? c[0] : DB_SET[0];
+    c.forEach(function (w) { if (Math.abs(w - kg) < Math.abs(b - kg) - 1e-9) b = w; });
+    return b;
+  }
+  return Math.max(2.5, Math.round(kg / 2.5) * 2.5);
+}
+// the dumbbell next to this one in the rack (for the + and − buttons)
+function dbStep(kg, dir) {
+  if (dir > 0) { var up = DB_SET.filter(function (w) { return w > kg; }); return up.length ? up[0] : kg; }
+  var dn = DB_SET.filter(function (w) { return w < kg; }); return dn.length ? dn[dn.length - 1] : 0;
 }
 /* The coach's call for a weighted exercise today (double progression + reps in reserve):
    - all sets at the top of the range, or all target reps with 2+ reps left  -> add weight
@@ -3230,12 +3243,13 @@ function progressFor(it) {
   var lastT = Math.max.apply(null, last.sets.map(function (z) { return z.t || it.amt; }));
   if (nextKg(id, work) == null && lastT > it.amt) r.reps = lastT;
   if (seenCount(id) < 2 && ss.length < 2) { r.why = 'learn'; return r; }
-  if (misses >= 3) { r.kg = Math.max(stepKg(id), Math.round(work * .9 / 2.5) * 2.5); r.why = 'drop'; return r; }
+  if (misses >= 3) { r.kg = isDbSet(id) ? lighterKg(id, work * .9, work) : Math.max(stepKg(id), Math.round(work * .9 / 2.5) * 2.5); r.why = 'drop'; return r; }
   if (misses === 2) { r.why = 'hold'; return r; }
   if (misses || last.fb == -1 || rir === 0) return r;
   var ready = allTop || rir >= 2 || (rir == null && prev && hitAll(prev) && workOf(prev) === work);
   if (!ready) return r;
   var nx = nextKg(id, work);
+  if (nx != null && isDbSet(id) && nx > work * 1.15 && lastT < it.amt + 2) { r.why = 'reps'; r.reps = it.amt + 2; r.nx = nx; return r; }
   if (nx == null) { r.why = 'max'; r.reps = Math.min(it.amt + 8, Math.max(it.amt, lastT) + 2); return r; }
   r.kg = nx; r.why = 'up'; return r;
 }
@@ -3245,11 +3259,11 @@ function progressNote(it) {
   var lt = 'Last: ' + fmtKg(p.work) + ' × ' + p.last.sets.map(function (z) { return z.reps; }).join(', ');
   var f = easeFactor();
   // after a break or cricket the weight box is set lighter: the note says the same number
-  if (f < 1 && p.kg) return lt + ' → today ' + fmtKg(Math.round(p.kg * f / 2.5) * 2.5) + ', a little lighter ' + (afterCricket() ? 'after cricket' : 'after your break') + ' (back to ' + fmtKg(p.kg) + ' soon)';
+  if (f < 1 && p.kg) return lt + ' → today ' + fmtKg(lighterKg(it.ex.id, p.kg * f, p.kg)) + ', a little lighter ' + (afterCricket() ? 'after cricket' : 'after your break') + ' (back to ' + fmtKg(p.kg) + ' soon)';
   return lt + ' → ' + {
     up: 'today ' + fmtKg(p.kg) + ' ↑, you earned it', same: 'same weight today', miss: 'same weight, aim for ' + it.amt + ' on every set',
-    hold: 'hold this weight and slow each rep down', drop: 'today ' + fmtKg(p.kg) + ', 10% lighter to build back up',
-    max: 'heaviest ' + (isKettlebell(it.ex.id) ? 'kettlebell' : 'dumbbell') + ' reached, aim for ' + p.reps + ' reps', learn: 'same weight while you learn the move'
+    hold: 'hold this weight and slow each rep down', drop: 'today ' + fmtKg(p.kg) + ', a bit lighter to build back up',
+    reps: 'same weight, aim for ' + p.reps + ' reps before the jump to ' + fmtKg(p.nx), max: 'heaviest ' + (isKettlebell(it.ex.id) ? 'kettlebell' : 'dumbbell') + ' reached, aim for ' + p.reps + ' reps', learn: 'same weight while you learn the move'
   }[p.why];
 }
 /* ----- cardio: treadmill targets rise one small step a week; 'couldn't talk' holds or steps back ----- */
@@ -4135,7 +4149,7 @@ function targetOf(it) {
   var pr = progressFor(it);
   if (pr && pr.why === 'first') return { first: 1, reps: it.amt, kg: 0 };
   var kg = pr && pr.kg || 0, f = easeFactor();
-  if (kg && f < 1) kg = Math.round(kg * f / 2.5) * 2.5;
+  if (kg && f < 1) kg = lighterKg(it.ex.id, kg * f, kg);
   return { kg: kg, reps: pr && pr.reps || it.amt, up: !!(pr && pr.why === 'up') && f === 1 };
 }
 function tgtText(x) {
@@ -4416,8 +4430,8 @@ function warmupSets(kg) {
   return out;
 }
 // first weighted main exercise of the day (dumbbells and machines too): 1-2 light sets, a few reps
-function lightWarm(kg) {
-  var r = function (x) { return Math.max(2.5, Math.round(x / 2.5) * 2.5); };
+function lightWarm(kg, id) {
+  var r = function (x) { return id && isDbSet(id) ? lighterKg(id, x, kg) : Math.max(2.5, Math.round(x / 2.5) * 2.5); };
   if (!kg) return 'Warm up first: 1–2 easy sets of 6–8 reps with a light weight.';
   var a = r(kg * .5), b = r(kg * .75);
   return 'Warm-up sets first: ' + a + ' kg × 8' + (b > a && b < kg ? ' · ' + b + ' kg × 4' : '');
@@ -5587,8 +5601,9 @@ function scrPlay(e) {
         var w = h('div', 'stp'), mi = h('button', 'stp-b', '−'), pl = h('button', 'stp-b', '+'), v = h('span', 'stp-v');
         mi.setAttribute('aria-label', 'Less ' + label); pl.setAttribute('aria-label', 'More ' + label);
         function paintV() { v.innerHTML = '<b>' + fmt(curLog[key]) + '</b><small>' + label + '</small>'; if (key === 'kg' && plateEl) plateEl.textContent = plateText(curLog.kg); }
-        mi.onclick = function () { curLog[key] = Math.max(0, Math.round((curLog[key] - step) * 10) / 10); paintV(); };
-        pl.onclick = function () { curLog[key] = Math.round((curLog[key] + step) * 10) / 10; paintV(); };
+        var rack = key === 'kg' && isDbSet(ex.id);
+        mi.onclick = function () { curLog[key] = rack ? dbStep(curLog[key], -1) : Math.max(0, Math.round((curLog[key] - step) * 10) / 10); paintV(); };
+        pl.onclick = function () { curLog[key] = rack ? dbStep(curLog[key], 1) : Math.round((curLog[key] + step) * 10) / 10; paintV(); };
         v.onclick = function () { var x = prompt(key === 'kg' ? 'Weight in kg' : 'Reps', curLog[key] || ''); if (x == null) return; x = parseFloat(String(x).replace(',', '.')); if (!isNaN(x) && x >= 0 && x < 1000) { curLog[key] = Math.round(x * 10) / 10; paintV(); } };
         v.setAttribute('role', 'button'); v.setAttribute('aria-label', 'Type the ' + (key === 'kg' ? 'weight' : 'reps'));
         paintV(); w.appendChild(mi); w.appendChild(v); w.appendChild(pl); return w;
@@ -5596,7 +5611,7 @@ function scrPlay(e) {
       if (W) stp.appendChild(stepper(curLog.kg ? 'kg' : 'weight (kg)', 'kg', 2.5, function (x) { return x ? String(x) : '<span class="stp-add">Add</span>'; }));
       stp.appendChild(stepper(it.type === 'e' ? 'reps each side' : 'reps', 'reps', 1, String));
       var barWarm = BARBELL[ex.id] && WARM_LIFTS[ex.id] && warmupText(curLog.kg);
-      if (st.s === 0 && !barWarm && W && firstWeighted === it) stp.appendChild(h('p', 'pl-last', esc(lightWarm(curLog.kg))));
+      if (st.s === 0 && !barWarm && W && firstWeighted === it) stp.appendChild(h('p', 'pl-last', esc(lightWarm(curLog.kg, ex.id))));
       if (BARBELL[ex.id]) { if (st.s === 0 && barWarm) stp.appendChild(h('p', 'pl-last', esc(barWarm))); plateEl = h('p', 'pl-last pl-plates', esc(plateText(curLog.kg))); stp.appendChild(plateEl); }
       var pn = st.s === 0 ? progressNote(it) : '', ll = lastLog(ex.id), lls = ll && (ll.sets[st.s] || ll.sets[ll.sets.length - 1]);
       if (pn) stp.appendChild(h('p', 'pl-last pl-prog', esc(pn)));
