@@ -3741,13 +3741,13 @@ function back() {
   if (histOK) { try { history.back(); return; } catch (e) { histOK = false; } }
   nav.stack.pop(); render('pop');
 }
-window.addEventListener('popstate', function () { if (nav.stack.length) { nav.stack.pop(); render('pop'); } });
+window.addEventListener('popstate', function () { if (swipeStop) swipeStop(); if (nav.stack.length) { nav.stack.pop(); render('pop'); } });
 function replaceTop(entry) { nav.stack[nav.stack.length - 1] = entry; render('swap'); }
 function setTab(t) { nav.tab = t; render('tab'); }
 
 /* Native-style memory: every screen comes back where you left it (back, swipe back, tab switch, any refresh).
    A screen opened fresh starts at the top; tapping the tab you're on scrolls it to the top. */
-var scrollMem = {}, curKey = null, swipeUnder = null;
+var scrollMem = {}, curKey = null, swipeUnder = null, swipeStop = null;
 function screenKey(depth) { var e = nav.stack[depth - 1]; return depth ? 's' + depth + ':' + e.name + ':' + e.day + ':' + (e.idx == null ? '' : e.idx) : 'tab:' + nav.tab; }
 function buildTop() {
   var top = nav.stack[nav.stack.length - 1];
@@ -3840,7 +3840,15 @@ function navBar(title, label, right) {
 
 /* edge swipe back: the screen follows your finger and the previous one slides in underneath, where you left it */
 (function () {
-  var sx = 0, sy = 0, dx = 0, t0 = 0, on = false, el = null, under = null, W = 1;
+  var sx = 0, sy = 0, dx = 0, t0 = 0, on = false, el = null, under = null, W = 1, depth0 = 0, pend = null;
+  // Safari in a browser tab already has its own swipe back; doing ours too would go back two screens.
+  // Ours runs only in the Home Screen app (and on other phones), where there is no built-in one.
+  var iosTab = (/iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) && !navigator.standalone;
+  // if the phone goes back by itself while we're mid-swipe, stand down so it's only one screen back
+  swipeStop = function () {
+    if (pend) { clearTimeout(pend.t); if (pend.u) pend.u.remove(); pend = null; }
+    if (on || under) { on = false; if (el) { el.style.transition = ''; el.style.transform = ''; el.style.boxShadow = ''; } drop(); }
+  };
   function buildUnder() {
     var cur = nav.stack.pop(), key = screenKey(nav.stack.length), u;
     try { u = buildTop(); } finally { nav.stack.push(cur); }
@@ -3850,9 +3858,9 @@ function navBar(title, label, right) {
   }
   function drop() { if (under) { under.remove(); clearAnims(el); under = null; } }
   document.addEventListener('touchstart', function (e) {
-    if (!nav.stack.length || document.querySelector('.sheet-ov')) return;
+    if (iosTab || pend || !nav.stack.length || document.querySelector('.sheet-ov')) return;
     var t = e.touches[0]; if (t.clientX > 28) return;
-    sx = t.clientX; sy = t.clientY; dx = 0; t0 = Date.now(); on = true; el = stackEl.lastElementChild; W = el.offsetWidth || 390;
+    sx = t.clientX; sy = t.clientY; dx = 0; t0 = Date.now(); on = true; el = stackEl.lastElementChild; W = el.offsetWidth || 390; depth0 = nav.stack.length;
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!on || !el) return;
@@ -3872,8 +3880,12 @@ function navBar(title, label, right) {
     if (under) under.style.transition = 'transform .24s cubic-bezier(.2, .8, .2, 1)';
     if (go) {
       el.style.transform = 'translateX(100%)'; if (under) under.style.transform = 'translateX(0)';
-      var u = under; under = null;
-      setTimeout(function () { swipeUnder = u; el.style.transition = 'none'; el.style.opacity = '0'; back(); }, 230);
+      var u = under, gone = el; under = null;
+      pend = { u: u, t: setTimeout(function () {
+        pend = null;
+        if (nav.stack.length !== depth0) { if (u) u.remove(); return; }   // already went back another way
+        swipeUnder = u; gone.style.transition = 'none'; gone.style.opacity = '0'; back();
+      }, 230) };
     } else {
       el.style.transform = ''; el.style.boxShadow = '';
       if (under) { under.style.transform = 'translateX(-30%)'; var dead = under; under = null; setTimeout(function () { dead.remove(); }, 250); }
@@ -5701,11 +5713,12 @@ function scrPlay(e) {
     }
     idx++; if (paused) pausedAt = Date.now(); show();
   }
+  // a set starts at its "Get ready" step (timers) or at its work step (reps, which have no "Get ready")
+  function setStart(j) { var x = steps[j]; return x.kind === 'ready' || (x.kind === 'work' && !(j > 0 && steps[j - 1].kind === 'ready')); }
   function goPrev() {
-    // jump back to the previous "ready" step (start of current or previous set)
+    // one set back: from a rest or a running timer, to the start of the set you were on; from the start of a set, to the set before
     var j = idx - 1;
-    while (j > 0 && steps[j].kind !== 'ready') j--;
-    if (steps[idx].kind === 'ready' && j >= 0) { j--; while (j > 0 && steps[j].kind !== 'ready') j--; }
+    while (j > 0 && !setStart(j)) j--;
     j = Math.max(0, j);
     // un-tick sets that are being redone
     for (var k = j; k < steps.length; k++) if (steps[k].kind === 'work') { var it = stepEx(steps[k]); if ((prog[it.key] || 0) > steps[k].s) prog[it.key] = steps[k].s; }
