@@ -46,3 +46,9 @@ Same pack and handling as above (checked frame by frame, 432x540, H.264, no soun
 `doorway-chest-stretch.mp4` (Doorway Chest Stretch), `overhead-tricep-stretch.mp4` (Overhead Tricep Stretch),
 `cross-body-shoulder-stretch.mp4` (Rear Deltoid Stretch), `lunging-calf-stretch.mp4` (Lunging Calf Stretch),
 `lying-glute-stretch.mp4` (Lying Glute Stretch).
+
+## More clips from the VectorFitExercises pack (added 2026-12-11)
+
+Same pack and handling as above (checked frame by frame, 432x540, H.264, no sound, watermark kept):
+`side-lunge.mp4` (Side Lunge Stretch), `dumbbell-hip-thrust.mp4` (Dumbbell Hip Thrust),
+`dumbbell-split-squat.mp4` (Dumbbell Split Squat), `kneeling-hamstring-stretch.mp4` (Kneeling Hamstring Stretch).

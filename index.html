@@ -2172,6 +2172,15 @@ like('muscleup', 'pullup', { n: 'Muscle-up practice', tg: 'Explosive pulling · 
 /* skill ladders: squat */
 like('ssq', 'rlunge', { n: 'Split squat', tg: 'Quads · glutes (one leg)',
   how: ['Stand with one foot well in front of the other. Feet stay put.', 'Lower straight down until the back knee nearly touches.', 'Push up. Do all reps, then switch legs.'] });
+/* swapped in for hip circles, single-leg glute bridge, bench step-up and the seated hamstring stretch */
+like('slunge', 'lunge', { n: 'Side lunge', tg: 'Hips · inner thighs',
+  how: ['Stand with your feet wide, toes pointing forward.', 'Shift your weight to one side and bend that knee. Keep the other leg straight.', 'Push back to the middle, then go to the other side.'] });
+like('dbhipt', 'hipt', { n: 'Dumbbell hip thrust', tg: 'Glutes · hamstrings', props: ['db'],
+  how: ['Sit on the floor with your upper back against a flat bench, knees bent.', 'Hold one dumbbell across your hips with both hands.', 'Push through your heels and lift your hips until your body is flat from shoulders to knees.', 'Squeeze your glutes at the top, then lower slowly.'] });
+like('dbss', 'ssq', { n: 'Dumbbell split squat', tg: 'Quads · glutes (one leg)', props: ['db'],
+  how: ['Hold a dumbbell in each hand and take a long step forward.', 'Keep your feet where they are and lower your back knee toward the floor.', 'Push through the front heel to stand. Do all reps, then switch legs.'] });
+like('khamstr', 'hamstr', { n: 'Kneeling hamstring stretch', tg: 'Hamstrings',
+  how: ['Kneel on one knee and stretch the other leg out in front, heel on the floor.', 'Keep your back straight and lean forward from your hips.', 'Reach toward your front toes until you feel a stretch. Switch sides.'] });
 like('boxpistol', 'sq', { n: 'Bench pistol squat', tg: 'Quads · balance (one leg)',
   how: ['Stand on one leg in front of a bench, other leg out in front.', 'Lower slowly on one leg until you sit on the bench.', 'Stand back up on that leg. Switch legs.'] });
 like('pistol', 'sq', { n: 'Pistol squat', tg: 'Quads · balance (one leg)',
@@ -2698,7 +2707,7 @@ var PROG = [
     c: [F('zone2', 1, 1200, 0, 's'), F('child', 1, 45, 0, 's'), F('dd', 1, 40, 0, 's'), F('sbend', 1, 6, 0, 'e'), BREATH_OUT] },
   { f: 'Legs', sub: 'Quads · hamstrings · glutes · core', k: ['squat'],
     t: [F('walk', 1, 300, 0, 's')],
-    w: [BREATH_IN, F('hipc', 1, 10, 0), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
+    w: [BREATH_IN, F('slunge', 1, 5, 0, 'e'), F('gb', 1, 12, 0), F('sq', 1, 10, 0)],
     m: [{ p: ['bbsq', 'pbsq'], l1: ['gsq'], rx: 'main', rot: 'b' },
         { p: ['rdl', 'dbrdl'], l1: ['dbrdl'], rx: 'acc', rot: 'b' },
         { p: ['dblunge', 'wlunge'], rx: 'acc', t: 'e' },
@@ -2707,7 +2716,7 @@ var PROG = [
         { p: ['craise', 'calf'], rx: L4([2, 15, 45], [3, 15, 45], [4, 15, 45], [4, 20, 45]) }],
     x: [{ p: ['splank'], rx: L4([2, 20, 30], [2, 30, 30], [3, 40, 30], [3, 45, 30]), t: 's' },
         { p: ['bdog'], rx: L4([2, 8, 30], [2, 10, 30], [3, 10, 30], [3, 12, 30]), t: 'e' }],
-    c: [F('walk', 1, 300, 0, 's'), F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('calfst', 1, 30, 0, 's'), F('glutest', 1, 30, 0, 's'), BREATH_OUT] },
+    c: [F('walk', 1, 300, 0, 's'), F('quad', 1, 30, 0, 's'), F('khamstr', 1, 30, 0, 's'), F('calfst', 1, 30, 0, 's'), F('glutest', 1, 30, 0, 's'), BREATH_OUT] },
   { f: 'Engine', sub: 'Stamina · heart & lungs · full body', k: ['core'],
     t: [{ p: ['stairint'], rx: [4, 60, 60], t: 's', fixed: 1, iv: 1, note: '1 min steep (12–15% incline), then 1 min easy at 5%' }],
     w: [BREATH_IN, F('jj', 1, 45, 0, 's'), F('hk', 1, 30, 0, 's'), F('inch', 1, 5, 0)],
@@ -2733,20 +2742,20 @@ var PROG = [
     c: [F('chestst', 1, 30, 0, 's'), F('shstr', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
   { f: 'Power + lower', sub: 'Jumps · deadlift · glutes · easy cardio', k: [], xName: 'Easy cardio',
     t: [F('walk', 1, 300, 0, 's')],
-    w: [BREATH_IN, F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('sqj', 1, 5, 0)],
+    w: [BREATH_IN, F('slunge', 1, 5, 0, 'e'), F('sq', 1, 10, 0), F('sqj', 1, 5, 0)],
     m: [{ p: ['sqj'], rx: L4([3, 3, 90], [4, 3, 90], [4, 4, 90], [5, 4, 90]), note: 'Full power, full rest' },
         { p: ['kbs'], rx: L4([3, 12, 75], [3, 15, 75], [4, 15, 75], [4, 15, 60]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['hipt'], rx: 'acc' },
-        { p: ['stepup'], rx: 'acc', t: 'e', note: 'The closest thing to climbing stairs' }],
+        { p: ['dbss'], rx: 'acc', t: 'e' }],
     x: [{ p: ['zone2'], rx: L4([1, 1200, 0], [1, 1200, 0], [1, 1200, 0], [1, 1200, 0]), t: 's' }],
-    c: [F('hamstr', 1, 45, 0, 's'), F('glutest', 1, 30, 0, 's'), F('calfst', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
+    c: [F('khamstr', 1, 30, 0, 's'), F('glutest', 1, 30, 0, 's'), F('calfst', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), BREATH_OUT] },
   { f: 'Home session', sub: 'Optional · push-ups · pull-ups · stretch', k: ['push', 'pull'], home: 1,
     w: [BREATH_IN, F('armc', 1, 30, 0, 's'), F('cat', 1, 8, 0)],
     c: [F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hipflex', 1, 40, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] },
   { f: 'Full body', sub: 'Upper body and Power in one go', k: [],
     t: [F('jog', 1, 600, 0, 's')],
-    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), m(F('fpull', 1, 15, 0), { note: 'Very light, just to wake up your shoulders' }), F('hipc', 1, 10, 0), F('sq', 1, 10, 0), F('pu', 1, 10, 0)],
+    w: [BREATH_IN, F('armc', 1, 30, 0, 's'), m(F('fpull', 1, 15, 0), { note: 'Very light, just to wake up your shoulders' }), F('slunge', 1, 5, 0, 'e'), F('sq', 1, 10, 0), F('pu', 1, 10, 0)],
     m: [{ p: ['sqj'], rx: L4([3, 3, 90], [3, 3, 90], [4, 4, 90], [4, 4, 90]) },
         { p: ['dl'], rx: L4([3, 5, 150], [3, 5, 180], [4, 5, 180], [5, 3, 180]), rot: 'b' },
         { p: ['clpd', 'lpd'], rx: 'acc' },
@@ -2755,27 +2764,27 @@ var PROG = [
         { p: ['rdfly', 'fpull'], rx: 'iso' },
         { p: ['kbs'], rx: L4([2, 12, 60], [3, 15, 60], [3, 15, 60], [4, 15, 60]) }],
     x: [{ p: ['dbug', 'bdog'], rx: L4([2, 8, 30], [3, 10, 30], [3, 12, 30], [3, 12, 30]), t: 'e' }],
-    c: [F('chestst', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('glutest', 1, 30, 0, 's'), BREATH_OUT] },
+    c: [F('chestst', 1, 30, 0, 's'), F('khamstr', 1, 30, 0, 's'), F('glutest', 1, 30, 0, 's'), BREATH_OUT] },
   { f: 'Easy recovery', sub: 'Easy walk + breathing', k: [],
     t: [F('bwalk', 1, 1200, 0, 's')],
     c: [F('cat', 1, 8, 0), F('child', 1, 45, 0, 's'), F('dia', 1, 8, 0, 'b'), BREATH_OUT] },
   { f: 'Cricket warm-up', sub: 'Before a match · loosen up, arms ready, then a few sprints', k: [], extra: 1,
-    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('hipflex', 1, 30, 0, 's'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'),
+    w: [F('hk', 1, 30, 0, 's'), F('bk', 1, 30, 0, 's'), F('slunge', 1, 5, 0, 'e'), F('hipflex', 1, 30, 0, 's'), F('inch', 1, 5, 0), F('jj', 1, 30, 0, 's'),
         F('armc', 1, 30, 0, 's'), F('shstr', 1, 20, 0, 's'), F('tristr', 1, 20, 0, 's'), F('sqj', 1, 5, 0),
         m(F('shuttle', 1, 5, 0), { note: 'Half speed first, a bit faster each time' })] },
   { f: 'Active recovery', sub: 'Sunday · easy walk, then 10 min of stretching', k: [], extra: 1,
     t: [F('bwalk', 1, 1800, 0, 's')],
-    c: [F('cat', 1, 8, 0), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
+    c: [F('cat', 1, 8, 0), F('hipflex', 1, 40, 0, 's'), F('dd', 1, 40, 0, 's'), F('cobra', 1, 30, 0, 's'), F('khamstr', 1, 30, 0, 's'), F('quad', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
 ,
   { f: 'No-gym workout', sub: 'Anywhere · no equipment needed', k: [], extra: 1,
-    w: [BREATH_IN, F('jj', 1, 30, 0, 's'), F('armc', 1, 30, 0, 's'), F('hipc', 1, 10, 0), F('sq', 1, 10, 0)],
+    w: [BREATH_IN, F('jj', 1, 30, 0, 's'), F('armc', 1, 30, 0, 's'), F('slunge', 1, 5, 0, 'e'), F('sq', 1, 10, 0)],
     m: [{ p: ['pu'], rx: L4([3, 8, 20], [3, 10, 20], [4, 12, 20], [4, 15, 20]), circ: 'A', note: 'Circuit: go straight to the next move' },
         { p: ['rlunge'], rx: L4([3, 8, 20], [3, 10, 20], [4, 12, 20], [4, 12, 20]), t: 'e', circ: 'A' },
         { p: ['sup'], rx: L4([3, 10, 20], [3, 12, 20], [4, 12, 20], [4, 15, 20]), circ: 'A' },
         { p: ['gb'], rx: L4([3, 12, 20], [3, 15, 20], [4, 15, 20], [4, 20, 20]), circ: 'A' },
         { p: ['mc'], rx: L4([3, 30, 60], [3, 30, 60], [4, 40, 60], [4, 40, 60]), t: 's', circ: 'A' }],
     x: [{ p: ['plank'], rx: L4([2, 30, 30], [3, 40, 30], [3, 50, 30], [3, 60, 30]), t: 's' }],
-    c: [F('quad', 1, 30, 0, 's'), F('hamstr', 1, 45, 0, 's'), F('chestst', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
+    c: [F('quad', 1, 30, 0, 's'), F('khamstr', 1, 30, 0, 's'), F('chestst', 1, 30, 0, 's'), F('child', 1, 45, 0, 's'), BREATH_OUT] }
 ];
 PLAN.gym = PROG; // older screens read PLAN[mode][day].f
 
@@ -2813,9 +2822,9 @@ function ladderAdvance(d) {
 
 /* ---------- exercise picks for a week: rotate, never the same exercise twice in a week ---------- */
 var _wk = {};
-var L1_ALT = { dl: 'dbrdl', rdl: 'dbrdl', hipt: 'slgb', bbsq: 'gsq', pbsq: 'gsq', bench: 'dbbench', ilbench: 'idbp', ohp: 'sdbp', bbrow: 'dbrow', bbcurl: 'ezcurl' };
+var L1_ALT = { dl: 'dbrdl', rdl: 'dbrdl', hipt: 'dbhipt', bbsq: 'gsq', pbsq: 'gsq', bench: 'dbbench', ilbench: 'idbp', ohp: 'sdbp', bbrow: 'dbrow', bbcurl: 'ezcurl' };
 // one-leg or one-arm moves counted per side
-var ONE_SIDE = { slgb: 1 };
+var ONE_SIDE = { slgb: 1, dbss: 1, slunge: 1 };
 // never trained: the first 2 weeks skip jumps and tricky moves while the basics settle in
 var NEW_ALT = { sqj: 'gsq', kbs: 'gb', skull: 'pd', jlunge: 'rlunge', burpee: 'sq' };
 // rep targets above 10 snap to numbers people expect (14 -> 15, 17 -> 15, 11 -> 12)
@@ -2940,7 +2949,7 @@ function buildDay(mode, di, opts) {
 }
 
 // holds that must stay timed / rep exercises that must stay reps
-var TIMED = { chestst: 1, tristr: 1, shstr: 1, calfst: 1, glutest: 1, bwalk: 1, plank: 1, hollow: 1, splank: 1, ws: 1, sqpulse: 1, mc: 1, sb: 1, run: 1, walk: 1, row: 1, bike: 1, farm: 1, dd: 1, hipflex: 1, cobra: 1, child: 1, hamstr: 1, quad: 1, hk: 1, bk: 1, jj: 1, armc: 1, fk: 1, jog: 1, twalk: 1, stairint: 1, zone2: 1, hang: 1, whs: 1, lsit: 1 };
+var TIMED = { khamstr: 1, chestst: 1, tristr: 1, shstr: 1, calfst: 1, glutest: 1, bwalk: 1, plank: 1, hollow: 1, splank: 1, ws: 1, sqpulse: 1, mc: 1, sb: 1, run: 1, walk: 1, row: 1, bike: 1, farm: 1, dd: 1, hipflex: 1, cobra: 1, child: 1, hamstr: 1, quad: 1, hk: 1, bk: 1, jj: 1, armc: 1, fk: 1, jog: 1, twalk: 1, stairint: 1, zone2: 1, hang: 1, whs: 1, lsit: 1 };
 var REPS = { vup: 1, crunch: 1, sup: 1, mc: 0 };
 function typeHint(id) { return TIMED[id] ? 's' : REPS[id] ? 'r' : ''; }
 function levelSwitch(onChange) {
@@ -2969,7 +2978,7 @@ function amtLabel(it) { return it.type === 's' ? fmtSec(it.amt) : String(it.amt)
 // one-sided holds: the time is for each side, and the timer tells you when to switch
 // quick, springy moves: "go slow" is the wrong tip for these
 var FAST_MOVE = { kbs: 1, sqj: 1, jlunge: 1, burpee: 1, bjump: 1, cpu: 1, shuttle: 1 };
-var SIDED_HOLD = { splank: 1, quad: 1, hipflex: 1, tristr: 1, shstr: 1, calfst: 1, glutest: 1 };
+var SIDED_HOLD = { khamstr: 1, splank: 1, quad: 1, hipflex: 1, tristr: 1, shstr: 1, calfst: 1, glutest: 1 };
 function sidesOf(it) { return it.type === 's' && SIDED_HOLD[it.ex.id] ? 2 : 1; }
 function presc(it) {
   if (it.type === 'b') return it.amt + (it.ex.id === 'box' ? ' rounds' : ' breaths');
@@ -3141,7 +3150,7 @@ function comeback() {
 }
 
 /* ----- set logging (weights & reps) ----- */
-var WEIGHTED = {}; 'dbbench ilbench sdbp arnold lowfly cablat rdfly ocext lpd clpd dbrow icurl cbcurl bbsq pbsq dbrdl dblunge wlunge stepup hipt bench idbp cfly pd ohe skull latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr ccrunch'.split(' ').forEach(function (k) { WEIGHTED[k] = 1; });
+var WEIGHTED = {}; 'dbhipt dbss dbbench ilbench sdbp arnold lowfly cablat rdfly ocext lpd clpd dbrow icurl cbcurl bbsq pbsq dbrdl dblunge wlunge stepup hipt bench idbp cfly pd ohe skull latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr ccrunch'.split(' ').forEach(function (k) { WEIGHTED[k] = 1; });
 function workSec(it) { return it.sec === 'm' || it.sec === 'k' || it.sec === 'x'; }
 function loggable(it) { return workSec(it) && (it.type === 'r' || it.type === 'e'); }
 function logKey(mode, di, date) { return (date || iso(today())) + '|' + mode + '|' + di; }
@@ -3396,8 +3405,8 @@ function coachCard(compact) {
 /* ----- swap exercise ----- */
 var GROUPS = [
   'pu wpu dpu inpu decpu arpu tpu cpu bench idbp cfly dbbench ilbench lowfly pdip',
-  'sq psq sqj sqpulse gsq bsq lpress bss lunge rlunge jlunge ws bbsq pbsq dblunge wlunge stepup ssq boxpistol pistol',
-  'gb slgb slc rdl dl lcurl kbs sup dbrdl hipt',
+  'sq psq sqj sqpulse gsq bsq lpress bss lunge rlunge jlunge ws bbsq pbsq dblunge wlunge dbss ssq boxpistol pistol',
+  'gb slc rdl dl lcurl kbs sup dbrdl hipt dbhipt',
   'trow sup ytr bdog latpd pullup bbrow scrow fpull lpd clpd dbrow irow negpu rdfly',
   'pike epike ohp lat frr sht ytr sdbp arnold cablat',
   'dip bdip pd ohe skull dpu ocext pdip',
@@ -3406,7 +3415,7 @@ var GROUPS = [
   'burpee hk mc jj sb sqj jlunge run bike bwalk walk jog twalk stairint zone2 bjump',
   'calf craise'
 ].map(function (g) { return g.split(' '); });
-var GYMONLY = {}; 'bench idbp cfly pd ohe skull bdip pullup latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr run walk row bike ccrunch hkr'.split(' ').forEach(function (k) { GYMONLY[k] = 1; });
+var GYMONLY = {}; 'dbhipt dbss bench idbp cfly pd ohe skull bdip pullup latpd bbrow scrow fpull bbcurl ezcurl hcurl bsq lpress rdl lcurl craise dl gsq kbs farm ohp lat frr run walk row bike ccrunch hkr'.split(' ').forEach(function (k) { GYMONLY[k] = 1; });
 function alternatives(d, it) {
   var inDay = {}; d.items.forEach(function (x) { if (x.sec === 'm') inDay[x.ex.id] = 1; });
   var want = it.type === 's' ? 's' : 'r', out = [];
@@ -3466,10 +3475,11 @@ try { localStorage.removeItem('forma.pack'); } catch (e) {}
 /* ---- demo videos: each one was checked frame by frame and shows exactly this exercise; every other exercise uses the 3D figure ---- */
 var VIDS = { sq: 'air-squat', psq: 'air-squat', ezcurl: 'alternating-bicep-curl', gb: 'band-glute-bridge', bbsq: 'barbell-back-squat', pbsq: 'barbell-back-squat', bench: 'barbell-bench-press', bbrow: 'barbell-bent-over-row', bbcurl: 'barbell-bicep-curl', dl: 'barbell-deadlift', hipt: 'barbell-hip-thrust', ilbench: 'barbell-incline-bench-press', skull: 'barbell-lying-tricep-extension', rdl: 'barbell-romanian-deadlift', bdip: 'bench-dip', bss: 'bulgarian-split-squat', cbcurl: 'cable-bicep-curl', cablat: 'cable-leaning-lateral-raise', rdfly: 'cable-one-arm-reverse-fly', clpd: 'cable-parallel-grip-pulldown', lpd: 'cable-pulldown', ocext: 'cable-seated-overhead-tricep-extension', scrow: 'cable-seated-row', fpull: 'cable-standing-face-pull', pd: 'cable-tricep-pushdown', calf: 'calf-raise', craise: 'calf-raise', cat: 'cat-cow-stretch', pdip: 'chest-dip', child: 'child-s-pose-back-stretch', hcurl: 'seated-hammer-curl', dbug: 'dead-bug', decpu: 'decline-push-up', dd: 'downward-facing-dog', cfly: 'dumbbell-bench-fly', dbrow: 'dumbbell-bench-one-arm-row', dbbench: 'dumbbell-bench-press', idbp: 'dumbbell-incline-bench-press', dbrdl: 'dumbbell-romanian-deadlift', sdbp: 'dumbbell-seated-shoulders-press', ohe: 'dumbbell-standing-tricep-extension', hipflex: 'hip-flexor-stretch', icurl: 'incline-bicep-curl', inpu: 'incline-push-up', irow: 'inverted-row', jj: 'jumping-jack', lcurl: 'lever-lying-leg-curl', pike: 'pike-push-up', pu: 'regular-push-up', pullup: 'regular-pull-up', sbend: 'side-tilt', lpress: 'sled-leg-press', ssq: 'split-squat', quad: 'standing-quadricep-stretch', crunch: 'crunch', burpee: 'burpee', bk: 'butt-kicks', bsq: 'dumbbell-squat', tpu: 'regular-push-up', mc: 'mountain-climbers', bc: 'bicycle-crunch', hkr: 'hanging-knee-raise', hipc: 'hip-circles', ohp: 'barbell-overhead-press', frr: 'dumbbell-front-raise', lat: 'dumbbell-lateral-raise', rlunge: 'reverse-lunge', hamstr: 'seated-hamstring-stretch', latpd: 'assisted-pull-up', gsq: 'goblet-squat', run: 'treadmill-running', row: 'rowing-machine', bike: 'exercise-bike', slgb: 'single-leg-glute-bridge', sup: 'superman', vup: 'v-up', bwalk: 'brisk-walk', cpu: 'explosive-push-up', kbs: 'kettlebell-swing',
   chestst: 'doorway-chest-stretch', tristr: 'overhead-tricep-stretch', shstr: 'cross-body-shoulder-stretch', calfst: 'lunging-calf-stretch', glutest: 'lying-glute-stretch', shuttle: 'shuttle-run',
-  armc: 'big-arm-circles', trow: 'inverted-row', walk: 'treadmill-walk', twalk: 'treadmill-walk', stairint: 'treadmill-walk', hang: 'dead-hang', jog: 'treadmill-running', zone2: 'treadmill-running', dblunge: 'reverse-lunge' };
+  armc: 'big-arm-circles', trow: 'inverted-row', walk: 'treadmill-walk', twalk: 'treadmill-walk', stairint: 'treadmill-walk', hang: 'dead-hang', jog: 'treadmill-running', zone2: 'treadmill-running', dblunge: 'reverse-lunge',
+  slunge: 'side-lunge', dbhipt: 'dumbbell-hip-thrust', dbss: 'dumbbell-split-squat', khamstr: 'kneeling-hamstring-stretch' };
 // clips whose licence (CC BY-SA 4.0) asks for a visible credit
 var VCRED = { 'barbell-overhead-press': 1, 'dumbbell-front-raise': 1, 'dumbbell-lateral-raise': 1 };
-var VID_VER = 10;
+var VID_VER = 11;
 function vidOf(ex) { return ex && ex.kind !== 'breath' && VIDS[ex.id] ? 'videos/' + VIDS[ex.id] : null; }
 // animated demos from LottieFiles (Lottie Simple License, see anim/SOURCE.md): anim/<id>.json plays, anim/<id>.jpg is the still
 var LOTS = { wpu: 1, inch: 1, dip: 1, plank: 1, splank: 1, bdog: 1, sqj: 1, lunge: 1, jlunge: 1, ws: 1, sb: 1, lr: 1, rt: 1, fk: 1, cobra: 1, hk: 1, stepup: 1, wlunge: 'lunge' };
